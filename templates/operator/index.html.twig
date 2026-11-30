@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Operator - HB9HCR{% endblock %}
+
+{% block body %}
+<div class="card">
+    <div class="card-body">
+        <h3>§ Logs</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Time</th>
+                    <th>Hunter</th>
+                    <th>Reference</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for log in logs %}
+                <tr>
+                    <td>{{ log.id }}</td>
+                    <td>{{ log.time|date('Y-m-d H:i')}}</td>
+                    <td>{{ log.hunter_call }}</td>
+                    <td>{{ log.reference.reference }} {{ log.reference.name }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer">
+        <span>Form 6.005 dfi / ALN 293-2257 / 2526.0799 / home</span>
+        <span class="float-end">
+            <a href="#top">
+                <i class="bi bi-caret-up-fill"></i>
+            </a>
+        </span>
+    </div>
+</div>
+{% endblock %}

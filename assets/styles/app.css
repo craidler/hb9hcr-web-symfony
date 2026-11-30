@@ -1,0 +1,139 @@
+:root {
+    --bs-body-bg: #222;
+    --bs-body-color: #ece4d3;
+    --bs-border-color: #555;
+    --bs-font-monospace: monospace;
+    --bs-body-font-family: var(--bs-font-monospace);
+    --bs-info: #717550;
+    text-align: justify;
+}
+
+a {
+    text-decoration: none;
+    color: var(--bs-body-color);
+}
+
+h1 {
+    text-transform: uppercase;
+    letter-spacing: .2rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    font-size: 2rem;    
+}
+
+h3 {
+    text-transform: uppercase;
+    letter-spacing: .2rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+    align-items: center;
+    font-size: 1rem;
+    display: flex;
+    color: var(--bs-info);
+}
+
+h3::after {
+    content: "";
+    flex: 1;
+    margin-left: .75rem;
+    height: 1px;
+    background: var(--bs-info);
+}
+
+h6 {
+    text-transform: uppercase;
+    letter-spacing: .2rem;
+    font-weight: 700;
+    white-space: nowrap;
+    align-items: center;
+    font-size: .75rem;
+    color: var(--bs-info);
+}
+
+.container {
+    max-width: 1024px;
+}
+
+.table {
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-bg: transparent;
+    white-space: nowrap;
+    font-size: 80%;
+}
+
+.table th {
+    letter-spacing: .2rem;
+    text-transform: uppercase;
+    font-weight: normal;
+    color: var(--bs-info);
+}
+
+.card {
+    --bs-card-border-color: var(--bs-border-color);
+    --bs-card-bg: rgba(255, 255, 255, .05);
+    padding: 1rem;
+    margin: 3rem 0;
+}
+
+.card-footer {
+    border-top: 0;
+    font-size: .8rem;
+    color: var(--bs-border-color);
+}
+
+.polaroid {
+    border-radius: var(--bs-border-radius);
+    text-align: center;
+    background: rgba(255, 255, 255, .05);
+    font-size: .8rem;
+    padding: .5rem;
+    border: var(--bs-border-width) solid var(--bs-border-color);
+}
+
+.polaroid img {
+    margin: 0 0 .5rem 0;
+    height: auto;
+    width: 100%;
+}
+
+.emplace {
+    margin-bottom: 1rem;
+    border-radius: var(--bs-border-radius);
+    text-align: center;
+    font-size: .75rem;
+    background: #111 url(/image/page/emplace.bg.svg);
+    padding: 1rem;
+    border: var(--bs-border-width) solid var(--bs-border-color);
+}
+
+.emplace img {
+    margin: 0;
+    height: auto;
+    width: 100%;
+}
+
+.badge {
+    background-color: var(--bs-info);
+    color: var(--bs-body-color);
+}
+
+.clasp {
+    line-height: 1.75rem;
+    text-align: center;
+    position: relative;
+    display: table;
+    margin: 0;
+}
+
+.clasp span {
+    text-transform: uppercase;
+    text-shadow: 0 1px 3px #000000;
+    font-weight: bold;
+    line-height: 1.75rem;
+    position: absolute;
+    color: var(--bs-body-color);
+    width: 100%;
+    left: 0;
+    top: 1px;
+}

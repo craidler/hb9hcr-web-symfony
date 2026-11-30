@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Campaign - HB9HCR{% endblock %}
+
+{% block body %}
+<div class="card">
+    <div class="card-body">
+        <h3 id="mobilisation">§ Mobilisation</h3>
+        <div class="row">
+            <div class="col-12 col-md-6">
+                <p>General Henri Guisan issued Opera­tionsbefehl Nr. 2 on October 4, 1939, ordering the Swiss Army to move from readiness positions into the <a href="#limmatstellung" class="badge">Limmatstellung</a> to establish a primary defense line along the strategic axis of Sargans – Walensee – Zürichsee – Limmat – Bözberg – Hauenstein to protect against a potential attack from the north and prevent a circumvention of the French Maginot Line via Swiss territory.</p>
+                <p>Over 360,000 combat troops were mobilized and repositioned, shifting major contingents from the French border toward northern positions and the Limmatstellung.</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <figure class="polaroid">
+                    <img src="/image/campaign/guisan.960.jpg" alt="General Henri Guisan">
+                    <figcaption>General Henri Guisan</figcaption>
+                </figure>
+            </div>
+            <div class="col-6 col-md-3">
+                <figure class="polaroid">
+                    <img src="/image/campaign/mobilisation.640.jpg" alt="General Mobilisation">
+                    <figcaption>General Mobilisation</figcaption>
+                </figure>
+            </div>
+        </div>
+        <div class="emplace">
+            <div class="row">
+            {% for i in 1..5 %}
+                <div class="col">
+                    <img src="/image/campaign/order.960.{{ i }}.png" alt="Opera­tionsbefehl Nr. 2">
+                </div>
+            {% endfor %}
+            </div>
+            <h6 class="mt-3 mb-0">Opera­tionsbefehl Nr. 2</h6>
+        </div>
+        <h3 id="limmatstellung">§ Limmatstellung</h3>
+        <div class="row"
+            <div class="col-12 col-md-6">
+            </div>
+            <div class="col-12 col-md-6">
+                <p>The deployed troops formed heavily fortified sectors across regions like <a href="/operation/sperrstelle-frick" class="badge">Frick</a>, <a href="/operation/sperrstelle-gebenstorf" class="badge">Gebenstorf</a>, <a href="/operation/sperrstelle-dietikon" class="badge">Dietikon</a> and <a href="/operation/sperrstelle-urdorf" class="badge">Urdorf</a> with extensive trench systems, obstacles, and localized command structures with the order to hold them with the last cartridge.</p>
+                <p>After the fall of France in June 1940, the defensive strategy shifted under Guisan toward the Réduit national, making the linear Limmatstellung secondary as troops retreated into the high Alps.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

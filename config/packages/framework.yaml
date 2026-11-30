@@ -1,0 +1,26 @@
+# see https://symfony.com/doc/current/reference/configuration/framework.html
+framework:
+    secret: '%env(APP_SECRET)%'
+
+    # Note that the session will be started ONLY if you read or write from it.
+    session: true
+
+    #esi: true
+    #fragments: true
+    http_client:
+        scoped_clients:
+            wwbota.api.client:
+                base_uri: '%env(WWBOTA_URI_API)%'
+                headers:
+                    Accept: 'application/json'
+
+            wwbota.auth.client:
+                base_uri: '%env(WWBOTA_URI_AUTH)%'
+                headers:
+                    Accept: 'application/json'
+
+when@test:
+    framework:
+        test: true
+        session:
+            storage_factory_id: session.storage.factory.mock_file
