@@ -1,4 +1,6 @@
 import './stimulus_bootstrap.js';
+import 'leaflet/dist/leaflet.min.css';
+import L from 'leaflet';
 /*
  * Welcome to your app's main JavaScript file!
  *
@@ -6,8 +8,8 @@ import './stimulus_bootstrap.js';
  * which should already be in your base.html.twig.
  */
 import 'bootstrap/dist/css/bootstrap.min.css'
-import 'bootstrap/dist/js/bootstrap.min.js'
+import 'bootstrap'
 import 'bootstrap-icons/font/bootstrap-icons.min.css'
+import '@fontsource/silkscreen/400.css';
+import '@fontsource/silkscreen/700.css';
 import './styles/app.css';
-
-console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');

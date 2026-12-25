@@ -31,4 +31,8 @@ return [
     '@popperjs/core' => ['version' => '2.11.8'],
     'bootstrap/dist/css/bootstrap.min.css' => ['version' => '5.3.9', 'type' => 'css'],
     'bootstrap-icons/font/bootstrap-icons.min.css' => ['version' => '1.13.2', 'type' => 'css'],
+    'leaflet' => ['version' => '1.9.4'],
+    'leaflet/dist/leaflet.min.css' => ['version' => '1.9.4', 'type' => 'css'],
+    '@fontsource/silkscreen/400.css' => ['version' => '5.3.1', 'type' => 'css'],
+    '@fontsource/silkscreen/700.css' => ['version' => '5.3.1', 'type' => 'css'],
 ];

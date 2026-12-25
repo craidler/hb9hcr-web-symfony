@@ -2,6 +2,7 @@
 
 namespace App\Service;
 
+use Exception;
 use App\Dto\Bota\Log;
 use App\Dto\Bota\Bunker;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -24,23 +25,34 @@ class Bota
         private string $wwbotaPassword,
     ) {}
 
-    public function getLogs(array $queryParams = []): array
+    public function getLogs(array $query = []): array
     {
-        $response = $this->wwbotaApiClient->request('GET', '/logs/activator', [
-            'auth_bearer' => $this->getToken(),
-            'query' => $queryParams,
-        ]);
+        $key = 'wwbota_api_log_' . base64_encode(json_encode($query));
 
-        return $this->serializer->deserialize(
-            $response->getContent(),
-            Log::class . '[]',
-            'json'
+        return json_decode(
+            $this->cache->get($key, function (ItemInterface $item) use ($query): string {
+                $response = $this->wwbotaApiClient->request('GET', '/logs/activator', [
+                    'auth_bearer' => $this->getToken(),
+                    'query' => $query,
+                ]);
+
+                return $response->getContent();
+            })
         );
+    }
+
+    public function getObject(string $reference): object
+    {
+        foreach ($this->getObjects() as $object) {
+            if ($object->reference == $reference) return $object;
+        }
+
+        throw new Exception('Object ' . $reference . ' not found');
     }
 
     public function getObjects(): array
     {
-        $serialized = $this->cache->get('wwbota_api_bunkers', function (ItemInterface $item): string {
+        return json_decode($this->cache->get('wwbota_api_bunkers', function (ItemInterface $item): string {
             $response = $this->wwbotaApiClient->request('GET', '/bunkers', [
                 'auth_bearer' => $this->getToken(),
                 'query' => [
@@ -48,34 +60,89 @@ class Bota
                 ],
             ]);
 
-            $item->expiresAfter(3600);
-            return $response->getContent();
-        });
+            $objects = json_decode($response->getContent());
 
-        return $this->serializer->deserialize(
-            $serialized,
-            Bunker::class . '[]',
-            'json'
-        );
+            foreach ($objects as $object) {
+                $object->lng = $object->long;
+                unset($object->long);
+            }
+
+            $item->expiresAfter(3600);
+            return json_encode($objects);
+        }));
+    }
+
+    public function getOperation(string $slug): object
+    {
+        return json_decode($this->cache->get('wwbota_api_operation_' . base64_encode($slug), function (ItemInterface $item) use ($slug): string {
+            foreach ($this->getOperations() as $operation) {
+                if ($operation['slug'] != $slug) continue;
+
+                $operation['hunters'] = [];
+
+                foreach ($operation['location'] as $i => $location) {
+                    $completed = true;
+                    $objects = [];
+
+                    foreach ($location[2] as $object) {
+                        $objects[] = $object = $this->getObject($object);
+                        $hunters = [];
+                        $modes = ['cw' => 0, 'fm' => 0, 'ssb' => 0, 'ft8' => 0];
+                        $last = null;
+
+                        $logs = $this->getLogs([
+                            'reference' => $object->reference,
+                            'limit' => 100,
+                        ]);
+
+                        foreach ($logs as $log) {
+                            $hunters[] = $this->extractCallsign($log->hunter_call);                            
+                            foreach ($log->modes as $mode) $modes[strtolower($mode)]++;
+                            $operation['hunters'] = array_merge($operation['hunters'], $hunters);
+                            $last = $log->time > $last ? $log->time : $last;
+                        }
+
+                        $object->hunters = array_unique($hunters);
+                        $object->modes = (object)$modes;
+                        sort($object->hunters);
+
+                        $completed = 25 > $object->modes->cw ? false : $completed;
+                    }
+
+                    $operation['location'][$i] = $location = (object)[
+                        'completed' => $completed,
+                        'objects' => $objects,
+                        'latlng' => $location[1],
+                        'extras' => $location[3] ?? null,
+                        'name' => $location[0],
+                        'last' => $last,
+                    ];
+                }
+
+                $operation['hunters'] = array_unique($operation['hunters']);
+                sort($operation['hunters']);
+
+                return json_encode($operation);
+            }
+
+            throw new Exception('Operation ' . $slug . ' not found');
+        }));
     }
 
     public function getOperations(): array
     {
-        return json_decode($this->cache->get('wwbota_operations', function (ItemInterface $item): string {
-            $operations = require __DIR__ . '/../../config/wwbota/operations.php';
+        $operations = require __DIR__ . '/../../config/wwbota/operations.php';
 
-            usort($operations, function ($a, $b) {
-                return strcmp($a['name'], $b['name']);
-            });
+        usort($operations, function ($a, $b) {
+            return strcmp($a['name'], $b['name']);
+        });
 
-            return json_encode($operations);
-        }));
+        return $operations;
     }
 
-    public function getToken(): string
+    private function getToken(): string
     {
         return $this->cache->get('wwbota_api_token', function (ItemInterface $item): string {
-            // Adjust '/auth/login' and JSON keys to match the ReDoc Auth section
             $response = $this->wwbotaAuthClient->request('POST', '/wp-json/wwbota/v1/token', [
                 'json' => [
                     'username' => $this->wwbotaUsername,
@@ -84,13 +151,18 @@ class Bota
             ]);
 
             $data = $response->toArray();
-
-            // Cache slightly less than the token's actual lifetime (e.g., 55 mins for a 1-hour token)
             $expiresIn = $data['expires_in'] ?? 3600;
             $item->expiresAfter(max(60, $expiresIn - 300));
-
-            // Adjust 'access_token' if the API returns 'token' or 'jwt'
             return $data['token'];
         });
+    }
+
+    private function extractCallsign(string $callsign): string
+    {
+        return array_reduce(
+            explode('/', $callsign),
+            fn(?string $carry, string $item): string => mb_strlen($item) > mb_strlen($carry ?? '') ? $item : $carry,
+            ''
+        );
     }
 }

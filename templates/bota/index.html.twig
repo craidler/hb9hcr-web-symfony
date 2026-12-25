@@ -1,0 +1,162 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Campaign - HB9HCR{% endblock %}
+
+{% block body %}
+<div class="card" id="program">
+    {{ include('partials/_card_header.html.twig', { title: 'Bunkers On The Air', category: 'Program'}) }}
+    <div class="card-body">
+        <h3>Achievements</h3>
+    </div>
+    <div class="card-body">
+        <h3>Campaign</h3>
+        <figure class="polaroid map" data-controller="map" data-map-source-value="#map-campaign-data" data-screenshot="Map.Campaign.png" data-info=".map-info">
+            <div class="canvas" style="width:100%;height:550px"></div>
+            <div class="info d-none">
+                <p class="map-info-title"><span>Position</span><i class="bi bi-times map-info-close float-end"></i></p>
+                <p><span class="map-info-coordinates">0</span></p>
+                <div class="unplanned">
+                    <p class="map-info-title"><span>Unplanned</span> <span class="map-info-count float-end">0</span></p>
+                    <p class="map-info-list"></p>
+                </div>
+                <div class="planned">
+                    <p class="map-info-title"><span>Planned</span> <span class="map-info-count float-end">0</span></p>
+                    <p class="map-info-list"></p>
+                </div>
+            </div>
+            <figcaption class="text-start small">
+                <span>{{ objects|length|number_format(0, '.', '\'') }} objects</span>
+                <span class="float-end">
+                    <i class="bi bi-circle-fill" style="color: #b14137"></i> World War II
+                    <i class="bi bi-circle-fill" style="color: #fedc00"></i> Cold War
+                    <i class="bi bi-circle-fill" style="color: #1a5c95"></i> Planned
+                    <i class="bi bi-circle-fill" style="color: #2a81cb"></i> Activated
+                    <i class="bi bi-circle-fill" style="color: #35bf6a"></i> Completed
+                </span>
+            </figcaption>
+        </figure>
+        <table id="map-campaign-data" class="d-none" data-init="{{{lat: 46.81, lng: 8.2, zoom: 8}|json_encode|e('html_attr')}}">
+            <tbody>
+                {% for object in objects %}
+                <tr data-object="{{object|json_encode|e('html_attr')}}"></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="card-body">
+        <h3>Operations</h3>
+        {% set objects_planned = 0 %}
+        {% for operation in operations %}
+        {% for location in operation.location %}
+            {% set objects_planned = objects_planned + location[2]|length %}
+        {% endfor %}
+        {% endfor %}
+        <div class="row">
+            <div class="col-12">
+                <p>From the {{ objects|length|number_format(0, '.', '\'') }} objects across Switzerland, I selected {{ objects_planned|number_format(0, '.', '\'') }} to revisit and form them into my campaign. Organised as {{ operations|length }} smaller operations, each a group of objects in the same area that can be activated together in sets of maximal 5 per location. Click on a clasp below to see the operation's progress.</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 col-md-6">
+                <dl>
+                    <dt>Respect The Object</dt>
+                    <dd>From the outside</dd>
+                    <dt>Leave No Trace</dt>
+                    <dd>Carried in is carried out</dd>
+                    <dt>No Damage</dt>
+                    <dd>Nothing is opened, moved or modified</dd>
+                    <dt>Low Profile</dt>
+                    <dd>Wildlife first</dd>
+                    <dt>Safety First</dt>
+                    <dd>Routes, weather and daylight planned</dd>
+                </dl>
+            </div>
+            <div class="col-12 col-md-6">
+                <dl>
+                    <dt>1939 Sep 1st</dt>
+                    <dd>General mobilisation</dd>
+                    <dt>1939 Oct 4th</dt>
+                    <dd>Operationsbefehl Nr. 2 issued</dd>
+                    <dt>1939 - 1940</dt>
+                    <dd>Border and Limmat positions built</dd>
+                    <dt>Summer 1940</dt>
+                    <dd>Strategic shift towards Réduit national</dd>
+                    <dt>{{ 'now'|date('Y') }}</dt>
+                    <dd>Thousands of objects remain</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="card-emplace d-none">
+        <div class="row mt-3">
+        {% for operation in operations %}
+            <div class="col-12 col-md-3">
+                <a href="{{ path('app_bota_operation', { slug: operation.slug }) }}">
+                    <figure>
+                        <p class="clasp">
+                            <img src="/image/ribbon/campaign.clasp.svg">
+                            <span>{{ operation.name|replace({'Artilleriestellung': 'Art', 'Sperrstelle': 'Spr'}) }}</span>
+                        </p>
+                        <figcaption class="mt-1 opacity-50">
+                            <p class="m-0">{{ operation.location|length }} Locations</p>
+                            {% set objects_contained = 0 %}
+                            {% for location in operation.location %}
+                                {% set objects_contained = objects_contained + location[2]|length %}
+                            {% endfor %}
+                            <p class="m-0">{{ objects_contained }} Objects</p>
+                        </figcaption>
+                    </figure>
+                </a>
+            </div>
+        {% endfor %}
+        </div>
+    </div>
+    {{ include('partials/_card_footer.html.twig', {card: 'program'}) }}
+</div>
+<div class="card" id="history">
+    {{ include('partials/_card_header.html.twig', {title: 'History'}) }}
+    <div class="card-body" id="mobilisation">
+        <h3>Mobilisation</h3>
+        <div class="row">
+            <div class="col-12 col-md-6">
+                <p>General Henri Guisan issued Opera­tionsbefehl Nr. 2 on October 4, 1939, ordering the Swiss Army to move from readiness positions into the <a href="#limmatstellung">Limmatstellung</a> to establish a primary defense line along the strategic axis of Sargans – Walensee – Zürichsee – Limmat – Bözberg – Hauenstein to protect against a potential attack from the north and prevent a circumvention of the French Maginot Line via Swiss territory.</p>
+                <p>Over 360,000 combat troops were mobilized and repositioned, shifting major contingents from the French border toward northern positions and the Limmatstellung.</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <figure class="polaroid">
+                    <img src="/image/campaign/guisan.960.jpg" alt="General Henri Guisan">
+                    <figcaption>General Henri Guisan</figcaption>
+                </figure>
+            </div>
+            <div class="col-6 col-md-3">
+                <figure class="polaroid">
+                    <img src="/image/campaign/mobilisation.640.jpg" alt="General Mobilisation">
+                    <figcaption>General Mobilisation</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+    <div class="card-emplace">
+        <div class="row">
+        {% for i in 1..5 %}
+            <div class="col">
+                <img src="/image/campaign/order.960.{{ i }}.png" alt="Opera­tionsbefehl Nr. 2">
+            </div>
+        {% endfor %}
+        </div>
+        <h6 class="mt-3 mb-0">Opera­tionsbefehl Nr. 2</h6>
+    </div>
+    <div class="card-body" id="limmatstellung">
+        <h3>Limmatstellung</h3>
+        <div class="row">
+            <div class="col-12 col-md-6">
+            </div>
+            <div class="col-12 col-md-6">
+                <p>The deployed troops formed heavily fortified sectors across regions like <a href="{{ path('app_bota_operation', { slug: 'sperrstelle-frick' }) }}">Frick</a>, <a href="{{ path('app_bota_operation', { slug: 'sperrstelle-gebenstorf' })}}">Gebenstorf</a>, <a href="{{ path('app_bota_operation', { slug: 'sperrstelle-dietikon' }) }}">Dietikon</a> and <a href="{{ path('app_bota_operation', { slug: 'sperrstelle-urdorf' }) }}">Urdorf</a> with extensive trench systems, obstacles, and localized command structures with the order to hold them with the last cartridge.</p>
+                <p>After the fall of France in June 1940, the defensive strategy shifted under Guisan toward the Réduit national, making the linear Limmatstellung secondary as troops retreated into the high Alps.</p>
+            </div>
+        </div>
+    </div>
+    {{ include('partials/_card_footer.html.twig', {card: 'history'}) }}
+</div>
+{% endblock %}

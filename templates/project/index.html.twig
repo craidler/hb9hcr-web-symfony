@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Projects - HB9HCR{% endblock %}
+
+{% block body %}
+<div class="card" id="project">
+    {{ include('partials/_card_header.html.twig', { title: 'Projects', category: 'Projects'}) }}
+    <div class="card-body">
+        <h2>Projects</h2>
+        <div class="row">
+        {% for project in projects %}
+            <div class="col-12 col-sm-6 col-md-4">
+                <a href="{{ path('app_project_item', {slug: project.slug}) }}" class="stealth">
+                    <figure class="polaroid hover">
+                        <img src="/image/project/{{project.slug}}/teaser.matched.gif" alt="{{project.title}}">
+                        <figcaption>{{ project.title }}</figcaption>
+                    </figure>
+                </a>
+            </div>
+        {% endfor %}
+        </div>
+    </div>
+    {{ include('partials/_card_footer.html.twig', {card: 'project'}) }}
+</div>
+{% endblock %}

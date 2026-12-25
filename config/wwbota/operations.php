@@ -5,7 +5,7 @@ namespace HB9HCR;
 return [
     [
         'name' => 'Sperrstelle Klingental',
-        'route' => 'sperrstelle-klingental',
+        'slug' => 'sperrstelle-klingental',
         'location' => [
             ['Altenberg A', '47.343067/8.406719', ['B/HB-2501','B/HB-2503','B/HB-2504','B/HB-2505','B/HB-2506']],
         ],
@@ -15,7 +15,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Uetliberg',
-        'route' => 'sperrstelle-uetliberg',
+        'slug' => 'sperrstelle-uetliberg',
         'location' => [
             ['Hohenstein A', '47.367437/8.475416', ['B/HB-2452','B/HB-2451','B/HB-2450','B/HB-2449','B/HB-2448'], ['P/CH-0121']],
             ['Hohenstein B', '47.360003/8.477942', ['B/HB-2447','B/HB-2446','B/HB-2445','B/HB-2444','B/HB-2443'], ['P/CH-0121']],
@@ -24,7 +24,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Uitikon-Waldegg',
-        'route' => 'sperrstelle-uitikon-waldegg',
+        'slug' => 'sperrstelle-uitikon-waldegg',
         'location' => [
             ['Buchhoger A', '47.375751/8.463684', ['B/HB-2393','B/HB-2394','B/HB-2397','B/HB-2398','B/HB-2399']],
             ['Buchhoger B', '47.373195/8.460003', ['B/HB-2400','B/HB-2401','B/HB-2402','B/HB-2403','B/HB-2404']],
@@ -35,18 +35,18 @@ return [
     ],
     [
         'name' => 'Artilleriestellung Ringlikon',
-        'route' => 'artilleriestellung-ringlikon',
+        'slug' => 'artilleriestellung-ringlikon',
         'location' => [
             ['Ringlikon A', '47.356329/8.466548', ['B/HB-2456','B/HB-2457','B/HB-2458','B/HB-2459','B/HB-2460']],
             ['Ringlikon B', '47.356329/8.466548', ['B/HB-2461','B/HB-2462','B/HB-2464','B/HB-2465','B/HB-2466']],
             ['Ringlikon C', '47.356329/8.466548', ['B/HB-2467','B/HB-2468','B/HB-2469','B/HB-2470','B/HB-2471']],
             ['Ringlikon D', '47.356329/8.466548', ['B/HB-2472','B/HB-2473','B/HB-2474','B/HB-2521','B/HB-2530']],
-            ['Ringlikon E', '47.356329/8.466548', ['B/HB-2531','B/HB-2532','B/HB-2535','B/HB-2536','B/HB-2537']], // Landikon
+            ['Ringlikon E', '47.356329/8.466548', ['B/HB-2531','B/HB-2532','B/HB-2535','B/HB-2536','B/HB-2537']],
         ],
     ],
     [
         'name' => 'Artilleriestellung Hauwald',
-        'route' => 'artilleriestellung-hauwald',
+        'slug' => 'artilleriestellung-hauwald',
         'location' => [
             ['Hauwald A', '47.420613/8.222465', ['B/HB-2088','B/HB-2089','B/HB-2090','B/HB-2091']],
             ['Hauwald B', '47.420613/8.222465', ['B/HB-2092','B/HB-2093','B/HB-2094']],
@@ -54,7 +54,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Heitersberg',
-        'route' => 'sperrstelle-heitersberg',
+        'slug' => 'sperrstelle-heitersberg',
         'location' => [
             ['Hasenberg A', '47.373226/8.363855', ['B/HB-2561','B/HB-2571','B/HB-2572','B/HB-2573','B/HB-2574']],
             ['Heitersberg A', '47.388421/8.362430', ['B/HB-2575','B/HB-2576','B/HB-2578','B/HB-2579','B/HB-2580']],
@@ -65,7 +65,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Rudolfstetten',
-        'route' => 'sperrstelle-rudolfstetten',
+        'slug' => 'sperrstelle-rudolfstetten',
         'location' => [                
             ['Friedlisberg A', '47.353282/8.382933', ['B/HB-2539','B/HB-2540','B/HB-2541','B/HB-2542','B/HB-2543']],
             ['Friedlisberg B', '47.353282/8.382933', ['B/HB-2544','B/HB-2545','B/HB-2546','B/HB-2547','B/HB-2548']],
@@ -76,7 +76,7 @@ return [
     ],
     [
         'name' => 'Artilleriestellung Hegnau',
-        'route' => 'artilleriestellung-hegnau',
+        'slug' => 'artilleriestellung-hegnau',
         'location' => [
             ['Hegnau A', '47.365619/8.326084', ['B/HB-2099','B/HB-2100','B/HB-2101','B/HB-2102'], ['P/CH-0120']],
             ['Hegnau B', '47.365619/8.326084', ['B/HB-2103','B/HB-2104','B/HB-2105','B/HB-2106'], ['P/CH-0120']],
@@ -85,15 +85,15 @@ return [
     ],
     [
         'name' => 'Artilleriestellung Hausen',
-        'route' => 'artilleriestellung-hausen',
+        'slug' => 'artilleriestellung-hausen',
         'location' => [
-            ['Hausen A(rt)', '47.456924/8.220297', ['B/HB-2074','B/HB-2075','B/HB-2076','B/HB-2077'], ['P/CH-0120']],
+            ['Hausen A', '47.456924/8.220297', ['B/HB-2074','B/HB-2075','B/HB-2076','B/HB-2077'], ['P/CH-0120']],
             ['Hausen B', '47.456924/8.220297', ['B/HB-2078','B/HB-2079','B/HB-2080'], ['P/CH-0120']],
         ],
     ],
     [
         'name' => 'Artilleriestellung Rammernwald',
-        'route' => 'artilleriestellung-rammernwald',
+        'slug' => 'artilleriestellung-rammernwald',
         'location' => [
             ['Rammernwald A', '47.361295/8.445012', ['B/HB-2481','B/HB-2482','B/HB-2483','B/HB-2484','B/HB-2485']],
             ['Rammernwald B', '47.361295/8.445012', ['B/HB-2486','B/HB-2487','B/HB-2488','B/HB-2489','B/HB-2490']],
@@ -103,7 +103,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Urdorf',
-        'route' => 'sperrstelle-urdorf',
+        'slug' => 'sperrstelle-urdorf',
         'location' => [
             ['Fadmatt A', '47.382379/8.427638', ['B/HB-0125','B/HB-0133','B/HB-0413','B/HB-0427','B/HB-0696']],
             ['Fadmatt B', '47.382379/8.427638', ['B/HB-2384','B/HB-2429','B/HB-2432','B/HB-2433','B/HB-2434']],
@@ -118,7 +118,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Dietikon',
-        'route' => 'sperrstelle-dietikon',
+        'slug' => 'sperrstelle-dietikon',
         'location' => [
             ['Guggenbühl A', '47.396806/8.405491', ['B/HB-2624','B/HB-2625','B/HB-2626','B/HB-2627']],
             ['Guggenbühl B', '47.394495/8.407204', ['B/HB-2628','B/HB-2630','B/HB-2631','B/HB-2632']],
@@ -127,7 +127,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Limmatufer',
-        'route' => 'sperrstelle-limmatufer',
+        'slug' => 'sperrstelle-limmatufer',
         'location' => [
             ['Zelgli A', '47.403959/8.442111', ['B/HB-2374','B/HB-2375','B/HB-2376','B/HB-2377','B/HB-2378']],
             ['Zelgli B', '47.403959/8.442111', ['B/HB-2379','B/HB-2380','B/HB-2381','B/HB-2382','B/HB-2383']]
@@ -135,7 +135,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Reppischhof',
-        'route' => 'sperrstelle-reppischhof',
+        'slug' => 'sperrstelle-reppischhof',
         'location' => [
             ['Reppischhof A', '47.389180/8.391664', ['B/HB-2591','B/HB-2592','B/HB-2593','B/HB-2594','B/HB-2595']],
             ['Reppischhof B', '47.389180/8.391664', ['B/HB-2596','B/HB-2597','B/HB-2598','B/HB-2599','B/HB-2600']],
@@ -144,7 +144,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Reppischtal',
-        'route' => 'sperrstelle-reppischtal',
+        'slug' => 'sperrstelle-reppischtal',
         'location' => [
             ['Unterreppischtal A', '47.376479/8.397013', ['B/HB-2606','B/HB-2607','B/HB-2608','B/HB-2609','B/HB-2610']],
             ['Unterreppischtal B', '47.376479/8.397013', ['B/HB-2612','B/HB-2551','B/HB-2552','B/HB-2553','B/HB-2554']],
@@ -157,7 +157,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Wollishofen',
-        'route' => 'sperrstelle-wollishofen',
+        'slug' => 'sperrstelle-wollishofen',
         'location' => [
             ['Entlisberg A', '47.335018/8.524860', ['B/HB-2335','B/HB-2336','B/HB-2337','B/HB-2338','B/HB-2339']],
             ['Entlisberg B', '47.335018/8.524860', ['B/HB-2340','B/HB-2343','B/HB-2346','B/HB-2347','B/HB-2348']],
@@ -165,14 +165,14 @@ return [
     ],
     [
         'name' => 'Sperrstelle Schlieren',
-        'route' => 'sperrstelle-schlieren',
+        'slug' => 'sperrstelle-schlieren',
         'location' => [
             ['Schlierenberg A', '47.397125/8.457378', ['B/HB-2388','B/HB-2389','B/HB-2390','B/HB-2391','B/HB-2392']],
         ],
     ],
     [
-        'name' => 'Sperrstelle Baden-Münslishausen',
-        'route' => 'sperrstelle-baden-muenzlishausen',
+        'name' => 'Sperrstelle Baden-Münzlishausen',
+        'slug' => 'sperrstelle-baden-muenzlishausen',
         'location' => [
             ['Münzlishausen A', '47.474515/8.278969', ['B/HB-2029','B/HB-2030','B/HB-2031','B/HB-2032','B/HB-2033']],
             ['Münzlishausen B', '47.474515/8.278969', ['B/HB-2034','B/HB-2035','B/HB-2036','B/HB-2037','B/HB-2038']],
@@ -186,7 +186,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Dättwil-Neuenhof',
-        'route' => 'sperrstelle-daettwil-neuenhof',
+        'slug' => 'sperrstelle-daettwil-neuenhof',
         'location' => [
             ['Baregg A', '47.459775/8.304609', ['B/HB-1988','B/HB-1989','B/HB-1990','B/HB-1991','B/HB-1993']],
             ['Baregg B', '47.459775/8.304609', ['B/HB-1994','B/HB-1995','B/HB-1996','B/HB-1997','B/HB-1998']],
@@ -201,7 +201,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Bürersteig',
-        'route' => 'sperrstelle-buerersteig',
+        'slug' => 'sperrstelle-buerersteig',
         'location' => [
             ['Bürersteig A', '47.528911/8.158488', ['B/HB-0082','B/HB-1886','B/HB-1909','B/HB-1910','B/HB-1911'], ['P/CH-0002']],
             ['Bürersteig B', '47.528911/8.158488', ['B/HB-1912','B/HB-1913','B/HB-1914','B/HB-1915','B/HB-1916'], ['P/CH-0002']],
@@ -209,7 +209,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Villigen',
-        'route' => 'sperrstelle-villigen',
+        'slug' => 'sperrstelle-villigen',
         'location' => [
             ['Besserstein A', '47.526170/8.217598', ['B/HB-1869','B/HB-1878','B/HB-1879','B/HB-1880','B/HB-1881'], ['P/CH-0002']],
             ['Besserstein B', '47.526170/8.217598', ['B/HB-1882','B/HB-1883','B/HB-1884','B/HB-1885','B/HB-0081'], ['P/CH-0002']],
@@ -217,7 +217,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Rein-Roost',
-        'route' => 'sperrstelle-rein-roost',
+        'slug' => 'sperrstelle-rein-roost',
         'location' => [
             ['Wasserschloss A', '47.509989/8.228765', ['B/HB-0080','B/HB-1865','B/HB-1870','B/HB-1871','B/HB-1872'], ['P/CH-0101']],
             ['Wasserschloss B', '47.509989/8.228765', ['B/HB-1873','B/HB-1874','B/HB-1875','B/HB-1876','B/HB-1877'], ['P/CH-0101']],
@@ -226,7 +226,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Gebenstorf',
-        'route' => 'sperrstelle-gebenstorf',
+        'slug' => 'sperrstelle-gebenstorf',
         'location' => [
             ['Wasserschloss D', '47.489634/8.242487', ['B/HB-2039','B/HB-2040','B/HB-2041','B/HB-2043','B/HB-2044']],
             ['Wasserschloss E', '47.489634/8.242487', ['B/HB-2045','B/HB-2046','B/HB-2047','B/HB-2048','B/HB-2049']],
@@ -238,7 +238,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Bruggerberg',
-        'route' => 'sperrstelle-bruggerberg',
+        'slug' => 'sperrstelle-bruggerberg',
         'location' => [
             ['Bruggerberg A', '47.507831/8.211612', ['B/HB-1892','B/HB-1893','B/HB-1894','B/HB-1895','B/HB-1908'], ['P/CH-0101']],
             ['Bruggerberg B', '47.494436/8.192612', ['B/HB-1896','B/HB-1900','B/HB-1901','B/HB-1902','B/HB-1903'], ['P/CH-0101']],
@@ -246,7 +246,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Zeihen-Eichwald',
-        'route' => 'sperrstelle-zeihen-eichwald',
+        'slug' => 'sperrstelle-zeihen-eichwald',
         'location' => [
             ['Wideregg A', '47.477289/8.099981', ['B/HB-1948','B/HB-1949','B/HB-1950','B/HB-1951','B/HB-1952'], ['P/CH-0002']],
             ['Eichwald A', '47.477289/8.099981', ['B/HB-1953','B/HB-1954','B/HB-1955','B/HB-1956','B/HB-1957'], ['P/CH-0002']],
@@ -255,7 +255,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Frick',
-        'route' => 'sperrstelle-frick',
+        'slug' => 'sperrstelle-frick',
         'location' => [
             ['Frickerberg A', '47.507989/8.040488', ['B/HB-2221','B/HB-2222','B/HB-2223','B/HB-2224','B/HB-2225'], ['P/CH-0002']],
             ['Frickerberg B', '47.507989/8.040488', ['B/HB-2226','B/HB-2227','B/HB-2228','B/HB-2229','B/HB-2230'], ['P/CH-0002']],
@@ -287,14 +287,14 @@ return [
     */
     [
         'name' => 'Sperrstelle Stallikon',
-        'route' => 'sperrstelle-stallikon',
+        'slug' => 'sperrstelle-stallikon',
         'location' => [
             ['Gamlikon A', '47.316388/8.489437', ['B/HB-2523','B/HB-2524','B/HB-2525','B/HB-2527','B/HB-2528']],
         ],
     ],
     [
         'name' => 'Sperrstelle Tuggen',
-        'route' => 'sperrstelle-tuggen',
+        'slug' => 'sperrstelle-tuggen',
         'location' => [
             ['Tuggen A', '47.212838/8.964947', ['B/HB-0022','B/HB-3293','B/HB-3294','B/HB-3295','B/HB-3301']],
             ['Tuggen B', '47.212838/8.964947', ['B/HB-3302','B/HB-3303','B/HB-3304','B/HB-3305','B/HB-3306']],
@@ -305,7 +305,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Zweidlen-Lätten',
-        'route' => 'sperrstelle-zweidlen-laetten',
+        'slug' => 'sperrstelle-zweidlen-laetten',
         'location' => [
             ['Zweidlen A', '47.566074/8.468364', ['B/HB-4551','B/HB-4552','B/HB-4553','B/HB-4554','B/HB-4555']],
             ['Zweidlen B', '47.566074/8.468364', ['B/HB-4556','B/HB-4557','B/HB-4558','B/HB-4559','B/HB-4560']],
@@ -314,7 +314,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Stadel',
-        'route' => 'sperrstelle-stadel',
+        'slug' => 'sperrstelle-stadel',
         'location' => [
             ['Stadel A', '47.533073/8.473835', ['B/HB-2686','B/HB-2687','B/HB-2688','B/HB-2689','B/HB-2850']],
             ['Stadel B', '47.533073/8.473835', ['B/HB-2851','B/HB-2852','B/HB-4547','B/HB-4548','B/HB-4549']],
@@ -323,7 +323,7 @@ return [
     ],
     [
         'name' => 'Artilleriestellung Schinznach',
-        'route' => 'artilleriestellung-schinznach',
+        'slug' => 'artilleriestellung-schinznach',
         'location' => [
             ['Habsburg', '47.449797/8.176192', ['B/HB-2081','B/HB-2082','B/HB-2083','B/HB-2084']],
             ['Scherz', '47.449797/8.176192', ['B/HB-2085','B/HB-2086','B/HB-2087']],
@@ -331,7 +331,7 @@ return [
     ],
     [
         'name' => 'Sperrstelle Stelli-Gallenkirch',
-        'route' => 'sperrstelle-stelli-gallenkirch',
+        'slug' => 'sperrstelle-stelli-gallenkirch',
         'location' => [
             ['Leisacker', '47.485835/8.158412', ['B/HB-1939','B/HB-1940','B/HB-1941','B/HB-1942','B/HB-1943'],['P/CH-0002']],
             ['Riemen A', '47.481623/8.127737', ['B/HB-1931','B/HB-1932','B/HB-1933','B/HB-1934','B/HB-1936'],['P/CH-0002']],
@@ -342,7 +342,7 @@ return [
     /*
     [
         'name' => 'Sperrstelle Buuseregg-Farnsburg',
-        'route' => 'sperrstelle-buuseregg-farnsburg',
+        'slug' => 'sperrstelle-buuseregg-farnsburg',
         'location' => [
             ['Farnsberg A', '47.495486/7.856027', ['B/HB-1401','B/HB-1402','B/HB-1403','B/HB-1404','B/HB-1405']],
             ['Farnsberg B', '47.495486/7.856027', ['B/HB-1406','B/HB-1407','B/HB-1408','B/HB-1409','B/HB-1410']],
@@ -359,7 +359,7 @@ return [
 /* template
         [
             'name' => '',
-            'route' => '',
+            'slug' => '',
             'location' => [
                 ['', ['B/HB-','B/HB-','B/HB-','B/HB-','B/HB-']],
                 ['', ['B/HB-','B/HB-','B/HB-','B/HB-','B/HB-']],

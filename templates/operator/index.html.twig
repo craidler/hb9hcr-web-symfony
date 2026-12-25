@@ -3,37 +3,36 @@
 {% block title %}Operator - HB9HCR{% endblock %}
 
 {% block body %}
-<div class="card">
+<div class="card" id="operator">
+    {{ include('partials/_card_header.html.twig', {category: 'Operator'}) }}
     <div class="card-body">
-        <h3>§ Logs</h3>
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Time</th>
-                    <th>Hunter</th>
-                    <th>Reference</th>
-                </tr>
-            </thead>
-            <tbody>
-            {% for log in logs %}
-                <tr>
-                    <td>{{ log.id }}</td>
-                    <td>{{ log.time|date('Y-m-d H:i')}}</td>
-                    <td>{{ log.hunter_call }}</td>
-                    <td>{{ log.reference.reference }} {{ log.reference.name }}</td>
-                </tr>
-            {% endfor %}
-            </tbody>
-        </table>
+        <h2>Welcome to HB9HCR</h2>
+        <div class="row">
+            <div class="col-12 col-md-6">
+                <p>Chris here — a Swiss radio amateur, vintage 1980, active on HF, UHF and VHF.</p>
+                <p>Three months of self-study, zero electronics background, and one <a href="https://www.bakom.admin.ch/de/amateurfunk-pruefungen" target="_blank" rel="noopener noreferrer">exam</a> later: HB9 licensed in 2019. Still proud of that one.</p>
+                <p>Then the silence hit. No contacts, no experience, no patience — and just like that, the fire went out.</p>
+                <p>At the start of 2026 I joined <a href="https:://hb9uf.ch" target="_blank" rel="noopener noreferrer">HB9UF</a> and <a href="https://uska.ch" target="_blank" rel="noopener noreferrer">USKA</a>, and lit it back up.</p>
+            </div>
+            <div class="col-12 col-md-6">
+                <figure class="polaroid">
+                    <img src="/image/page/herman.gif" alt="Herman Munster">
+                    <figcaption>HB9HCR is off the air</figcaption>
+                </figure>
+            </div>
+        </div>
     </div>
-    <div class="card-footer">
-        <span>Form 6.005 dfi / ALN 293-2257 / 2526.0799 / home</span>
-        <span class="float-end">
-            <a href="#top">
-                <i class="bi bi-caret-up-fill"></i>
-            </a>
-        </span>
+    <div class="card-body">
+        <h3>Shack</h3>
+        <div class="row">
+            <div class="col-12 col-md-6">
+            </div>
+            <div class="col-12 col-md-6">
+                <p>My shack? Anywhere under the sky, run­ning up to 120 whiskey. All out of the rear compartment of my truck.</p>
+                <p>Every QSO you log with me came from outdoors, with real effort behind it.</p>
+            </div>
+        </div>
     </div>
+    {{ include('partials/_card_footer.html.twig', {card: 'operator'}) }}
 </div>
 {% endblock %}

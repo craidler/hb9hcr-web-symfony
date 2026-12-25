@@ -1,0 +1,388 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block title %}Codan 9360 - Project - HB9HCR{% endblock %}
+
+{% set url_hirose = 'https://www.digikey.ch/de/products/detail/hirose-electric-co-ltd/SR30-10PF-7P-71/1125524' %}
+{% set url_manual_9350 = 'https://www.vk5pas.com/uploads/1/3/9/8/13982788/9350-manual.pdf' %}
+{% set url_manual_9360 = 'https://manuals.repeater-builder.com/Codan/Codan%209323-9360-9390-9780_TSM.pdf' %}
+{% set url_groups = 'https://groups.io/g/codan-amateur-radio' %}
+{% set url_wiki = 'https://en.wikipedia.org/wiki' %}
+
+{% block body %}
+<div class="card" id="project">
+    {{ include('partials/_card-header.html.twig', { title: 'Codan 9360', category: 'Project // Codan 9360'}) }}
+    <div class="card-body">
+        <h2>Codan 9360 Installation</h2>
+        <div class="row">
+            <div class="col-12">
+                <p>
+                    One of my auction-portal watchdogs started to bark after a few months I placed it to look out for {{external(url_wiki ~ '/Codan', 'Codan')}} radio equipment.
+                    So I finally got myself a used Codan 9360 with its 9366 Remote Control unit and an
+                    9350 Automatic Tuning Whip Antenna in nice, complete condition.
+                </p>
+                <h4>Content</h4>
+                <dl>
+                    <dt><a href="#firmware-changes">Firmware Changes</a></dt>
+                    <dd>applied with Codan's XP programming software</dd>
+                    <dt><a href="#hardware-changes">Hardware Changes</a></dt>
+                    <dd>to retrofit Option M for a CW key</dd>
+                    <dt><a href="#programming-cable">Programming Cable</a></dt>
+                    <dd>to interface with a computer through RS232</dd>
+                    <dt><a href="#transceiver-installation">Transceiver Installation</a></dt>
+                    <dd>in the rear compartment mobile shack</dd>
+                    <dt><a href="#antenna-installation">Antenna Installation</a></dt>
+                    <dd>on the truck's front bumper</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="card-body" id="firmware-changes">
+        <h3>Firmware changes</h3>
+        <div class="row">
+            <div class="col-12">
+                <p>
+                    The Codan 9360 was designed as a communications transceiver for use in the Australian outback, for law enforcement and 
+                    emergency organisations, military and NGO's. It became the de-facto standard shortwave communication equipment on 
+                    {{external('https://www.un.org/en/', 'United Nations')}} vehicles. Quick access and structuring frequencies in channels and 
+                    implementation of {{external(url_wiki ~ '/Selcall', 'Selcall')}} had priority in the design which resulted in the transceiver 
+                    being a channel based one - not what we like as radio amateurs. So let's change that.
+                </p>
+            </div>
+            <div class="col-12 col-md-6 col-md-ps-0">
+                <p>
+                    After a bit of research I found the 1994 Codan XP Software on {{external(url_groups ~ '/files/Software/XP', 'Groups.io')}}
+                    which I downloaded and extracted to a local directory.
+                </p>
+                <figure class="polaroid">
+                    <pre>-rw-r--r--. CONFIG.XP
+-rw-r--r--. CONFIG.XP3
+-rw-r--r--. CONFIG.XPM
+drwxr-xr-x. DATA/
+-rw-r--r--. DDINSTAL.EXE
+-rw-r--r--. DNGLINST.W95
+-rw-r--r--. INSTALL.CFG
+-rw-r--r--. INSTALL.EXE
+-rw-r--r--. INST.EXE
+-rw-r--r--. ISOSEL.EXE
+-rw-r--r--. MOREINFO.BAT
+-rw-r--r--. MOREINFO.TXT
+-rw-r--r--. README.BAT
+-rw-r--r--. README.TXT
+-rw-r--r--. SSIACT.386
+-rw-r--r--. TCVROPT.CFG
+-rw-r--r--. WINSSI.DLL
+drwxr-xr-x. X2/
+-rw-r--r--. X-2.EXE
+drwxr-xr-x. X3/
+-rw-r--r--. X-3.BAK
+-rw-r--r--. X-3.EXE
+-rw-r--r--. X3RTDSEL.EXE
+drwxr-xr-x. XM/
+-rw-r--r--. X-M.EXE
+-rw-r--r--. XP.EXE
+-rw-r--r--. XPMENU.CFG</pre>
+                    <figcaption>unpacked software</figcaption>
+                </figure>
+                <p>
+                    To have all possible options of programmable transceivers displayed in the startup screen,
+                    a null-byte file <i>TCVROPT.CFG</i> has to be present.
+                </p>
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/project/{{slug}}/xp.startup.png" alt="software startup screen">
+                    </div>
+                    <figcaption>software startup screen</figcaption>
+                </figure>
+                <p>
+                    On Linux I am starting the program in a {{external(url_wiki ~ '/DOSBox', 'DOSBox')}}.
+                </p>
+            </div>
+            <div class="col-12 col-md-6 col-md-pe-0">
+                <p>
+                    To allow bypassing the channel logic of the transceiver, the firmware's factory settings must be changed.
+                    The programming software hides these settings per default but they can be unlocked by hexediting a few flags in the executable.
+                </p>
+                <p>
+                    Luckily, the required changes have been extracted from an Australian forum and documented on 
+                    {{external(url_groups ~ '/files/Software/XP/FactoryModeX3hack.docx', 'Groups.io')}} too.
+                </p>
+                <figure class="polaroid">
+                    <pre>152D6 01 -> 00    2441E 00 -> 01    1A8A2 01 -> 00
+26CDD 01 -> 00    1AACD 01 -> 00    27EB6 01 -> 00
+1AAE6 01 -> 00    51A6B 01 -> 00    1AD79 01 -> 00
+51CFD 01 -> 00    1B0B0 01 -> 00    1D1FD 01 -> 00</pre>
+                    <figcaption>bytes to flip</figcaption>
+                </figure>
+                <p>
+                    As the Codan 9360 is programmed with the <i>X-3.EXE</i> program, I modified this compilation.
+                </p>
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/project/{{slug}}/xp.options.png" alt="factory options unlocked">
+                    </div>
+                    <figcaption>factory options unlocked</figcaption>
+                </figure>
+                <p>
+                    For bypassing the channel logic, enable <i>Dev Mode (&#9679;) S</i> via the software's 
+                    <i>Options > Factory Masks > Page 1</i>, save and write the device.
+                </p>
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/project/{{slug}}/xp.factory-masks.png" alt="factory options unlocked">
+                    </div>
+                    <figcaption>factory options unlocked</figcaption>
+                </figure>
+                <p>
+                    This enables <i>free-tuning</i> for transmission.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="card-body" id="programming-cable">
+        <h3>Programming Cable</h3>
+        <div class="row">
+            <div class="col-12">
+                <p>
+                    Having the software ready to read and write the transceiver - without a 
+                    {{external(url_manual_9360 ~ '#page=104', 'Programming Cable')}} there is not much to do with the software alone. 
+                    A close read of {{external(url_manual_9360 ~ '#page=92', 'Manual Page 2-1')}} reveals there actually exist
+                    two ways to interface the Codan 9360: Through the {{external(url_manual_9360 ~ '#page=101', 'Microphone Connector')}} on the head unit or 
+                    the dedicated {{external(url_manual_9360 ~ '#page=103', 'RS232 Connector')}} on the transceiver's rear panel.
+                    Both options use {{external(url_wiki ~ '/RS-232', 'RS232')}}.
+                </p>
+            </div>
+            <div class="col-12 col-md-6 col-md-ps-0">
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/project/{{slug}}/codan-9366.head-unit.png" alt="Head Unit Microphone Outlet">
+                    </div>
+                    <figcaption>Head Unit Microphone Outlet</figcaption>
+                </figure>
+            </div>
+            <div class="col-12 col-md-6 col-md-pe-0">
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/project/{{ slug }}/codan-9360.rear-outlet.png" alt="Rear Panel RS232 Outlet J101">
+                    </div>
+                    <figcaption>Rear Panel RS232 Outlet J101</figcaption>
+                </figure>
+            </div>
+            <div class="col-12">
+                <p>
+                    On the computer end I want to use {{external(url_wiki ~ '/USB', 'USB')}} instead of the old fashioned 
+                    {{external(url_wiki ~ '/D-subminiature#DE-9_connectors', 'DE9')}} connector. 
+                    My computer does not have a DB9 outlet, so I chose to buy an USB-C to DB9 cable.
+                    From this I want to connect two different plugs: A 3.5mm TRS 
+                    {{external(url_wiki ~ '/Phone_connector_(audio)', 'Phone Connector')}} and a 
+                    {{external(url_hirose, 'Hirose SR30-10PF-7P-71')}}.
+                    Here the schematic I came up with:
+                </p> 
+            </div>
+            <div class="col-12 px-0">
+                <figure class="polaroid">
+                    <img src="/image/project/{{slug}}/cable.schematic.png" alt="programming cable schematic">
+                    <figcaption>programming cable schematic</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+    <div class="card-body" id="hardware-changes">
+        <h3>Hardware Changes</h3>
+        <div class="row">
+            <div class="col-12">
+                <p>
+                    As I like to participate in the <a href="{{path('app_bota_index')}}">BOTA</a> programme in 
+                    {{external(url_wiki ~ '/Continuous_wave', 'CW')}} mode and the 
+                    Codan 9360 misses the option to plug in a key, I did some research in the documentation and
+                    schematics I found the transceiver actually has basic capability to transmit SSB CW.
+                </p>
+            </div>
+            <div class="col-12 col-md-6 col-md-ps-0">
+                <p>
+                    Codan had its way of naming options of their transceivers. 
+                    Called <a href="{{external(url_manual_9360 ~ '#page=155', 'Option M')}} was a factory fitted option
+                    which simply added a 2-pole JAE connector {{external(url_manual_9360 ~ '#page=37', 'P207')}} on 
+                    junction {{external(url_manual_9360 ~ '#page=104', 'J204')}} leading to a phone socket to the rear of the chassis.
+                </p>
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/project/{{ slug }}/codan-9360.p207-socket.png" alt="P207 socket">
+                    </div>
+                    <figcaption>P207 socket</figcaption>
+                </figure>
+                <p>
+                    A passthrough measuring on both poles to the chassis reveals which pin on P207 is ground.
+                </p>
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/project/{{ slug }}/codan-9360.p207-connector.png" alt="P207 connector">
+                    </div>
+                    <figcaption>P207 connector</figcaption>
+                </figure>
+                <p class="d-none">
+                    Do not short the circuit permanently by connecting the wrong pin with the socket's sleeve.
+                </p>
+            </div>
+            <div class="col-12 col-md-6 col-md-pe-0">
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/project/{{ slug }}/codan-9360.rear-panel.png" alt="Rear Panel">
+                    </div>
+                    <figcaption>Rear Panel</figcaption>
+                </figure>
+                <p>
+                    The aluminum chassis already has had a hole cut out and a mark <i>CW</i> from the factory - 
+                    simply stitch through the label to retrofit the socket.
+                </p>
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/project/{{ slug }}/codan-9360.rear-outlet.png" alt="CW Outlet">
+                    </div>
+                    <figcaption>CW Outlet</figcaption>
+                </figure>
+                <p>
+                    Closing this circuit causes the transceiver to modulate a 800Hz tone onto the currently set transmit frequency, LSB or USB.
+                    This tone can also be heard on the speaker. 
+                </p>            
+            </div>
+            <div class="col-12">
+                <p>
+                    The transceiver has no built-in {{external(url_wiki ~ '/Keyer', 'Keyer')}} circuit
+                    or logic as it only supported {{external(url_wiki ~ '/Telegraph_key#mwMQ', 'Straight Keys')}}. So I decided to build my own
+                    with a separate project <a href="{{ path('app_project_item', {slug: 'hb9hcr-keyer'})}}" target="_blank">HB9HCR Keyer</a>
+                    enabling me to use my {{external(url_wiki ~ 'Telegraph_key#mwyg', 'Paddle')}}.
+                </p>
+                <p>
+                    For CW mode, the transceiver's standard 2.5kHz filter for SSB is very wide and I expect it to be exhausting to operate.
+                    I might build an AF DSP module later to cover this, or, find a solution for Codan switched 500Hz filtering which is
+                    already somewhat prepared on the transceiver board.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="card-body" id="transceiver-installation">
+        <h3>Transceiver Installation</h3>
+        <div class="row">
+            <div class="col-12">
+                <p>
+                    As you may know, my shack is completely mobile - built into my truck's rear compartment.
+                   The Codan 9360 is a mobile configuration and served somewhere with
+                    {{external('https://www.vtg.admin.ch/de/swisscoy-kfor', 'Swisscoy KFOR')}}, this is just perfect match.
+                    For details of the shack build head over to my project 
+                    <a href="{{path('app_project_item', {slug: 'hdj80-shack'})}}">HDJ80 Shack</a>.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="card-body" id="antenna-installation">
+        <h3>Antenna Installation</h3>
+        <div class="row">
+            <div class="col-12">
+                <p>
+                    The Codan 9350 autotuning antenna system is being mounted on the front bumper like shown on
+                    {{external(url_manual_9350 ~ '#page=15', 'Handbook 3-3')}}.
+                    At least until someone tells me off about it, because mounting on the rear bumper is 
+                    for certain reasons a bit more complicated.
+                </p>
+            </div>
+            <div class="col-12 col-md-6 col-md-ps-0">
+                <p>
+                    The bumper is made from 6mm steel. General instructions in {{external(url_manual_9350 ~ '#page=13', 'Handbook 3-1')}}
+                    demand a solid mounting base of 10 to 12mm thick metal - this is brutal.
+                    To reach the recommended strength, I need to add some more steel.
+                </p>
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/project/{{ slug }}/codan-9350.plate-prototype.png" alt="Mounting Plate Prototype">
+                    </div>
+                    <figcaption>Mounting Plate Prototype</figcaption>
+                </figure>
+                <p>
+                    After prototyping I ordered two 3mm thick 80x80mm steel plates from a metal workshop with a 
+                    15kW laser to sandwich the bumper in between. I know additional screws would increase strength
+                    but I hope the sandwich is enough for mostly on-road usage. The antenna itself is mounted with a 
+                    16mm bolt.
+                </p>
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/project/{{ slug }}/codan-9350.plate.png" alt="80x80x3mm Steel Mounting Plates">
+                    </div>
+                    <figcaption>80x80x3mm Steel Mounting Plates</figcaption>
+                </figure>
+                <p>
+                    The location on the bumper is in direct proximity of a corner, which helps prevent bending.
+                    Let's hope this is enough.
+                </p>
+            </div>
+            <div class="col-12 col-md-6 col-md-pe-0">
+                <p>
+                    Codan shipped a 6m {{external(url_wiki ~ '/RG-58', 'RG58')}} and 6-pole control cable with the transceiver.
+                    I only own the original control cable which has a {{external(url_wiki ~ '/D-subminiature', 'DE15')}} and a 
+                    {{external(url_wiki ~ '/U.S._Military_connector_specifications#mwlQ', 'Mil-DTL-26482')}} connector, 
+                    both {{external(url_wiki ~ '/Amphenol', 'Amphenol')}}, soldered on each end.
+                </p>
+                <p>
+                    These connectors are very bulky and I desoldered the DB15 to lead the cable through the truck's existing,
+                    narrow holes in its {{external(url_wiki ~ '/Firewall_(engine)', 'Firewall')}} all the way to the rear
+                    compartment where I soldered it back together.
+                </p>
+                <div class="row">
+                    <div class="col-12 col-md-6">
+                        <figure class="polaroid crt">
+                            <div>
+                                <img src="/image/project/{{ slug }}/codan-9350.de15-00.png" alt="DE15 upper pinout">
+                            </div>
+                            <figcaption>DE15 upper pinout</figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <figure class="polaroid crt">
+                            <div>
+                                <img src="/image/project/{{ slug }}/codan-9350.de15-01.png" alt="DE15 lower pinout">
+                            </div>
+                            <figcaption>DE15 lower pinout</figcaption>
+                        </figure>
+                    </div>
+                </div>
+                <p>
+                    Just to be super sure I took pictures of the wiring before desoldering even if the cable
+                    pins are documented in {{external(url_manual_9350 ~ '#page=20', 'Handbook 3-8')}}.
+                </p>
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/project/{{ slug }}/codan-9350.control-cable.png" alt="DE15 Desoldered">
+                    </div>
+                    <figcaption>DE15 Desoldered</figcaption>
+                </figure>
+                <p>
+                    For the RG58 I simply laid a new one and crimped {{external(url_wiki ~ '/', 'UHF Connectors')}}.
+                </p>
+            </div>
+            <div class="col-12">
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/project/{{ slug }}/codan-9350.mounted.png" alt="Antenna mounted">
+                    </div>
+                    <figcaption>Antenna mounted</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <h3>References / Resources</h3>
+        <div class="row">
+            <div class="col-12">
+                <dl>
+                    <dt>{{external(url_manual_9360, 'Technical Service Manual')}}</dt>
+                    <dd>for the Codan 9360 and other transceivers</dd>
+                    <dt>{{external(url_groups, 'Radio Amateur Group')}}</dt>
+                    <dd>sharing about Codan topics</dd>
+                    <dt>{{external(url_manual_9350, 'Handbook')}}</dt>
+                    <dd>for the Codan 9350 Automatic Tuning Whip Antenna</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    {{ include('partials/_card-footer.html.twig', {card: 'project'}) }}
+</div>
+{% endblock %}
