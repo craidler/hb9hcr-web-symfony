@@ -3,13 +3,16 @@
     --bs-body-color: #ece4d3;
     --bs-border-color: #555;
     --bs-border-radius: 0;
+    --bs-border-radius-sm: 0;
     --bs-font-monospace: monospace;
     --bs-font-pixel: 'Silkscreen';
     --bs-body-font-family: var(--bs-font-monospace);
     --bs-body-line-height: 1.75;
+
     --theme-color-link: var(--theme-color-accent);
     --theme-color-heading: #fff;
     --theme-color-accent: #66ee66;
+    --theme-color-accent-hover: #77ff77;
     --theme-color-active: #fff;
     --theme-color-header: #666;
     --theme-color-footer: var(--theme-color-header);
@@ -577,4 +580,20 @@ dd::after {
     49%   { opacity: 0; }
     50%   { opacity: 100; }
     100% { opacity: 100; }
+}
+
+
+.btn-primary {
+    --bs-btn-color: var(--bs-body-bg);
+    --bs-btn-bg: var(--theme-color-accent);
+    --bs-btn-border-color: var(--theme-color-accent);
+    --bs-btn-hover-color: var(--bs-body-bg);
+    --bs-btn-hover-bg: var(--theme-color-accent-hover);
+    --bs-btn-hover-border-color: var(--theme-color-accent-hover);
+    --bs-btn-active-bg: var(--theme-color-accent);
+    --bs-btn-active-border-color: var(--theme-color-accent);
+}
+
+.btn {
+    --bs-btn-border-radius: 0;
 }
