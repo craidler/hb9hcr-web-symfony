@@ -1,0 +1,42 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block title %}Other - HB9HCR{% endblock %}
+
+{% block body %}
+<div class="card">
+    {{ include('partials/card-header.html.twig', { category: 'Other' }) }}
+    <div class="card-body">
+        <h2>Other</h2>
+        <div class="row">
+            <div class="col-12">
+                <h4>Content</h4>
+                <dl>
+                    <dt><a href="#mufd-chart">MUFD Chart</a></dt>
+                    <dd>of the maximum usable frequency</dd>
+                    <dt><a href="#fof2-chart">FOF2 Chart</a></dt>
+                    <dd>of the critical frequency of F2 layer</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="card-body" id="mufd-chart">
+        <h3>MUFD Chart</h3>
+        <figure class="polaroid">
+            <div>
+                <img src="https://prop.kc2g.com/renders/current/mufd-normal-now.svg?v={{ date().timestamp }}" alt="MUFD Chart">
+            </div>
+            <figcaption>MUFD Chart by prop.kc2g.com</figcaption>
+        </figure>
+    </div>
+    <div class="card-body" id="fof2-chart">
+        <h3>FOF2 Chart</h3>
+        <figure class="polaroid">
+            <div>
+                <img src="https://prop.kc2g.com/renders/current/fof2-normal-now.svg?v={{ date().timestamp }}" alt="FOF2 Chart">
+            </div>
+            <figcaption>FOF2 Chart by prop.kc2g.com</figcaption>
+        </figure>
+    </div>
+    {{ include('partials/card-footer.html.twig') }}
+</div>
+{% endblock %}

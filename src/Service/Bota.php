@@ -32,7 +32,7 @@ class Bota
                 'auth_bearer' => $this->getToken(),
             ]);
 
-            $item->expiresAfter(3600);
+            $item->expiresAfter(86400);
             return $response->getContent();
         }));
 
@@ -87,7 +87,7 @@ class Bota
                 unset($object->long);
             }
 
-            $item->expiresAfter(3600);
+            $item->expiresAfter(86400);
             return json_encode($objects);
         }));
     }

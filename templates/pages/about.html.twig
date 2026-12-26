@@ -4,7 +4,7 @@
 
 {% block body %}
 <div class="card" id="operator">
-    {{ include('partials/card-header.html.twig', {category: 'Operator'}) }}
+    {{ include('partials/card-header.html.twig', {category: 'About'}) }}
     <div class="card-body" id="welcome">
         <h2>Welcome to HB9HCR</h2>
         <div class="row">
@@ -21,7 +21,7 @@
                 <p>
                     At the start of 2026 I joined {{ external('https://hb9uf.ch', 'HB9UF') }} and 
                     {{ external('https://uska.ch', 'USKA') }}, and lit it back up.
-                    Since then a lot of tinkering happened - read on!
+                    Since then a lot of <a href="{{ internal(path('app_project_index')) }}">tinkering</a> happened - read on!
                 </p>
             </div>
             <div class="col-12 col-md-6 col-md-pe-0">
@@ -33,7 +33,7 @@
                 <h4>Publications</h4>
                 <dl>
                     <dt><a href="/download/HBradio_26-06.pdf" download>HBradio 6/2026</a></dt>
-                    <dd>has a small article about my BOTA experience</dd>
+                    <dd>printed a little article about my BOTA experience</dd>
                 </dl>
             </div>
         </div>
@@ -63,9 +63,9 @@
                 <h4>Equipment</h4>
                 <dl>
                     <dt>Codan 9360</dt>
-                    <dd>HF SSB Transceiver modified as <a href="{{ internal(path('app_project_item', {slug: 'codan-9360'})) }}#antenna-installation">Project - Codan 9360</a></dd>
+                    <dd>HF SSB Transceiver modified as project <a href="{{ internal(path('app_project_item', {slug: 'codan-9360'})) }}">Codan 9360</a></dd>
                     <dt>Codan 9350</dt>
-                    <dd>Automatic Tuning Whip Antenna installed with <a href="{{ internal(path('app_project_item', {slug: 'codan-9360'})) }}#antenna-installation">Project - Codan 9350</a></dd>
+                    <dd>Automatic Tuning Whip Antenna installed during project <a href="{{ internal(path('app_project_item', {slug: 'codan-9360'})) }}#antenna-installation">Codan 9360</a></dd>
                     <dt>Yaesu FT-891</dt>
                     <dd>All-Mode Transceiver</dd>
                     <dt>Yaesu FT-875D</dt>

@@ -17,7 +17,7 @@
             <div class="col-12">
                 <p>
                     One of my auction-portal watchdogs started to bark after a few months I placed it to look out for {{external(url_wiki ~ '/Codan', 'Codan')}} radio equipment.
-                    So I finally got myself a used Codan 9360 with its 9366 Remote Control unit and an
+                    So I finally got myself a used Codan 9360 with its 9366 Control Head and an
                     9350 Automatic Tuning Whip Antenna in nice, complete condition.
                 </p>
                 <h4>Content</h4>
@@ -170,7 +170,7 @@ drwxr-xr-x. XM/
             <div class="col-12">
                 <p>
                     On the computer end I want to use {{external(url_wiki ~ '/USB', 'USB')}} instead of the old fashioned 
-                    {{external(url_wiki ~ '/D-subminiature#DE-9_connectors', 'DE9')}} connector. 
+                    {{external(url_wiki ~ '/D-subminiature#DE-9_connectors', 'DB9')}} connector. 
                     My computer does not have a DB9 outlet, so I chose to buy an USB-C to DB9 cable.
                     From this I want to connect two different plugs: A 3.5mm TRS 
                     {{external(url_wiki ~ '/Phone_connector_(audio)', 'Phone Connector')}} and a 
@@ -179,9 +179,11 @@ drwxr-xr-x. XM/
                 </p> 
             </div>
             <div class="col-12 px-0">
-                <figure class="polaroid">
-                    <img src="/image/project/{{slug}}/cable.schematic.png" alt="programming cable schematic">
-                    <figcaption>programming cable schematic</figcaption>
+                <figure class="polaroid grid-bg">
+                    <div>
+                        <img src="/image/project/{{slug}}/cable.schematic.svg" alt="Programming Cable Schematic" class="p-3">
+                    </div>
+                    <figcaption>Programming Cable Schematic</figcaption>
                 </figure>
             </div>
         </div>
@@ -323,7 +325,7 @@ drwxr-xr-x. XM/
                     both {{external(url_wiki ~ '/Amphenol', 'Amphenol')}}, soldered on each end.
                 </p>
                 <p>
-                    These connectors are very bulky and I desoldered the DB15 to lead the cable through the truck's existing,
+                    These connectors are very bulky and I unsoldered the DE15 to lead the cable through the truck's existing,
                     narrow holes in its {{external(url_wiki ~ '/Firewall_(engine)', 'Firewall')}} all the way to the rear
                     compartment where I soldered it back together.
                 </p>
@@ -353,19 +355,63 @@ drwxr-xr-x. XM/
                     <div>
                         <img src="/image/project/{{ slug }}/codan-9350.control-cable.png" alt="DE15 Desoldered">
                     </div>
-                    <figcaption>DE15 Desoldered</figcaption>
+                    <figcaption>DE15 unsoldered</figcaption>
                 </figure>
+            </div>
+            <div class="col-12 col-md-6 col-md-ps-0">
+                <div class="row">
+                    <div class="col-12 col-md-6">
+                        <figure class="polaroid crt">
+                            <div>
+                                <img src="/image/project/{{ slug }}/codan-9350.installed-00.png" alt="Antenna installed">
+                            </div>
+                            <figcaption>Antenna installed</figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <figure class="polaroid crt">
+                            <div>
+                                <img src="/image/project/{{ slug }}/codan-9350.installed-01.png" alt="Antenna installed">
+                            </div>
+                            <figcaption>Antenna installed</figcaption>
+                        </figure>                
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
                 <p>
-                    For the RG58 I simply laid a new one and crimped {{external(url_wiki ~ '/', 'UHF Connectors')}}.
+                    On one of my tours years ago through {{ external(url_wiki ~ '/Western_Sahara', 'Western Sahara') }}, 
+                    I saw a Codan 9350 on a truck.
+                </p> 
+                <p>
+                    Later, when I drilled the 16 mm hole for a heavy {{external(url_wiki ~ '/UHF_connector', 'UHF')}} socket,
+                    I remembered that setup and already knew I would get one someday too. 
+                </p> 
+                <p>
+                    So the hole was already in the right spot &mdash; just waiting for the right antenna.
                 </p>
             </div>
-            <div class="col-12">
+            <div class="col-12 col-md-6 col-md-ps-0">
                 <figure class="polaroid crt">
                     <div>
-                        <img src="/image/project/{{ slug }}/codan-9350.mounted.png" alt="Antenna mounted">
+                        <img src="/image/project/{{ slug }}/codan-9350.mounted-00.png" alt="Antenna mounted">
                     </div>
                     <figcaption>Antenna mounted</figcaption>
                 </figure>
+            </div>
+            <div class="col-12 col-md-6 col-md-pe-0">
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/project/{{ slug }}/codan-9350.mounted-01.png" alt="Antenna mounted">
+                    </div>
+                    <figcaption>Antenna mounted</figcaption>
+                </figure>
+            </div>
+            <div class="col-12">
+                <p>
+                    The braid got tucked away and connected to the bumper after I took these pictures.
+                    For the feedline I simply laid a new RG58 and crimped UHF connectors.
+                </p>
             </div>
         </div>
     </div>

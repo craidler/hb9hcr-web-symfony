@@ -84,20 +84,7 @@
         </div>
     </div>
     {% endif %}
-    <div class="card-body" id="related">
-        <h3>
-            <span>{{operations|length}}</span>
-            <span>Related</span>
-        </h3>
-            <div class="row">
-                <div class="col-12">
-                {% for operation in operations %}
-                    <span><a href="{{ internal(path('app_bota_operation',{slug: operation.slug})) }}">{{operation.name|replace({'Artilleriestellung':'', 'Sperrstelle':''})}}</a></span>
-                {% endfor %}
-                </div>
-            </div>
-        </h3>
-    </div>
+    {{ include('partials/bota-operations.html.twig', {title: 'Related', quantity: operations|length }) }}
     {{ include('partials/card-footer.html.twig') }}
 </div>
 {% endblock %}

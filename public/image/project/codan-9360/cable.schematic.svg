@@ -1,0 +1,2196 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="406.84335"
+   height="139.66731"
+   viewBox="7 -280.4 406.84335 139.66732"
+   version="1.1"
+   id="svg67"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs67" />
+  <title
+     id="title1">Programming Cable</title>
+  <style
+     type="text/css"
+     id="style1">
+path, polyline, polygon {stroke-linejoin:round;}
+rect, circle, ellipse, polyline, line, polygon, path
+    </style>
+  <g
+     id="g1"
+     c_spiceCmd="null"
+     c_para="Prefix Start`1"
+     importFlag=""
+     c_portOfADImportHack=""
+     c_transformList=""
+     transform="translate(-12.739982,-11.852668)">
+    <g
+       c_origin="60,-195"
+       c_para="package`DB9-TH_X0209WT7W5`Contributor`lcsc`Supplier`LCSC`Supplier Part`C7464458`Manufacturer`XKB Connection(中国星坤)`Manufacturer Part`X0209WT7W5`JLCPCB Part Class`Extended Part`spicePre`U`spiceSymbolName`X0209WT7W5`"
+       c_partid="part_lib_gge4dfc8ce743d42579"
+       id="gge4dfc8ce743d42579"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart"
+       puuid="5f0954f82758464e97b7991b5fd6030f"
+       uuid="917899c256cd40139780b666e6529dd2"
+       convert_to_pcb="yes"
+       datastrid="663f4eed965446a289b04680ae87b833"
+       pdatastrid="404a876ba3d4485aa76931623d3ea64a"
+       utime="1754359150"
+       add_into_bom="yes">
+      <g
+         c_partid="part_annotation"
+         id="gge32236"
+         c_shapetype="group"
+         transform="translate(-0.3366713)">
+        <text
+           c_note="note_name"
+           x="69.080002"
+           y="-251.78999"
+           fill="#ece4d3"
+           font-family="monospace"
+           font-size=".5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="middle"
+           id="text1">DB9</text>
+      </g>
+      <g
+         c_partid="part_annotation"
+         id="gge32242"
+         c_shapetype="group">
+        <text
+           c_note="note_pre"
+           x="65.709999"
+           y="-261.79001"
+           fill="#ece4d3"
+           font-family="monospace"
+           font-size=".5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="middle"
+           id="text2">PC</text>
+      </g>
+      <polyline
+         points="73 -215 80 -215"
+         stroke="#ece4d3"
+         id="gge32248"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="73 -235 80 -235"
+         stroke="#ece4d3"
+         id="gge32251"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="73 -195 80 -195"
+         stroke="#ece4d3"
+         id="gge32254"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="80 -225 63 -225"
+         stroke="#ece4d3"
+         id="gge32257"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="73 -175 80 -175"
+         stroke="#ece4d3"
+         id="gge32260"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="80 -205 63 -205"
+         stroke="#ece4d3"
+         id="gge32263"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="73 -155 80 -155"
+         stroke="#ece4d3"
+         id="gge32266"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="80 -185 63 -185"
+         stroke="#ece4d3"
+         id="gge32269"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="80 -165 63 -165"
+         stroke="#ece4d3"
+         id="gge32272"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <circle
+         cx="60"
+         cy="-165"
+         id="gge32275"
+         locked="0"
+         stroke="#ece4d3"
+         stroke-width="1"
+         fill="none"
+         r="3" />
+      <circle
+         cx="60"
+         cy="-185"
+         id="gge32278"
+         locked="0"
+         stroke="#ece4d3"
+         stroke-width="1"
+         fill="none"
+         r="3" />
+      <circle
+         cx="60"
+         cy="-205"
+         id="gge32281"
+         locked="0"
+         stroke="#ece4d3"
+         stroke-width="1"
+         fill="none"
+         r="3" />
+      <circle
+         cx="60"
+         cy="-225"
+         id="gge32284"
+         locked="0"
+         stroke="#ece4d3"
+         stroke-width="1"
+         fill="none"
+         r="3" />
+      <circle
+         cx="70"
+         cy="-155"
+         id="gge32287"
+         locked="0"
+         stroke="#ece4d3"
+         stroke-width="1"
+         fill="none"
+         r="3" />
+      <circle
+         cx="70"
+         cy="-175"
+         id="gge32290"
+         locked="0"
+         stroke="#ece4d3"
+         stroke-width="1"
+         fill="none"
+         r="3" />
+      <circle
+         cx="70"
+         cy="-195"
+         id="gge32293"
+         locked="0"
+         stroke="#ece4d3"
+         stroke-width="1"
+         fill="none"
+         r="3" />
+      <circle
+         cx="70"
+         cy="-215"
+         id="gge32296"
+         locked="0"
+         stroke="#ece4d3"
+         stroke-width="1"
+         fill="none"
+         r="3" />
+      <circle
+         cx="70"
+         cy="-235"
+         id="gge32299"
+         locked="0"
+         stroke="#ece4d3"
+         stroke-width="1"
+         fill="none"
+         r="3" />
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="1"
+         c_origin="100,-235"
+         id="gge32302"
+         locked="0"
+         c_rotation="0">
+        <text
+           x="75"
+           y="-232"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="end"
+           c_pinname="1"
+           display="none"
+           id="text3">1</text>
+        <text
+           x="85"
+           y="-236"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="start"
+           c_pinnumber="1"
+           id="text4">1</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="100"
+           cy="-235"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle4" />
+        <path
+           d="M 100,-235 H 80"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           id="path4" />
+        <circle
+           cx="83"
+           cy="-235"
+           r="3"
+           stroke="#ece4d3"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle5" />
+        <path
+           d="m 80,-238 -3,3 3,3"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           display="none"
+           id="path5" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="2"
+         c_origin="100,-215"
+         id="gge32323"
+         locked="0"
+         c_rotation="0">
+        <text
+           x="75"
+           y="-212"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="end"
+           c_pinname="2"
+           display="none"
+           id="text5">2</text>
+        <text
+           x="85"
+           y="-216"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="start"
+           c_pinnumber="2"
+           id="text6">2</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="100"
+           cy="-215"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle6" />
+        <path
+           d="M 100,-215 H 80"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           id="path6" />
+        <circle
+           cx="83"
+           cy="-215"
+           r="3"
+           stroke="#ece4d3"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle7" />
+        <path
+           d="m 80,-218 -3,3 3,3"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           display="none"
+           id="path7" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="3"
+         c_origin="100,-195"
+         id="gge32344"
+         locked="0"
+         c_rotation="0">
+        <text
+           x="75"
+           y="-192"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="end"
+           c_pinname="3"
+           display="none"
+           id="text7">3</text>
+        <text
+           x="85"
+           y="-196"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="start"
+           c_pinnumber="3"
+           id="text8">3</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="100"
+           cy="-195"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle8" />
+        <path
+           d="M 100,-195 H 80"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           id="path8" />
+        <circle
+           cx="83"
+           cy="-195"
+           r="3"
+           stroke="#ece4d3"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle9" />
+        <path
+           d="m 80,-198 -3,3 3,3"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           display="none"
+           id="path9" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="4"
+         c_origin="100,-175"
+         id="gge32365"
+         locked="0"
+         c_rotation="0">
+        <text
+           x="75"
+           y="-172"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="end"
+           c_pinname="4"
+           display="none"
+           id="text9">4</text>
+        <text
+           x="85"
+           y="-176"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="start"
+           c_pinnumber="4"
+           id="text10">4</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="100"
+           cy="-175"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle10" />
+        <path
+           d="M 100,-175 H 80"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           id="path10" />
+        <circle
+           cx="83"
+           cy="-175"
+           r="3"
+           stroke="#ece4d3"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle11" />
+        <path
+           d="m 80,-178 -3,3 3,3"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           display="none"
+           id="path11" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="5"
+         c_origin="100,-155"
+         id="gge32386"
+         locked="0"
+         c_rotation="0">
+        <text
+           x="75"
+           y="-152"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="end"
+           c_pinname="5"
+           display="none"
+           id="text11">5</text>
+        <text
+           x="85"
+           y="-156"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="start"
+           c_pinnumber="5"
+           id="text12">5</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="100"
+           cy="-155"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle12" />
+        <path
+           d="M 100,-155 H 80"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           id="path12" />
+        <circle
+           cx="83"
+           cy="-155"
+           r="3"
+           stroke="#ece4d3"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle13" />
+        <path
+           d="m 80,-158 -3,3 3,3"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           display="none"
+           id="path13" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="6"
+         c_origin="100,-225"
+         id="gge32407"
+         locked="0"
+         c_rotation="0">
+        <text
+           x="75"
+           y="-222"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="end"
+           c_pinname="6"
+           display="none"
+           id="text13">6</text>
+        <text
+           x="85"
+           y="-226"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="start"
+           c_pinnumber="6"
+           id="text14">6</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="100"
+           cy="-225"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle14" />
+        <path
+           d="M 100,-225 H 80"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           id="path14" />
+        <circle
+           cx="83"
+           cy="-225"
+           r="3"
+           stroke="#ece4d3"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle15" />
+        <path
+           d="m 80,-228 -3,3 3,3"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           display="none"
+           id="path15" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="7"
+         c_origin="100,-205"
+         id="gge32428"
+         locked="0"
+         c_rotation="0">
+        <text
+           x="75"
+           y="-202"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="end"
+           c_pinname="7"
+           display="none"
+           id="text15">7</text>
+        <text
+           x="85"
+           y="-206"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="start"
+           c_pinnumber="7"
+           id="text16">7</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="100"
+           cy="-205"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle16" />
+        <path
+           d="M 100,-205 H 80"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           id="path16" />
+        <circle
+           cx="83"
+           cy="-205"
+           r="3"
+           stroke="#ece4d3"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle17" />
+        <path
+           d="m 80,-208 -3,3 3,3"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           display="none"
+           id="path17" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="8"
+         c_origin="100,-185"
+         id="gge32449"
+         locked="0"
+         c_rotation="0">
+        <text
+           x="75"
+           y="-182"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="end"
+           c_pinname="8"
+           display="none"
+           id="text17">8</text>
+        <text
+           x="85"
+           y="-186"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="start"
+           c_pinnumber="8"
+           id="text18">8</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="100"
+           cy="-185"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle18" />
+        <path
+           d="M 100,-185 H 80"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           id="path18" />
+        <circle
+           cx="83"
+           cy="-185"
+           r="3"
+           stroke="#ece4d3"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle19" />
+        <path
+           d="m 80,-188 -3,3 3,3"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           display="none"
+           id="path19" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="9"
+         c_origin="100,-165"
+         id="gge32470"
+         locked="0"
+         c_rotation="0">
+        <text
+           x="75"
+           y="-162"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="end"
+           c_pinname="9"
+           display="none"
+           id="text19">9</text>
+        <text
+           x="85"
+           y="-166"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="start"
+           c_pinnumber="9"
+           id="text20">9</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="100"
+           cy="-165"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle20" />
+        <path
+           d="M 100,-165 H 80"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           id="path20" />
+        <circle
+           cx="83"
+           cy="-165"
+           r="3"
+           stroke="#ece4d3"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle21" />
+        <path
+           d="m 80,-168 -3,3 3,3"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           display="none"
+           id="path21" />
+      </g>
+      <polyline
+         points="80 -155 80 -235"
+         stroke="#ece4d3"
+         id="gge32491"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="11"
+         c_origin="30,-205"
+         id="gge32494"
+         locked="0"
+         c_rotation="180">
+        <text
+           x="55"
+           y="-202"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="start"
+           c_pinname="MH2"
+           display="none"
+           id="text21">MH2</text>
+        <text
+           x="45"
+           y="-206"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="end"
+           c_pinnumber="11"
+           id="text22">11</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="30"
+           cy="-205"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle22" />
+        <path
+           d="M 30,-205 H 50"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           id="path22" />
+        <circle
+           cx="47"
+           cy="-205"
+           r="3"
+           stroke="#ece4d3"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle23" />
+        <path
+           d="m 50,-202 3,-3 -3,-3"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           display="none"
+           id="path23" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="10"
+         c_origin="30,-185"
+         id="gge32515"
+         locked="0"
+         c_rotation="180">
+        <text
+           x="55"
+           y="-182"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="start"
+           c_pinname="MH1"
+           display="none"
+           id="text23">MH1</text>
+        <text
+           x="45"
+           y="-186"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="end"
+           c_pinnumber="10"
+           id="text24">10</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="30"
+           cy="-185"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle24" />
+        <path
+           d="M 30,-185 H 50"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           id="path24" />
+        <circle
+           cx="47"
+           cy="-185"
+           r="3"
+           stroke="#ece4d3"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle25" />
+        <path
+           d="m 50,-182 3,-3 -3,-3"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           display="none"
+           id="path25" />
+      </g>
+      <polyline
+         points="50 -155 50 -235"
+         stroke="#ece4d3"
+         id="gge32536"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <path
+         d="m 50,-235 a 5,5 0 0 1 3.62,-4.8063"
+         id="gge32539"
+         locked="0"
+         stroke="#ece4d3"
+         stroke-width="1"
+         c_helper_type="arc1"
+         fill="none" />
+      <polyline
+         points="80 -242 80 -235"
+         stroke="#ece4d3"
+         id="gge32542"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <path
+         d="m 74.5183,-244.7866 a 4,3 0 0 1 5.4548,3.1342"
+         id="gge32545"
+         locked="0"
+         stroke="#ece4d3"
+         stroke-width="1"
+         c_helper_type="arc1"
+         fill="none" />
+      <polyline
+         points="54 -240 75 -245"
+         stroke="#ece4d3"
+         id="gge32548"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <path
+         d="M 53.7059,-150.1704 A 5,5 0 0 1 50,-155"
+         id="gge32551"
+         locked="0"
+         stroke="#ece4d3"
+         stroke-width="1"
+         c_helper_type="arc1"
+         fill="none" />
+      <polyline
+         points="80 -148 80 -155"
+         stroke="#ece4d3"
+         id="gge32554"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <path
+         d="m 79.9731,-148.3476 a 4,3 0 0 1 -5.4548,3.1342"
+         id="gge32557"
+         locked="0"
+         stroke="#ece4d3"
+         stroke-width="1"
+         c_helper_type="arc1"
+         fill="none" />
+      <polyline
+         points="54 -150 75 -145"
+         stroke="#ece4d3"
+         id="gge32560"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+    </g>
+    <circle
+       c_pindot="true"
+       class="pindot"
+       cx="30"
+       cy="-155"
+       r="2"
+       fill="none"
+       stroke="none"
+       id="circle26" />
+    <g
+       c_partid="part_annotation"
+       id="gge32902"
+       c_shapetype="group"
+       transform="translate(2.2000046)">
+      <text
+         x="17"
+         y="-129"
+         font-family="monospace"
+         font-size=".5rem"
+         fill="#ece4d3"
+         text-anchor="start"
+         c_note="note_netflag"
+         id="text26">GND</text>
+    </g>
+    <polyline
+       points="30 -145 30 -155"
+       stroke="#ece4d3"
+       id="gge32908"
+       locked="0"
+       stroke-width="1"
+       fill="transparent"
+       stroke-linecap="round" />
+    <polyline
+       points="21 -145 39 -145"
+       stroke="#ece4d3"
+       id="gge32911"
+       locked="0"
+       stroke-width="1"
+       fill="transparent"
+       stroke-linecap="round" />
+    <polyline
+       points="24 -143 36 -143"
+       stroke="#ece4d3"
+       id="gge32914"
+       locked="0"
+       stroke-width="1"
+       fill="transparent"
+       stroke-linecap="round" />
+    <polyline
+       points="27 -141 33 -141"
+       stroke="#ece4d3"
+       id="gge32917"
+       locked="0"
+       stroke-width="1"
+       fill="transparent"
+       stroke-linecap="round" />
+    <polyline
+       points="29 -139 31 -139"
+       stroke="#ece4d3"
+       id="gge32920"
+       locked="0"
+       stroke-width="1"
+       fill="transparent"
+       stroke-linecap="round" />
+    <polyline
+       c_etype="wire"
+       c_shapetype="line"
+       points="30 -205 30 -155"
+       stroke="#ece4d3"
+       id="gge32953"
+       locked="0"
+       stroke-width="1"
+       fill="none"
+       stroke-linecap="round" />
+    <g
+       c_partid="part_no_connect_flag"
+       c_origin="100,-235"
+       id="gge32994"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart">
+      <path
+         d="m 96,-239 8,8 m 0,-8 -8,8"
+         stroke="#ece4d3"
+         stroke-width="1"
+         style="shape-rendering:auto"
+         id="path26" />
+    </g>
+    <g
+       c_partid="part_no_connect_flag"
+       c_origin="100,-175"
+       id="gge33000"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart">
+      <path
+         d="m 96,-179 8,8 m 0,-8 -8,8"
+         stroke="#ece4d3"
+         stroke-width="1"
+         style="shape-rendering:auto"
+         id="path27" />
+    </g>
+    <g
+       c_partid="part_no_connect_flag"
+       c_origin="100,-225"
+       id="gge33006"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart">
+      <path
+         d="m 96,-229 8,8 m 0,-8 -8,8"
+         stroke="#ece4d3"
+         stroke-width="1"
+         style="shape-rendering:auto"
+         id="path28" />
+    </g>
+    <g
+       c_partid="part_no_connect_flag"
+       c_origin="100,-205"
+       id="gge33012"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart">
+      <path
+         d="m 96,-209 8,8 m 0,-8 -8,8"
+         stroke="#ece4d3"
+         stroke-width="1"
+         style="shape-rendering:auto"
+         id="path29" />
+    </g>
+    <g
+       c_partid="part_no_connect_flag"
+       c_origin="100,-185"
+       id="gge33018"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart">
+      <path
+         d="m 96,-189 8,8 m 0,-8 -8,8"
+         stroke="#ece4d3"
+         stroke-width="1"
+         style="shape-rendering:auto"
+         id="path30" />
+    </g>
+    <g
+       c_partid="part_no_connect_flag"
+       c_origin="100,-165"
+       id="gge33024"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart">
+      <path
+         d="m 96,-169 8,8 m 0,-8 -8,8"
+         stroke="#ece4d3"
+         stroke-width="1"
+         style="shape-rendering:auto"
+         id="path31" />
+    </g>
+    <circle
+       c_pindot="true"
+       class="pindot"
+       cx="110"
+       cy="-215"
+       r="2"
+       fill="none"
+       stroke="none"
+       id="circle31" />
+    <g
+       c_partid="part_annotation"
+       id="gge33042"
+       c_shapetype="group"
+       transform="translate(-0.53334723)">
+      <text
+         x="132"
+         y="-211.75999"
+         font-family="monospace"
+         font-size=".5rem"
+         fill="#ece4d3"
+         text-anchor="start"
+         c_note="note_netflag"
+         id="text31">RxD</text>
+    </g>
+    <polyline
+       points="110 -215 115 -220 130 -220 130 -210 115 -210 110 -215"
+       stroke="#ece4d3"
+       id="gge33048"
+       locked="0"
+       stroke-width="1"
+       fill="transparent"
+       stroke-linecap="round"
+       style="fill:none" />
+    <circle
+       c_pindot="true"
+       class="pindot"
+       cx="110"
+       cy="-195"
+       r="2"
+       fill="none"
+       stroke="none"
+       id="circle32" />
+    <g
+       c_partid="part_annotation"
+       id="gge33072"
+       c_shapetype="group">
+      <text
+         x="132"
+         y="-191.75999"
+         font-family="monospace"
+         font-size=".5rem"
+         fill="#ece4d3"
+         text-anchor="start"
+         c_note="note_netflag"
+         id="text32">TxD</text>
+    </g>
+    <polyline
+       points="110 -195 115 -200 130 -200 130 -190 115 -190 110 -195"
+       stroke="#ece4d3"
+       id="gge33078"
+       locked="0"
+       stroke-width="1"
+       fill="transparent"
+       stroke-linecap="round"
+       style="fill:none" />
+    <circle
+       c_pindot="true"
+       class="pindot"
+       cx="110"
+       cy="-155"
+       r="2"
+       fill="none"
+       stroke="none"
+       id="circle33" />
+    <g
+       c_partid="part_annotation"
+       id="gge33102"
+       c_shapetype="group">
+      <text
+         x="132"
+         y="-151.75999"
+         font-family="monospace"
+         font-size=".5rem"
+         fill="#ece4d3"
+         text-anchor="start"
+         c_note="note_netflag"
+         id="text33">GND</text>
+    </g>
+    <polyline
+       points="110 -155 115 -160 130 -160 130 -150 115 -150 110 -155"
+       stroke="#ece4d3"
+       id="gge33108"
+       locked="0"
+       stroke-width="1"
+       fill="transparent"
+       stroke-linecap="round"
+       style="fill:none" />
+    <g
+       c_origin="270,-220"
+       c_para="package`FL_001`Contributor`LCSC`Supplier`LCSC`Manufacturer`BOOMELE(博穆精密)`Manufacturer Part`PJ-320B贴片`Supplier Part`C18594`JLCPCB Part Class`Extended Part`spicePre`A`spiceSymbolName`PJ-320B`"
+       c_partid="part_lib_ggec77cf6aa2db89331"
+       id="ggec77cf6aa2db89331"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart"
+       puuid="1ed7264cdb5a44f792d38c2f05b1b35f"
+       uuid="1d5c06742c9a411a968ef7d183dc2cd8"
+       convert_to_pcb="yes"
+       datastrid="e9e6ae35c3d847dbaf49a90e4a62487a"
+       pdatastrid="42e148d8789c4dac9d9d1d79815fb24d"
+       utime="1782441351"
+       add_into_bom="yes"
+       c_rotation="180">
+      <g
+         c_partid="part_annotation"
+         id="gge40620"
+         c_shapetype="group">
+        <text
+           c_note="note_name"
+           x="278.01999"
+           y="-252.64"
+           fill="#ece4d3"
+           font-family="monospace"
+           font-size=".5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="start"
+           id="text34">PJ-320B</text>
+      </g>
+      <g
+         c_partid="part_annotation"
+         id="gge40626"
+         c_shapetype="group">
+        <text
+           c_note="note_pre"
+           x="278.01999"
+           y="-261.79001"
+           fill="#fff"
+           font-family="monospace"
+           font-size=".5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="start"
+           id="text35"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:monospace;-inkscape-font-specification:'monospace, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-anchor:start;fill:#ece4d3"><tspan
+             id="tspan1"
+             x="278.01999"
+             y="-261.79001">RS232</tspan></text>
+      </g>
+      <polyline
+         points="265 -210 295 -210 295 -220"
+         stroke="#ece4d3"
+         id="gge40632"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <rect
+         id="gge40635"
+         locked="0"
+         c_etype=""
+         x="292"
+         y="-241"
+         width="6"
+         height="21"
+         stroke="#ece4d3"
+         stroke-width="1"
+         fill="none" />
+      <polyline
+         points="265 -230 282 -230 284 -234 286 -230"
+         stroke="#ece4d3"
+         id="gge40638"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="265 -240 276 -240 278 -237 280 -240"
+         stroke="#ece4d3"
+         id="gge40641"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="0"
+         c_spicepin="1"
+         c_origin="245,-210"
+         id="gge40644"
+         locked="0"
+         c_rotation="180">
+        <text
+           x="267"
+           y="-207"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="start"
+           c_pinname="1"
+           display="none"
+           id="text36">1</text>
+        <text
+           x="260"
+           y="-211"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="end"
+           c_pinnumber="1"
+           id="text37">1</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="245"
+           cy="-210"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle37" />
+        <path
+           d="m 245,-210 h 20"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           id="path37" />
+        <circle
+           cx="262"
+           cy="-210"
+           r="3"
+           stroke="#ece4d3"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle38" />
+        <path
+           d="m 265,-207 3,-3 -3,-3"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           display="none"
+           id="path38" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="0"
+         c_spicepin="2"
+         c_origin="245,-230"
+         id="gge40665"
+         locked="0"
+         c_rotation="180">
+        <text
+           x="267"
+           y="-227"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="start"
+           c_pinname="2"
+           display="none"
+           id="text38">2</text>
+        <text
+           x="260"
+           y="-231"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="end"
+           c_pinnumber="2"
+           id="text39">2</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="245"
+           cy="-230"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle39" />
+        <path
+           d="m 245,-230 h 20"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           id="path39" />
+        <circle
+           cx="262"
+           cy="-230"
+           r="3"
+           stroke="#ece4d3"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle40" />
+        <path
+           d="m 265,-227 3,-3 -3,-3"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           display="none"
+           id="path40" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="0"
+         c_spicepin="3"
+         c_origin="245,-240"
+         id="gge40686"
+         locked="0"
+         c_rotation="180">
+        <text
+           x="267"
+           y="-237"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="start"
+           c_pinname="3"
+           display="none"
+           id="text40">3</text>
+        <text
+           x="260"
+           y="-241"
+           font-family="monospace"
+           font-size=".5rem"
+           fill="#ece4d3"
+           text-anchor="end"
+           c_pinnumber="3"
+           id="text41">3</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="245"
+           cy="-240"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle41" />
+        <path
+           d="m 245,-240 h 20"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           id="path41" />
+        <circle
+           cx="262"
+           cy="-240"
+           r="3"
+           stroke="#ece4d3"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle42" />
+        <path
+           d="m 265,-237 3,-3 -3,-3"
+           fill="none"
+           stroke="#ece4d3"
+           stroke-width="1"
+           display="none"
+           id="path42" />
+      </g>
+    </g>
+    <circle
+       c_pindot="true"
+       class="pindot"
+       cx="225"
+       cy="-230"
+       r="2"
+       fill="none"
+       stroke="none"
+       id="circle43" />
+    <g
+       c_partid="part_annotation"
+       id="gge40812"
+       c_shapetype="group"
+       transform="translate(0.06664362)">
+      <text
+         x="182.85001"
+         y="-226.45"
+         font-family="monospace"
+         font-size=".5rem"
+         fill="#ece4d3"
+         text-anchor="start"
+         c_note="note_netflag"
+         id="text43">RxD</text>
+    </g>
+    <polyline
+       points="225 -230 220 -225 205 -225 205 -235 220 -235 225 -230"
+       stroke="#ece4d3"
+       id="gge40818"
+       locked="0"
+       stroke-width="1"
+       fill="transparent"
+       stroke-linecap="round"
+       style="fill:none" />
+    <circle
+       c_pindot="true"
+       class="pindot"
+       cx="225"
+       cy="-250"
+       r="2"
+       fill="none"
+       stroke="none"
+       id="circle44" />
+    <g
+       c_partid="part_annotation"
+       id="gge40833"
+       c_shapetype="group">
+      <text
+         x="183.45"
+         y="-246.45"
+         font-family="monospace"
+         font-size=".5rem"
+         fill="#ece4d3"
+         text-anchor="start"
+         c_note="note_netflag"
+         id="text44">TxD</text>
+    </g>
+    <polyline
+       points="225 -250 220 -245 205 -245 205 -255 220 -255 225 -250"
+       stroke="#ece4d3"
+       id="gge40839"
+       locked="0"
+       stroke-width="1"
+       fill="transparent"
+       stroke-linecap="round"
+       style="fill:none" />
+    <circle
+       c_pindot="true"
+       class="pindot"
+       cx="225"
+       cy="-210"
+       r="2"
+       fill="none"
+       stroke="none"
+       id="circle45" />
+    <g
+       c_partid="part_annotation"
+       id="gge40854"
+       c_shapetype="group"
+       transform="translate(3.5599976)">
+      <text
+         x="179.89"
+         y="-206.45"
+         font-family="monospace"
+         font-size=".5rem"
+         fill="#ece4d3"
+         text-anchor="start"
+         c_note="note_netflag"
+         id="text45">GND</text>
+    </g>
+    <polyline
+       points="225 -210 220 -205 205 -205 205 -215 220 -215 225 -210"
+       stroke="#ece4d3"
+       id="gge40860"
+       locked="0"
+       stroke-width="1"
+       fill="transparent"
+       stroke-linecap="round"
+       style="fill:none" />
+    <polyline
+       c_etype="wire"
+       c_shapetype="line"
+       points="225 -250 245 -250 245 -240"
+       stroke="#ece4d3"
+       id="gge40872"
+       locked="0"
+       stroke-width="1"
+       fill="none"
+       stroke-linecap="round" />
+    <polyline
+       c_etype="wire"
+       c_shapetype="line"
+       points="225 -230 245 -230"
+       stroke="#ece4d3"
+       id="gge40875"
+       locked="0"
+       stroke-width="1"
+       fill="none"
+       stroke-linecap="round" />
+    <polyline
+       c_etype="wire"
+       c_shapetype="line"
+       points="225 -210 245 -210"
+       stroke="#ece4d3"
+       id="gge40878"
+       locked="0"
+       stroke-width="1"
+       fill="none"
+       stroke-linecap="round" />
+    <g
+       c_partid="part_annotation"
+       id="gge45501"
+       c_shapetype="group">
+      <text
+         c_note="note_name"
+         x="343.32999"
+         y="-217.64"
+         fill="#ece4d3"
+         font-family="monospace"
+         font-size=".5rem"
+         font-weight=""
+         font-style=""
+         dominant-baseline=""
+         text-anchor="start"
+         id="text46">SR30-10PF-7P-71</text>
+    </g>
+    <g
+       c_partid="part_annotation"
+       id="gge45507"
+       c_shapetype="group">
+      <text
+         c_note="note_pre"
+         x="343.32999"
+         y="-226.78999"
+         fill="#ece4d3"
+         font-family="monospace"
+         font-size=".5rem"
+         font-weight=""
+         font-style=""
+         dominant-baseline=""
+         text-anchor="start"
+         id="text47">MIC</text>
+    </g>
+    <text
+       x="344.5"
+       y="-141"
+       font-family="monospace"
+       font-size=".5rem"
+       fill="#ece4d3"
+       text-anchor="end"
+       c_pinnumber="7"
+       id="text49">7</text>
+    <circle
+       c_pindot="true"
+       class="pindot"
+       cx="335"
+       cy="-140"
+       r="2"
+       fill="none"
+       stroke="none"
+       id="circle49" />
+    <path
+       d="m 335,-140 h 10"
+       fill="none"
+       stroke="#ece4d3"
+       stroke-width="1"
+       id="path49" />
+    <circle
+       cx="342"
+       cy="-140"
+       r="3"
+       stroke="#ece4d3"
+       fill="none"
+       stroke-width="1"
+       display="none"
+       id="circle50" />
+    <path
+       d="m 345,-137 3,-3 -3,-3"
+       fill="none"
+       stroke="#ece4d3"
+       stroke-width="1"
+       display="none"
+       id="path50" />
+    <text
+       x="344.5"
+       y="-151"
+       font-family="monospace"
+       font-size=".5rem"
+       fill="#ece4d3"
+       text-anchor="end"
+       c_pinnumber="6"
+       id="text51">6</text>
+    <circle
+       c_pindot="true"
+       class="pindot"
+       cx="335"
+       cy="-150"
+       r="2"
+       fill="none"
+       stroke="none"
+       id="circle51" />
+    <path
+       d="m 335,-150 h 10"
+       fill="none"
+       stroke="#ece4d3"
+       stroke-width="1"
+       id="path51" />
+    <circle
+       cx="342"
+       cy="-150"
+       r="3"
+       stroke="#ece4d3"
+       fill="none"
+       stroke-width="1"
+       display="none"
+       id="circle52" />
+    <path
+       d="m 345,-147 3,-3 -3,-3"
+       fill="none"
+       stroke="#ece4d3"
+       stroke-width="1"
+       display="none"
+       id="path52" />
+    <text
+       x="344.5"
+       y="-161"
+       font-family="monospace"
+       font-size=".5rem"
+       fill="#ece4d3"
+       text-anchor="end"
+       c_pinnumber="5"
+       id="text53">5</text>
+    <circle
+       c_pindot="true"
+       class="pindot"
+       cx="335"
+       cy="-160"
+       r="2"
+       fill="none"
+       stroke="none"
+       id="circle53" />
+    <path
+       d="m 335,-160 h 10"
+       fill="none"
+       stroke="#ece4d3"
+       stroke-width="1"
+       id="path53" />
+    <circle
+       cx="342"
+       cy="-160"
+       r="3"
+       stroke="#ece4d3"
+       fill="none"
+       stroke-width="1"
+       display="none"
+       id="circle54" />
+    <path
+       d="m 345,-157 3,-3 -3,-3"
+       fill="none"
+       stroke="#ece4d3"
+       stroke-width="1"
+       display="none"
+       id="path54" />
+    <text
+       x="344.5"
+       y="-171"
+       font-family="monospace"
+       font-size=".5rem"
+       fill="#ece4d3"
+       text-anchor="end"
+       c_pinnumber="4"
+       id="text55">4</text>
+    <circle
+       c_pindot="true"
+       class="pindot"
+       cx="335"
+       cy="-170"
+       r="2"
+       fill="none"
+       stroke="none"
+       id="circle55" />
+    <path
+       d="m 335,-170 h 10"
+       fill="none"
+       stroke="#ece4d3"
+       stroke-width="1"
+       id="path55" />
+    <circle
+       cx="342"
+       cy="-170"
+       r="3"
+       stroke="#ece4d3"
+       fill="none"
+       stroke-width="1"
+       display="none"
+       id="circle56" />
+    <path
+       d="m 345,-167 3,-3 -3,-3"
+       fill="none"
+       stroke="#ece4d3"
+       stroke-width="1"
+       display="none"
+       id="path56" />
+    <text
+       x="344.5"
+       y="-181"
+       font-family="monospace"
+       font-size=".5rem"
+       fill="#ece4d3"
+       text-anchor="end"
+       c_pinnumber="3"
+       id="text57">3</text>
+    <circle
+       c_pindot="true"
+       class="pindot"
+       cx="335"
+       cy="-180"
+       r="2"
+       fill="none"
+       stroke="none"
+       id="circle57" />
+    <path
+       d="m 335,-180 h 10"
+       fill="none"
+       stroke="#ece4d3"
+       stroke-width="1"
+       id="path57" />
+    <circle
+       cx="342"
+       cy="-180"
+       r="3"
+       stroke="#ece4d3"
+       fill="none"
+       stroke-width="1"
+       display="none"
+       id="circle58" />
+    <path
+       d="m 345,-177 3,-3 -3,-3"
+       fill="none"
+       stroke="#ece4d3"
+       stroke-width="1"
+       display="none"
+       id="path58" />
+    <text
+       x="344.5"
+       y="-191"
+       font-family="monospace"
+       font-size=".5rem"
+       fill="#ece4d3"
+       text-anchor="end"
+       c_pinnumber="2"
+       id="text59">2</text>
+    <circle
+       c_pindot="true"
+       class="pindot"
+       cx="335"
+       cy="-190"
+       r="2"
+       fill="none"
+       stroke="none"
+       id="circle59" />
+    <path
+       d="m 335,-190 h 10"
+       fill="none"
+       stroke="#ece4d3"
+       stroke-width="1"
+       id="path59" />
+    <circle
+       cx="342"
+       cy="-190"
+       r="3"
+       stroke="#ece4d3"
+       fill="none"
+       stroke-width="1"
+       display="none"
+       id="circle60" />
+    <path
+       d="m 345,-187 3,-3 -3,-3"
+       fill="none"
+       stroke="#ece4d3"
+       stroke-width="1"
+       display="none"
+       id="path60" />
+    <text
+       x="344.5"
+       y="-201"
+       font-family="monospace"
+       font-size=".5rem"
+       fill="#ece4d3"
+       text-anchor="end"
+       c_pinnumber="1"
+       id="text61">1</text>
+    <circle
+       c_pindot="true"
+       class="pindot"
+       cx="335"
+       cy="-200"
+       r="2"
+       fill="none"
+       stroke="none"
+       id="circle61" />
+    <path
+       d="m 335,-200 h 10"
+       fill="none"
+       stroke="#ece4d3"
+       stroke-width="1"
+       id="path61" />
+    <circle
+       cx="342"
+       cy="-200"
+       r="3"
+       stroke="#ece4d3"
+       fill="none"
+       stroke-width="1"
+       display="none"
+       id="circle62" />
+    <path
+       d="m 345,-197 3,-3 -3,-3"
+       fill="none"
+       stroke="#ece4d3"
+       stroke-width="1"
+       display="none"
+       id="path62" />
+    <circle
+       cx="350"
+       cy="-205"
+       id="gge45660"
+       locked="0"
+       stroke="#ece4d3"
+       stroke-width="1"
+       fill="#ece4d3"
+       r="1.5" />
+    <rect
+       id="gge45663"
+       locked="0"
+       c_etype=""
+       x="345"
+       y="-210"
+       rx="2"
+       ry="2"
+       width="20"
+       height="80"
+       stroke="#ece4d3"
+       stroke-width="1"
+       fill="none" />
+    <circle
+       c_pindot="true"
+       class="pindot"
+       cx="225"
+       cy="-180"
+       r="2"
+       fill="none"
+       stroke="none"
+       id="circle63" />
+    <g
+       c_partid="part_annotation"
+       id="gge45846"
+       c_shapetype="group"
+       transform="translate(3.5599976)">
+      <text
+         x="179.89"
+         y="-176.45"
+         font-family="monospace"
+         font-size=".5rem"
+         fill="#ece4d3"
+         text-anchor="start"
+         c_note="note_netflag"
+         id="text63">GND</text>
+    </g>
+    <polyline
+       points="225 -180 220 -175 205 -175 205 -185 220 -185 225 -180"
+       stroke="#ece4d3"
+       id="gge45852"
+       locked="0"
+       stroke-width="1"
+       fill="transparent"
+       stroke-linecap="round"
+       style="fill:none" />
+    <polyline
+       c_etype="wire"
+       c_shapetype="line"
+       points="225 -180 335 -180"
+       stroke="#ece4d3"
+       id="gge45858"
+       locked="0"
+       stroke-width="1"
+       fill="none"
+       stroke-linecap="round" />
+    <polyline
+       c_etype="wire"
+       c_shapetype="line"
+       points="335 -200 325 -200 325 -140 335 -140"
+       stroke="#ece4d3"
+       id="gge45861"
+       locked="0"
+       stroke-width="1"
+       fill="none"
+       stroke-linecap="round" />
+    <circle
+       c_pindot="true"
+       class="pindot"
+       cx="225"
+       cy="-140"
+       r="2"
+       fill="none"
+       stroke="none"
+       id="circle64" />
+    <g
+       c_partid="part_annotation"
+       id="gge45873"
+       c_shapetype="group"
+       transform="translate(0.06664362)">
+      <text
+         x="182.85001"
+         y="-136.45"
+         font-family="monospace"
+         font-size=".5rem"
+         fill="#ece4d3"
+         text-anchor="start"
+         c_note="note_netflag"
+         id="text64">RxD</text>
+    </g>
+    <polyline
+       points="225 -140 220 -135 205 -135 205 -145 220 -145 225 -140"
+       stroke="#ece4d3"
+       id="gge45879"
+       locked="0"
+       stroke-width="1"
+       fill="transparent"
+       stroke-linecap="round"
+       style="fill:none" />
+    <polyline
+       c_etype="wire"
+       c_shapetype="line"
+       points="225 -140 255 -140 255 -160 335 -160"
+       stroke="#ece4d3"
+       id="gge45882"
+       locked="0"
+       stroke-width="1"
+       fill="none"
+       stroke-linecap="round" />
+    <circle
+       c_pindot="true"
+       class="pindot"
+       cx="225"
+       cy="-160"
+       r="2"
+       fill="none"
+       stroke="none"
+       id="circle65" />
+    <g
+       c_partid="part_annotation"
+       id="gge45894"
+       c_shapetype="group">
+      <text
+         x="183.45"
+         y="-156.45"
+         font-family="monospace"
+         font-size=".5rem"
+         fill="#ece4d3"
+         text-anchor="start"
+         c_note="note_netflag"
+         id="text65">TxD</text>
+    </g>
+    <polyline
+       points="225 -160 220 -155 205 -155 205 -165 220 -165 225 -160"
+       stroke="#ece4d3"
+       id="gge45900"
+       locked="0"
+       stroke-width="1"
+       fill="transparent"
+       stroke-linecap="round"
+       style="fill:none" />
+    <polyline
+       c_etype="wire"
+       c_shapetype="line"
+       points="225 -160 245 -160 245 -170 335 -170"
+       stroke="#ece4d3"
+       id="gge45903"
+       locked="0"
+       stroke-width="1"
+       fill="none"
+       stroke-linecap="round" />
+    <g
+       c_partid="part_no_connect_flag"
+       c_origin="335,-190"
+       id="gge45906"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart">
+      <path
+         d="m 331,-194 8,8 m 0,-8 -8,8"
+         stroke="#ece4d3"
+         stroke-width="1"
+         style="shape-rendering:auto"
+         id="path65" />
+    </g>
+    <g
+       c_partid="part_no_connect_flag"
+       c_origin="335,-150"
+       id="gge45912"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart">
+      <path
+         d="m 331,-154 8,8 m 0,-8 -8,8"
+         stroke="#ece4d3"
+         stroke-width="1"
+         style="shape-rendering:auto"
+         id="path66" />
+    </g>
+    <polyline
+       c_etype="wire"
+       c_shapetype="line"
+       points="110 -155 100 -155"
+       stroke="#ece4d3"
+       id="gge45924"
+       locked="0"
+       stroke-width="1"
+       fill="none"
+       stroke-linecap="round" />
+    <polyline
+       c_etype="wire"
+       c_shapetype="line"
+       points="110 -195 100 -195"
+       stroke="#ece4d3"
+       id="gge45927"
+       locked="0"
+       stroke-width="1"
+       fill="none"
+       stroke-linecap="round" />
+    <polyline
+       c_etype="wire"
+       c_shapetype="line"
+       points="110 -215 100 -215"
+       stroke="#ece4d3"
+       id="gge45930"
+       locked="0"
+       stroke-width="1"
+       fill="none"
+       stroke-linecap="round" />
+    <g
+       c_partid="part_junction"
+       c_etype="pinpart"
+       c_origin="30,-185"
+       id="gge32958"
+       locked="0"
+       c_shapetype="group">
+      <circle
+         c_pindot="true"
+         class="pindot"
+         cx="30"
+         cy="-185"
+         r="2"
+         fill="none"
+         stroke="none"
+         id="circle66" />
+      <circle
+         cx="30"
+         cy="-185"
+         r="2.5"
+         fill="#ece4d3"
+         stroke-width="1"
+         id="circle67" />
+    </g>
+  </g>
+</svg>
