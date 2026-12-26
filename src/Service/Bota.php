@@ -25,6 +25,26 @@ class Bota
         private string $wwbotaPassword,
     ) {}
 
+    public function getAwards(callable|null $filter = null): array
+    {
+        $awards = json_decode($this->cache->get('wwbota_api_awards', function (ItemInterface $item): string {
+            $response = $this->wwbotaApiClient->request('GET', '/awards', [
+                'auth_bearer' => $this->getToken(),
+            ]);
+
+            $item->expiresAfter(3600);
+            return $response->getContent();
+        }));
+
+        $awards = $filter ? array_filter($awards, $filter) : $awards;
+
+        foreach ($awards as $award) {
+            $award->name = str_replace($award->scheme . ' ', '', $award->name);
+        }
+
+        return $awards;
+    }
+
     public function getLogs(array $query = []): array
     {
         $key = 'wwbota_api_log_' . base64_encode(json_encode($query));
@@ -98,10 +118,10 @@ class Bota
                         foreach ($logs as $log) {
                             $hunters[] = $this->extractCallsign($log->hunter_call);                            
                             foreach ($log->modes as $mode) $modes[strtolower($mode)]++;
-                            $operation['hunters'] = array_merge($operation['hunters'], $hunters);
                             $last = $log->time > $last ? $log->time : $last;
                         }
 
+                        $operation['hunters'] = array_merge($operation['hunters'], $hunters);
                         $object->hunters = array_unique($hunters);
                         $object->modes = (object)$modes;
                         sort($object->hunters);
@@ -131,13 +151,27 @@ class Bota
 
     public function getOperations(): array
     {
-        $operations = require __DIR__ . '/../../config/wwbota/operations.php';
+        $operations = require __DIR__ . '/../../config/contents/operations.php';
 
         usort($operations, function ($a, $b) {
             return strcmp($a['name'], $b['name']);
         });
 
         return $operations;
+    }
+
+    public function getSpots(callable|null $filter = null): array
+    {
+        $spots = json_decode($this->cache->get('wwbota_api_spots', function (ItemInterface $item): string {
+            $response = $this->wwbotaApiClient->request('GET', '/spots', [
+                'auth_bearer' => $this->getToken(),
+            ]);
+
+            $item->expiresAfter(300);
+            return $response->getContent();
+        }));
+
+        return $filter ? array_filter($spots, $filter) : $spots;
     }
 
     private function getToken(): string

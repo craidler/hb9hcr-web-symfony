@@ -10,9 +10,9 @@
 
 {% block body %}
 <div class="card" id="project">
-    {{ include('partials/_card-header.html.twig', { title: 'Codan 9360', category: 'Project // Codan 9360'}) }}
+    {{ include('partials/card-header.html.twig', { title: 'Codan 9360', category: 'Project // Codan 9360'}) }}
     <div class="card-body">
-        <h2>Codan 9360 Installation</h2>
+        <h2>Codan 9360</h2>
         <div class="row">
             <div class="col-12">
                 <p>
@@ -87,7 +87,7 @@ drwxr-xr-x. XM/
                     To have all possible options of programmable transceivers displayed in the startup screen,
                     a null-byte file <i>TCVROPT.CFG</i> has to be present.
                 </p>
-                <figure class="polaroid crt">
+                <figure class="polaroid">
                     <div>
                         <img src="/image/project/{{slug}}/xp.startup.png" alt="software startup screen">
                     </div>
@@ -116,7 +116,7 @@ drwxr-xr-x. XM/
                 <p>
                     As the Codan 9360 is programmed with the <i>X-3.EXE</i> program, I modified this compilation.
                 </p>
-                <figure class="polaroid crt">
+                <figure class="polaroid">
                     <div>
                         <img src="/image/project/{{slug}}/xp.options.png" alt="factory options unlocked">
                     </div>
@@ -126,7 +126,7 @@ drwxr-xr-x. XM/
                     For bypassing the channel logic, enable <i>Dev Mode (&#9679;) S</i> via the software's 
                     <i>Options > Factory Masks > Page 1</i>, save and write the device.
                 </p>
-                <figure class="polaroid crt">
+                <figure class="polaroid">
                     <div>
                         <img src="/image/project/{{slug}}/xp.factory-masks.png" alt="factory options unlocked">
                     </div>
@@ -191,10 +191,11 @@ drwxr-xr-x. XM/
         <div class="row">
             <div class="col-12">
                 <p>
-                    As I like to participate in the <a href="{{path('app_bota_index')}}">BOTA</a> programme in 
+                    As I like to participate in the <a href="{{ internal(path('app_bota_index')) }}">BOTA</a> programme in 
                     {{external(url_wiki ~ '/Continuous_wave', 'CW')}} mode and the 
                     Codan 9360 misses the option to plug in a key, I did some research in the documentation and
-                    schematics I found the transceiver actually has basic capability to transmit SSB CW.
+                    schematics I found the transceiver actually has basic capability to transmit 
+                    {{external(url_wiki ~ '/Single-sideband_modulation', 'SSB')}} CW.
                 </p>
             </div>
             <div class="col-12 col-md-6 col-md-ps-0">
@@ -249,7 +250,7 @@ drwxr-xr-x. XM/
                 <p>
                     The transceiver has no built-in {{external(url_wiki ~ '/Keyer', 'Keyer')}} circuit
                     or logic as it only supported {{external(url_wiki ~ '/Telegraph_key#mwMQ', 'Straight Keys')}}. So I decided to build my own
-                    with a separate project <a href="{{ path('app_project_item', {slug: 'hb9hcr-keyer'})}}" target="_blank">HB9HCR Keyer</a>
+                    with a separate project <a href="{{ internal(path('app_project_item', {slug: 'hb9hcr-keyer'})) }}">HB9HCR Keyer</a>
                     enabling me to use my {{external(url_wiki ~ 'Telegraph_key#mwyg', 'Paddle')}}.
                 </p>
                 <p>
@@ -269,7 +270,7 @@ drwxr-xr-x. XM/
                    The Codan 9360 is a mobile configuration and served somewhere with
                     {{external('https://www.vtg.admin.ch/de/swisscoy-kfor', 'Swisscoy KFOR')}}, this is just perfect match.
                     For details of the shack build head over to my project 
-                    <a href="{{path('app_project_item', {slug: 'hdj80-shack'})}}">HDJ80 Shack</a>.
+                    <a href="{{ internal(path('app_project_item', {slug: 'hdj80-shack'})) }}">HDJ80 Shack</a>.
                 </p>
             </div>
         </div>
@@ -369,7 +370,7 @@ drwxr-xr-x. XM/
         </div>
     </div>
     <div class="card-body">
-        <h3>References / Resources</h3>
+        <h3>Resources</h3>
         <div class="row">
             <div class="col-12">
                 <dl>
@@ -383,6 +384,6 @@ drwxr-xr-x. XM/
             </div>
         </div>
     </div>
-    {{ include('partials/_card-footer.html.twig', {card: 'project'}) }}
+    {{ include('partials/card-footer.html.twig', {card: 'project'}) }}
 </div>
 {% endblock %}

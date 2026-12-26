@@ -18,6 +18,7 @@ export default class extends Controller {
             canvas: L.map(canvasEl, { preferCanvas: true })
                 .setView([i.lat, i.lng], i.zoom)
                 .addLayer(L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 })),
+            polylines: L.featureGroup(),
             objects: L.featureGroup(),
         };
 
@@ -30,6 +31,19 @@ export default class extends Controller {
             }).addTo(m.objects);
         });
 
+        s.querySelectorAll('[data-polyline]').forEach((objEl) => {
+            const d = JSON.parse(objEl.dataset.polyline), pts = [];
+
+            objEl.querySelectorAll('[data-point]').forEach(pt => {
+                pt = JSON.parse(pt.dataset.point);
+                pts.push([pt.lat, pt.lng]);
+            });
+
+            L.polyline(pts, {color: d.color, weight: 12, opacity: .4}).addTo(m.polylines);
+            L.polyline(pts, {color: d.color, weight: d.weight}).addTo(m.polylines);
+        });
+
+        m.polylines.addTo(m.canvas);
         m.objects.addTo(m.canvas).bringToFront();
 
         if (Object.hasOwn(i, 'fit')) {

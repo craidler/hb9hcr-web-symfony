@@ -1,25 +1,36 @@
-{% extends 'base.html.twig' %}
+{% extends 'partials/base.html.twig' %}
 
 {% block title %}Projects - HB9HCR{% endblock %}
 
 {% block body %}
 <div class="card" id="project">
-    {{ include('partials/_card_header.html.twig', { title: 'Projects', category: 'Projects'}) }}
+    {{ include('partials/card-header.html.twig', {category: 'Projects'}) }}
     <div class="card-body">
         <h2>Projects</h2>
         <div class="row">
         {% for project in projects %}
-            <div class="col-12 col-sm-6 col-md-4">
-                <a href="{{ path('app_project_item', {slug: project.slug}) }}" class="stealth">
-                    <figure class="polaroid hover">
-                        <img src="/image/project/{{project.slug}}/teaser.matched.gif" alt="{{project.title}}">
-                        <figcaption>{{ project.title }}</figcaption>
-                    </figure>
+            <div class="col-12">
+                <a href="{{ internal(path('app_project_item', {slug: project.slug})) }}" class="stealth dossier">
+                    <div>
+                        <figure class="dossier-figure crt">
+                            <div>
+                                <img src="/image/project/{{ project.slug }}/teaser.gif" alt="{{ project.title }}">
+                            </div>
+                        </figure>
+                    </div>
+                    <div class="dossier-text px-0">
+                        <p class="dossier-link">{{ project.title }}</p>
+                        <p>{{ project.teaser }}</p>
+                        <p class="m-0">TAGS: {{ project.tags|join(' ') }}</p>
+                    </div>
+                    <div class="dossier-status {{ project.status|lower }}">
+                        <p>[ STATUS: {{ project.status|upper }} ]</p>
+                    </div>
                 </a>
             </div>
         {% endfor %}
         </div>
     </div>
-    {{ include('partials/_card_footer.html.twig', {card: 'project'}) }}
+    {{ include('partials/card-footer.html.twig', {card: 'project'}) }}
 </div>
 {% endblock %}

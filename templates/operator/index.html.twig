@@ -1,38 +1,85 @@
-{% extends 'base.html.twig' %}
+{% extends 'partials/base.html.twig' %}
 
 {% block title %}Operator - HB9HCR{% endblock %}
 
 {% block body %}
 <div class="card" id="operator">
-    {{ include('partials/_card_header.html.twig', {category: 'Operator'}) }}
-    <div class="card-body">
+    {{ include('partials/card-header.html.twig', {category: 'Operator'}) }}
+    <div class="card-body" id="welcome">
         <h2>Welcome to HB9HCR</h2>
         <div class="row">
             <div class="col-12 col-md-6">
-                <p>Chris here — a Swiss radio amateur, vintage 1980, active on HF, UHF and VHF.</p>
-                <p>Three months of self-study, zero electronics background, and one <a href="https://www.bakom.admin.ch/de/amateurfunk-pruefungen" target="_blank" rel="noopener noreferrer">exam</a> later: HB9 licensed in 2019. Still proud of that one.</p>
-                <p>Then the silence hit. No contacts, no experience, no patience — and just like that, the fire went out.</p>
-                <p>At the start of 2026 I joined <a href="https:://hb9uf.ch" target="_blank" rel="noopener noreferrer">HB9UF</a> and <a href="https://uska.ch" target="_blank" rel="noopener noreferrer">USKA</a>, and lit it back up.</p>
+                <p>Chris here — a 1980 Swiss radio amateur, active on HF mainly playing <a href="{{ internal(path('app_bota_index')) }}">BOTA</a>.</p>
+                <p>
+                    Three months of self-study, zero electronics background, and one 
+                    {{ external('https://www.bakom.admin.ch/de/amateurfunk-pruefungen', 'Exam') }} later: HB9 licensed in 2019.
+                    Still proud of that one.
+                </p>
+                <p>
+                    Then the silence hit. No contacts, no experience, no patience — and just like that, the fire went out.
+                </p>
+                <p>
+                    At the start of 2026 I joined {{ external('https://hb9uf.ch', 'HB9UF') }} and 
+                    {{ external('https://uska.ch', 'USKA') }}, and lit it back up.
+                    Since then a lot of tinkering happened - read on!
+                </p>
             </div>
-            <div class="col-12 col-md-6">
-                <figure class="polaroid">
-                    <img src="/image/page/herman.gif" alt="Herman Munster">
-                    <figcaption>HB9HCR is off the air</figcaption>
-                </figure>
+            <div class="col-12 col-md-6 col-md-pe-0">
+                <figure class="polaroid crt">
+                    {{ include('partials/herman.html.twig', {onair: onair})}}
+               </figure>
+            </div>
+            <div class="col-12">
+                <h4>Publications</h4>
+                <dl>
+                    <dt><a href="/download/HBradio_26-06.pdf" download>HBradio 6/2026</a></dt>
+                    <dd>has a small article about my BOTA experience</dd>
+                </dl>
             </div>
         </div>
     </div>
-    <div class="card-body">
+    <div class="card-body" id="shack">
         <h3>Shack</h3>
         <div class="row">
-            <div class="col-12 col-md-6">
+            <div class="col-12 col-md-6 col-md-ps-0">
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/operator/shack.00.png" alt="Shack">
+                    </div>
+                    <figcaption>Shack</figcaption>
+                </figure>
+                <p>
+                    Every QSO you log with me came from outdoors, with real effort behind it.
+                </p>
             </div>
-            <div class="col-12 col-md-6">
-                <p>My shack? Anywhere under the sky, run­ning up to 120 whiskey. All out of the rear compartment of my truck.</p>
-                <p>Every QSO you log with me came from outdoors, with real effort behind it.</p>
+            <div class="col-12 col-md-6 col-md-pe-0">
+                <p>
+                    My shack? Anywhere under the sky, run­ning up to 120 whiskey. 
+                    All out of the custom built rear compartment of my truck - 
+                    head over to my <a href="{{ internal(path('app_project_index')) }}">Projects</a> page to find out how I built it.
+                </p>
+            </div>
+            <div class="col-12">
+                <h4>Equipment</h4>
+                <dl>
+                    <dt>Codan 9360</dt>
+                    <dd>HF SSB Transceiver modified as <a href="{{ internal(path('app_project_item', {slug: 'codan-9360'})) }}#antenna-installation">Project - Codan 9360</a></dd>
+                    <dt>Codan 9350</dt>
+                    <dd>Automatic Tuning Whip Antenna installed with <a href="{{ internal(path('app_project_item', {slug: 'codan-9360'})) }}#antenna-installation">Project - Codan 9350</a></dd>
+                    <dt>Yaesu FT-891</dt>
+                    <dd>All-Mode Transceiver</dd>
+                    <dt>Yaesu FT-875D</dt>
+                    <dd>All-Mode / All-Band Transceiver</dd>
+                    <dt>Yaesu ATAS-120A</dt>
+                    <dd>Active Tuning Antenna System</dd>
+                    <dt>Chameleon</dt>
+                    <dd>BV Antenna System</dd>
+                    <dt>Begali Traveler Light</dt>
+                    <dd>CW Key</dd>
+                </dl>
             </div>
         </div>
     </div>
-    {{ include('partials/_card_footer.html.twig', {card: 'operator'}) }}
+    {{ include('partials/card-footer.html.twig', {card: 'operator'}) }}
 </div>
 {% endblock %}

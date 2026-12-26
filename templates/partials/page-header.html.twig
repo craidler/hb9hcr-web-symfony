@@ -1,0 +1,29 @@
+{% set current_route = app.current_route %}
+
+<header>
+    <nav>
+        <ul>
+            <li>
+                <span>this is</span>
+            </li>
+            <li>
+                <a href="{{ internal(path('app_index')) }}" class="{{ current_route == 'app_index' ? 'active' : '' }}">About</a>
+            </li>
+            <li>
+                <a href="{{ internal(path('app_project_index')) }}" class="{{ current_route starts with 'app_project_' ? 'active' : '' }}">Projects</a>
+            </li>
+            <li>
+                <a href="{{ internal(path('app_bota_index')) }}" class="{{ current_route starts with 'app_bota_' ? 'active' : '' }}">Bota</a>
+            </li>
+            <li>
+                <span>and</span>
+            </li>
+            <li>
+                <a href="{{ internal(path('app_other')) }}" class="{{ current_route starts with 'app_other_' ? 'active' : '' }}">Other</a>
+            </li>
+            <li>
+                <span>things</span>
+            </li>
+        </ul>
+    </nav>
+</header>

@@ -1,15 +1,100 @@
-{% extends 'base.html.twig' %}
+{% extends 'partials/base.html.twig' %}
 
 {% block title %}Campaign - HB9HCR{% endblock %}
 
+{% set url_wiki = 'https://en.wikipedia.org/wiki' %}
+{% set ranks = ['bronze', 'silver', 'gold', 'platinum', 'diamond', 'master', 'master_ii', 'master_iii'] %}
+
 {% block body %}
 <div class="card" id="program">
-    {{ include('partials/_card_header.html.twig', { title: 'Bunkers On The Air', category: 'Program'}) }}
+    {{ include('partials/card-header.html.twig', { category: 'Program'}) }}
     <div class="card-body">
-        <h3>Achievements</h3>
+        <h2>Bunkers On The Air</h2>
+        <div class="row">
+            <div class="col-12 col-md-8">
+                <p>
+                    Activating bunkers for the BOTA programme has become my favourite radio activity. 
+                    I have set my personal campaign to personally activate as many objects as possible in the 
+                    {{external('https://de.wikipedia.org/wiki/Limmatlinie', 'Limmatlinie')}}.
+                    Doing so, I learn a lot about geography and history of the region I live in.
+                </p>
+                <p>
+                    A few years serving the {{external('https://www.armee.ch', 'Swiss Armed Forces')}} as a 
+                    {{external(url_wiki ~ '/Combat_engineer', 'Combat Engineer')}} 
+                    {{external(url_wiki ~ '/Sergeant', 'Sergeant')}} with a specialisation in demolition,
+                    initially with the {{external(url_wiki ~ '/Artillery', 'Artillery')}} troops' 
+                    <i>Festungspionier Battalion 13</i>, connected me with these historical sites — 
+                    some of them became a home for a while.
+                </p>
+            </div>
+            <div class="col-12 col-md-4">
+                <figure class="polaroid">
+                    <img src="/image/bota/sargeant.svg" alt="sArge" class="p-3">
+                    <figcaption>Sergeant</figcaption>
+                </figure>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <h4>Content</h4>
+                <dl>
+                    <dt><a href="#awards">Awards</a></dt>
+                    <dd>received participating the program</dd>
+                    <dt><a href="#campaign">Campaign</a></dt>
+                    <dd>formed to activate bunkers</dd>
+                    <dt><a href="#operations">Operations</a></dt>
+                    <dd>to structure activations</dd>
+                    <dt><a href="#history">History</a></dt>
+                    <dd>behind the objects activated</dd>
+                </dl>
+            </div>
+        </div>
     </div>
-    <div class="card-body">
+    <div class="card-body" id="awards">
+        <h3>Awards</h3>
+        <div class="row">
+            <div class="col-12">
+                <p>
+                    Every activation leaves a signal behind, and these awards track the milestones earned along the way —
+                    from early Bronze contacts to Master-tier logs across Switzerland and beyond. 
+                    Each bracket marks another threshold cleared in the field.
+                </p>
+            </div>
+        </div>
+        <div class="emplace">
+            <table class="table-pip">
+                <tbody>
+                {% for award in awards %}
+                    <tr>
+                        <td>{{award.scheme}}</td>
+                        <td>{{award.name}}</td>
+                    {% for rank in ranks %}
+                        <td>[<span class="pip {{rank in award.levels ? 'pip-awarded' : ''}}">■</span>]</td>
+                    {% endfor %}
+                        <td class="text-end">{{award.score|number_format(0, '.', '\'')}}</td>
+                        <td class="ps-3">{{award.levels|last|replace({'_ii': ' 2','_iii': ' 3'})|capitalize}}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-body" id="campaign">
         <h3>Campaign</h3>
+        <div class="row">
+            <div class="col-12">
+                {% set objects_planned = 0 %}
+                {% for operation in operations %}
+                {% for location in operation.location %}
+                    {% set objects_planned = objects_planned + location[2]|length %}
+                {% endfor %}
+                {% endfor %}
+                <p>
+                    From the {{ objects|length|number_format(0, '.', '\'') }} objects across Switzerland, I selected 
+                    {{ objects_planned|number_format(0, '.', '\'') }} to form my campaign.
+                </p>
+            </div>
+        </div>
         <figure class="polaroid map" data-controller="map" data-map-source-value="#map-campaign-data" data-screenshot="Map.Campaign.png" data-info=".map-info">
             <div class="canvas" style="width:100%;height:550px"></div>
             <div class="info d-none">
@@ -27,11 +112,11 @@
             <figcaption class="text-start small">
                 <span>{{ objects|length|number_format(0, '.', '\'') }} objects</span>
                 <span class="float-end">
-                    <i class="bi bi-circle-fill" style="color: #b14137"></i> World War II
-                    <i class="bi bi-circle-fill" style="color: #fedc00"></i> Cold War
-                    <i class="bi bi-circle-fill" style="color: #1a5c95"></i> Planned
-                    <i class="bi bi-circle-fill" style="color: #2a81cb"></i> Activated
-                    <i class="bi bi-circle-fill" style="color: #35bf6a"></i> Completed
+                    <span style="color: #b14137">■</span> World War II
+                    <span style="color: #fedc00">■</span> Cold War
+                    <span style="color: #1a5c95">■</span> Planned
+                    <span style="color: #2a81cb">■</span> Activated
+                    <span style="color: #35bf6a">■</span> Completed
                 </span>
             </figcaption>
         </figure>
@@ -43,120 +128,111 @@
             </tbody>
         </table>
     </div>
-    <div class="card-body">
+    <div class="card-body" id="operations">
         <h3>Operations</h3>
-        {% set objects_planned = 0 %}
-        {% for operation in operations %}
-        {% for location in operation.location %}
-            {% set objects_planned = objects_planned + location[2]|length %}
-        {% endfor %}
-        {% endfor %}
         <div class="row">
             <div class="col-12">
-                <p>From the {{ objects|length|number_format(0, '.', '\'') }} objects across Switzerland, I selected {{ objects_planned|number_format(0, '.', '\'') }} to revisit and form them into my campaign. Organised as {{ operations|length }} smaller operations, each a group of objects in the same area that can be activated together in sets of maximal 5 per location. Click on a clasp below to see the operation's progress.</p>
+                <p>
+                    Organised into {{ operations|length }} smaller operations, each a grouping of nearby objects
+                    that can be activated together in sets.
+                </p>
             </div>
-        </div>
-        <div class="row">
             <div class="col-12 col-md-6">
                 <dl>
-                    <dt>Respect The Object</dt>
-                    <dd>From the outside</dd>
-                    <dt>Leave No Trace</dt>
-                    <dd>Carried in is carried out</dd>
-                    <dt>No Damage</dt>
-                    <dd>Nothing is opened, moved or modified</dd>
-                    <dt>Low Profile</dt>
-                    <dd>Wildlife first</dd>
-                    <dt>Safety First</dt>
-                    <dd>Routes, weather and daylight planned</dd>
+                {% for operation in operations %}
+                {% if loop.index is odd %}
+                    <dt>
+                        <a href="{{ internal(path('app_bota_operation', {slug: operation.slug})) }}">{{operation.name|replace({'Artilleriestellung':'','Sperrstelle':''})}}</a>
+                    </dt>
+                    <dd>
+                        {% set objects_contained = 0 %}
+                        {% for location in operation.location %}
+                            {% set objects_contained = objects_contained + location[2]|length %}
+                        {% endfor %}
+                        {{ objects_contained }} {{singular('objects', objects_contained)}}
+                        {{ operation.location|length }} {{singular('locations', operation.location|length)}}
+                    </dd>
+                {% endif %}
+                {% endfor %}
                 </dl>
             </div>
             <div class="col-12 col-md-6">
                 <dl>
-                    <dt>1939 Sep 1st</dt>
-                    <dd>General mobilisation</dd>
-                    <dt>1939 Oct 4th</dt>
-                    <dd>Operationsbefehl Nr. 2 issued</dd>
-                    <dt>1939 - 1940</dt>
-                    <dd>Border and Limmat positions built</dd>
-                    <dt>Summer 1940</dt>
-                    <dd>Strategic shift towards Réduit national</dd>
-                    <dt>{{ 'now'|date('Y') }}</dt>
-                    <dd>Thousands of objects remain</dd>
+                {% for operation in operations %}
+                {% if loop.index is even %}
+                    <dt>
+                        <a href="{{ internal(path('app_bota_operation', {slug: operation.slug})) }}">{{operation.name|replace({'Artilleriestellung':'','Sperrstelle':''})}}</a>
+                    </dt>
+                    <dd>
+                        {% set objects_contained = 0 %}
+                        {% for location in operation.location %}
+                            {% set objects_contained = objects_contained + location[2]|length %}
+                        {% endfor %}
+                        {{ objects_contained }} {{singular('objects', objects_contained)}}
+                        {{ operation.location|length }} {{singular('locations', operation.location|length)}}
+                    </dd>
+                {% endif %}
+                {% endfor %}
                 </dl>
             </div>
         </div>
     </div>
-    <div class="card-emplace d-none">
-        <div class="row mt-3">
-        {% for operation in operations %}
-            <div class="col-12 col-md-3">
-                <a href="{{ path('app_bota_operation', { slug: operation.slug }) }}">
-                    <figure>
-                        <p class="clasp">
-                            <img src="/image/ribbon/campaign.clasp.svg">
-                            <span>{{ operation.name|replace({'Artilleriestellung': 'Art', 'Sperrstelle': 'Spr'}) }}</span>
-                        </p>
-                        <figcaption class="mt-1 opacity-50">
-                            <p class="m-0">{{ operation.location|length }} Locations</p>
-                            {% set objects_contained = 0 %}
-                            {% for location in operation.location %}
-                                {% set objects_contained = objects_contained + location[2]|length %}
-                            {% endfor %}
-                            <p class="m-0">{{ objects_contained }} Objects</p>
-                        </figcaption>
-                    </figure>
-                </a>
-            </div>
-        {% endfor %}
-        </div>
-    </div>
-    {{ include('partials/_card_footer.html.twig', {card: 'program'}) }}
-</div>
-<div class="card" id="history">
-    {{ include('partials/_card_header.html.twig', {title: 'History'}) }}
-    <div class="card-body" id="mobilisation">
-        <h3>Mobilisation</h3>
+    <div class="card-body" id="history">
+        <h3>History</h3>
         <div class="row">
-            <div class="col-12 col-md-6">
-                <p>General Henri Guisan issued Opera­tionsbefehl Nr. 2 on October 4, 1939, ordering the Swiss Army to move from readiness positions into the <a href="#limmatstellung">Limmatstellung</a> to establish a primary defense line along the strategic axis of Sargans – Walensee – Zürichsee – Limmat – Bözberg – Hauenstein to protect against a potential attack from the north and prevent a circumvention of the French Maginot Line via Swiss territory.</p>
-                <p>Over 360,000 combat troops were mobilized and repositioned, shifting major contingents from the French border toward northern positions and the Limmatstellung.</p>
+            <div class="col-12">
+                <p>
+                    {{external('https://en.wikipedia.org/wiki/Henri_Guisan', 'General Henri Guisan')}} issued <i>Opera­tionsbefehl Nr. 2</i>
+                    on October 4, 1939, ordering the Swiss Army to move from readiness positions into the
+                    Limmatlinie to establish a primary defense line along
+                    <i>Sargans</i> – <i>Walensee</i> – <i>Zürichsee</i> – <i>Limmat</i> – <i>Bözberg</i> – <i>Hauenstein</i> to protect 
+                    against a potential attack from the north and prevent a circumvention of the French
+                    {{external('https://en.wikipedia.org/wiki/Maginot_Line', 'Maginot Line')}} via Swiss territory.
+                    Over 360'000 combat troops were mobilized and repositioned, shifting major contingents from the French border 
+                    toward northern positions and the Limmatlinie.
+                </p>
             </div>
-            <div class="col-6 col-md-3">
-                <figure class="polaroid">
-                    <img src="/image/campaign/guisan.960.jpg" alt="General Henri Guisan">
-                    <figcaption>General Henri Guisan</figcaption>
+            <div class="col-12 col-md-6 col-md-ps-0">
+                <figure class="polaroid map" data-controller="map" data-map-source-value="#map-limmatline-data" data-screenshot="Map.Limmatline.png">
+                    <div class="canvas" style="width:100%;height:300px"></div>
+                    <figcaption>Limmatline</figcaption>
                 </figure>
-            </div>
-            <div class="col-6 col-md-3">
-                <figure class="polaroid">
-                    <img src="/image/campaign/mobilisation.640.jpg" alt="General Mobilisation">
-                    <figcaption>General Mobilisation</figcaption>
-                </figure>
-            </div>
-        </div>
-    </div>
-    <div class="card-emplace">
-        <div class="row">
-        {% for i in 1..5 %}
-            <div class="col">
-                <img src="/image/campaign/order.960.{{ i }}.png" alt="Opera­tionsbefehl Nr. 2">
-            </div>
-        {% endfor %}
-        </div>
-        <h6 class="mt-3 mb-0">Opera­tionsbefehl Nr. 2</h6>
-    </div>
-    <div class="card-body" id="limmatstellung">
-        <h3>Limmatstellung</h3>
-        <div class="row">
-            <div class="col-12 col-md-6">
+                <table id="map-limmatline-data" class="d-none" data-init="{{{lat: 46.81, lng: 8.2, zoom: 6}|json_encode|e('html_attr')}}">
+                    <tbody data-polyline="{{{weight: 2, color: '#b14137'}|json_encode|e('html_attr')}}">
+                        <tr data-point="{{{lat: 47.49095, lng: 7.72386}|json_encode|e('html_attr')}}" title="Liestal"></tr>
+                        <tr data-point="{{{lat: 47.49259, lng: 7.78300}|json_encode|e('html_attr')}}" title="Hersberg"></tr>
+                        <tr data-point="{{{lat: 47.51593, lng: 7.99693}|json_encode|e('html_attr')}}" title="Frick"></tr>
+                        <tr data-point="{{{lat: 47.50068, lng: 8.23623}|json_encode|e('html_attr')}}" title="Brugg"></tr>
+                        <tr data-point="{{{lat: 47.40568, lng: 8.40494}|json_encode|e('html_attr')}}" title="Dietikon"></tr>
+                        <tr data-point="{{{lat: 47.39091, lng: 8.43456}|json_encode|e('html_attr')}}" title="Urdorf"></tr>
+                        <tr data-point="{{{lat: 47.34289, lng: 8.53110}|json_encode|e('html_attr')}}" title="Wollishofen"></tr>
+                        <tr data-point="{{{lat: 47.26145, lng: 8.59695}|json_encode|e('html_attr')}}" title="Horgen"></tr>
+                        <tr data-point="{{{lat: 47.19554, lng: 8.72490}|json_encode|e('html_attr')}}" title="Wollerau"></tr>
+                        <tr data-point="{{{lat: 47.18270, lng: 8.90069}|json_encode|e('html_attr')}}" title="Siebnen"></tr>
+                        <tr data-point="{{{lat: 47.13609, lng: 9.05996}|json_encode|e('html_attr')}}" title="Ziegelbrücke"></tr>
+                        <tr data-point="{{{lat: 47.09666, lng: 9.34812}|json_encode|e('html_attr')}}" title="Flums"></tr>
+                        <tr data-point="{{{lat: 47.04556, lng: 9.44541}|json_encode|e('html_attr')}}" title="Sargans"></tr>
+                    </tbody>
+                </table>
             </div>
             <div class="col-12 col-md-6">
-                <p>The deployed troops formed heavily fortified sectors across regions like <a href="{{ path('app_bota_operation', { slug: 'sperrstelle-frick' }) }}">Frick</a>, <a href="{{ path('app_bota_operation', { slug: 'sperrstelle-gebenstorf' })}}">Gebenstorf</a>, <a href="{{ path('app_bota_operation', { slug: 'sperrstelle-dietikon' }) }}">Dietikon</a> and <a href="{{ path('app_bota_operation', { slug: 'sperrstelle-urdorf' }) }}">Urdorf</a> with extensive trench systems, obstacles, and localized command structures with the order to hold them with the last cartridge.</p>
-                <p>After the fall of France in June 1940, the defensive strategy shifted under Guisan toward the Réduit national, making the linear Limmatstellung secondary as troops retreated into the high Alps.</p>
+                <p>
+                    The deployed troops formed heavily fortified sectors across regions like
+                    <a href="{{ internal(path('app_bota_operation', { slug: 'sperrstelle-frick' })) }}">Frick</a>,
+                    <a href="{{ internal(path('app_bota_operation', { slug: 'sperrstelle-gebenstorf' })) }}">Gebenstorf</a>,
+                    <a href="{{ internal(path('app_bota_operation', { slug: 'sperrstelle-dietikon' })) }}">Dietikon</a> and
+                    <a href="{{ internal(path('app_bota_operation', { slug: 'sperrstelle-urdorf' })) }}">Urdorf</a> with extensive trench systems,
+                    obstacles, and localized command structures with the order to hold them with the last cartridge.
+                </p>
+                <p>
+                    After the fall of France in June 1940, the defensive strategy shifted under Guisan toward the
+                    {{external('https://en.wikipedia.org/wiki/National_Redoubt_(Switzerland)', 'National Redoubt')}},
+                    making the linear Limmatline secondary as troops retreated into the
+                    {{external('https://en.wikipedia.org/wiki/High_Alps', 'High Alps')}}.
+                </p>
             </div>
         </div>
     </div>
-    {{ include('partials/_card_footer.html.twig', {card: 'history'}) }}
+    {{ include('partials/card-footer.html.twig') }}
 </div>
 {% endblock %}

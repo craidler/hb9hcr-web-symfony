@@ -16,8 +16,12 @@ final class OperatorController extends AbstractController
     #[Route('/', name: 'app_index')]
     public function index(): Response
     {
+        $spots = $this->bota->getSpots(function ($spot) {
+            return 'live' == strtolower($spot->type) && 'hb9hcr' == strtolower($spot->call);
+        });
+
         return $this->render('operator/index.html.twig', [
-            'controller_name' => 'IndexController',
+            'onair' => count($spots) ? array_shift($spots) : false,
         ]);
     }
 }

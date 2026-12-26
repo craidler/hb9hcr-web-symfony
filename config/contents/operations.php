@@ -1,7 +1,5 @@
 <?php
 
-namespace HB9HCR;
-
 return [
     [
         'name' => 'Sperrstelle Klingental',

@@ -15,12 +15,7 @@ final class ProjectController extends AbstractController
     public function index(): Response
     {
         return $this->render('project/index.html.twig', [
-            'projects' => [
-                ['slug' => 'codan-9360', 'title' => 'Codan 9360 Modification'],
-                ['slug' => 'hb9hcr-keyer', 'title' => 'HB9HCR CW Keyer'],
-                ['slug' => 'hb9hcr-key', 'title' => 'HB9HCR CW Key'],
-                ['slug' => 'hb9hcr-tracker', 'title' => 'HB9HCR Tracker'],
-            ],
+            'projects' => include __DIR__ . '/../../config/contents/projects.php',
         ]);
     }
 

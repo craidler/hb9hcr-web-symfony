@@ -2,10 +2,21 @@
 
 namespace App\Twig;
 
+use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Attribute\AsTwigFunction;
+use Twig\Attribute\AsTwigFilter;
 
 class AppExtension
 {
+    public function __construct(
+        private RequestStack $requestStack,
+    ) {}
+
+    public function getMode(): ?string
+    {
+        return $this->requestStack->getCurrentRequest()?->query->get('qrz') ? 'qrz' : null;
+    }
+
     #[AsTwigFunction('external', isSafe: ['html'])]
     public function external(string $url, string $text): string
     {
@@ -15,4 +26,25 @@ class AppExtension
             htmlspecialchars($text, ENT_QUOTES, 'UTF-8'), 
         );
     }
+
+    #[AsTwigFunction('internal')]
+    public function internal(string $url): string
+    {
+        $qrz = $this->requestStack->getCurrentRequest()->query->get('qrz', false);
+
+        return $url . ($qrz ? '?qrz=' . $qrz : '');
+    }
+
+    #[AsTwigFilter('lpad')]
+    public function lpad(int $value, int $length, string $char = '0'): string
+    {
+        return sprintf('%' . $char . $length . 'd', $value);
+    }
+
+    #[AsTwigFunction('singular')]
+    public function singular(string $plural, int $value, string $character_mask = 's'): string
+    {
+        return 1 == $value ? rtrim($plural, $character_mask) : $plural;
+    }
+    
 }
