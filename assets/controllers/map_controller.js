@@ -26,7 +26,7 @@ export default class extends Controller {
             const d = JSON.parse(objEl.dataset.object);
             const l = [d.lat, d.lng];
             L.circle(l, {
-                color: objEl.dataset.color ?? (d.type == 'WW2' ? '#b14137' : '#fedc00'),
+                color: objEl.dataset.color ?? '#66ee66',
                 radius: d.radius ?? 10,
             }).addTo(m.objects);
         });

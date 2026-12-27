@@ -34,7 +34,7 @@
     <div class="card-body">
         <h2>{{ operation.name }}</h2>
         <div class="row">
-            <div class="col-12 col-md-4 col-md-ps-0">
+            <div class="col-12 col-md-4 col-md-ps-0 mb-3">
                 <div class="emplace pip h-100 d-flex flex-column justify-content-between">
                     <table>
                         <tbody>
@@ -80,15 +80,15 @@
                     <div>EOF <span class="cursor">&#9608;</span></div>
                 </div>
             </div>
-            <div class="col-12 col-md-8 col-md-pe-0">
+            <div class="col-12 col-md-8 col-md-pe-0 mb-3">
                 <figure class="polaroid map m-0" data-controller="map" data-map-source-value="#map-operation-data" data-screenshot="Map.Operation.png" data-info=".map-info">
                     <div class="canvas" style="width:100%;height:300px"></div>
                     <figcaption class="text-start small">
                         <span>{{objects|number_format(0,'.','\'')}} objects</span>
                         <span class="float-end">
-                            <span style="color: #1a5c95">■</span> Planned
-                            <span style="color: #2a81cb">■</span> Activated
-                            <span style="color: #35bf6a">■</span> Completed
+                            <span style="color: #1a5c95">&#9608;</span> Planned
+                            <span style="color: #2a81cb">&#9608;</span> Activated
+                            <span style="color: #66ee66">&#9608;</span> Completed
                         </span>
                     </figcaption>
                 </figure>
@@ -97,7 +97,7 @@
                         {% for location in operation.location %}
                         {% for object in location.objects %}
                         {% set color = 0 < object.modes.cw + object.modes.ssb ? '#2a81cb' : '#1a5c95' %}
-                        {% set color = 25 <= object.modes.cw ? '#35bf6a' : color %}
+                        {% set color = 25 <= object.modes.cw ? '#66ee66' : color %}
                         <tr data-object="{{object|json_encode|e('html_attr')}}" data-color="{{color}}"></tr>
                         {% endfor %}
                         {% endfor %}

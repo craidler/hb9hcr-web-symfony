@@ -1,0 +1,148 @@
+
+.pip-blocks {
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.pip-blocks .empty {
+    opacity: .2;
+}
+
+/* Stationary outer frame & CRT clipping container */
+.emplace.pip {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Only animate the inner elements (table & EOF footer), keeping the frame fixed */
+.emplace.pip > * {
+  animation: pip-glitch-jitter 21s infinite;
+}
+
+/* CRT scanline & flicker overlay */
+.emplace.pip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 255, 102, 0.04) 3px,
+    rgba(0, 0, 0, 0.25) 4px
+  );
+  animation: pip-scan-flash 21s infinite;
+}
+
+/* Horizontal static tear bar */
+.emplace.pip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: rgba(85, 255, 136, 0.28);
+  box-shadow: 0 0 12px rgba(85, 255, 136, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  animation: pip-tear-bar 21s infinite;
+}
+
+/* 1. Irregular inner content shake (max 2px) over a 21s cycle */
+@keyframes pip-glitch-jitter {
+  /* Calm state */
+  0%, 17%, 18.2%, 53%, 54.6%, 84%, 85.2%, 100% {
+    transform: translate(0, 0) skewX(0deg);
+    text-shadow: none;
+    filter: brightness(1);
+  }
+
+  /* Glitch Burst 1 (~3.6s mark) */
+  17.3% {
+    transform: translate(-2px, 1px) skewX(-3deg);
+    text-shadow: 1.5px 0 rgba(255, 50, 50, 0.7), -1.5px 0 rgba(50, 150, 255, 0.7);
+    filter: brightness(1.3);
+  }
+  17.6% {
+    transform: translate(2px, -1px) skewX(4deg);
+  }
+  17.9% {
+    transform: translate(-1px, 0) skewX(-1.5deg);
+    filter: brightness(0.85);
+  }
+
+  /* Glitch Burst 2 (~11.1s mark - double stutter) */
+  53.3% {
+    transform: translate(2px, 0) skewX(4.5deg);
+    text-shadow: -2px 0 rgba(255, 50, 50, 0.8), 2px 0 rgba(50, 255, 200, 0.8);
+    filter: brightness(1.4);
+  }
+  53.7% {
+    transform: translate(0, 0) skewX(0deg);
+  }
+  54% {
+    transform: translate(-2px, 1px) skewX(-4deg);
+    filter: brightness(1.25);
+  }
+  54.3% {
+    transform: translate(1px, -1px) skewX(2deg);
+  }
+
+  /* Glitch Burst 3 (~17.7s mark - quick snap) */
+  84.3% {
+    transform: translate(-2px, -1px) skewX(3.5deg);
+    text-shadow: 1.5px 0 rgba(255, 80, 80, 0.75), -1.5px 0 rgba(80, 255, 150, 0.75);
+    filter: brightness(1.35);
+  }
+  84.8% {
+    transform: translate(2px, 1px) skewX(-2.5deg);
+  }
+}
+
+/* 2. Rolling CRT interference bar during glitches */
+@keyframes pip-tear-bar {
+  0%, 17%, 18.2%, 53%, 54.6%, 84%, 85.2%, 100% {
+    opacity: 0;
+    top: -10%;
+  }
+  17.3% {
+    opacity: 1;
+    top: 25%;
+  }
+  17.9% {
+    opacity: 0.8;
+    top: 78%;
+  }
+  53.3% {
+    opacity: 1;
+    top: 60%;
+    height: 10px;
+  }
+  54.2% {
+    opacity: 0.9;
+    top: 15%;
+    height: 4px;
+  }
+  84.3% {
+    opacity: 1;
+    top: 45%;
+  }
+  84.9% {
+    opacity: 0.7;
+    top: 90%;
+  }
+}
+
+/* 3. Subtle brightness flash when the glitch triggers */
+@keyframes pip-scan-flash {
+  0%, 17%, 18.2%, 53%, 54.6%, 84%, 85.2%, 100% {
+    opacity: 0.6;
+  }
+  17.5%, 53.6%, 84.5% {
+    opacity: 1;
+    background-color: rgba(85, 255, 136, 0.08);
+  }
+}
