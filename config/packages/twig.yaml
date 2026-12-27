@@ -2,6 +2,7 @@ twig:
     file_name_pattern: '*.twig'
     globals:
         app_globals: '@App\Twig\AppExtension'
+        url_qrz: 'https://qrz.com/DB'
 
 when@test:
     twig:

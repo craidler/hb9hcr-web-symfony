@@ -1,6 +1,7 @@
 :root {
     --bs-body-bg: #222;
     --bs-body-color: #ece4d3;
+    --bs-secondary-color: var(--bs-body-color);
     --bs-border-color: #555;
     --bs-border-radius: 0;
     --bs-border-radius-sm: 0;
@@ -152,20 +153,10 @@ footer p {
     color: var(--theme-color-accent);
 }
 
-.table-pip {
-    text-align: left;
-    font-size: 1rem;
+.pip {
+    text-align: left !important;
     color: var(--theme-color-accent);
     width: 100%;
-}
-
-.table-pip .pip {
-    color: transparent;
-}
-
-.table-pip .pip-awarded {
-    text-shadow: 0 0 5px rgba(74, 246, 38, 0.5);
-    color: var(--theme-color-accent);
 }
 
 .card {
@@ -329,9 +320,6 @@ footer p {
     text-align: center;
     padding: 1rem;
     border: var(--bs-border-width) solid var(--bs-border-color);
-}
-
-.emplace pre {
     font-size: .75rem;
 }
 
@@ -419,7 +407,7 @@ dd::after {
     color: var(--theme-color-accent);
 }
 
-.dossier-status.retired, .dossier-status.ongoing, .dossier-status.planned {
+.dossier-status.retired, .dossier-status.ongoing, .dossier-status.planned, .dossier-status.in-progress {
     color: #888;
 }
 
@@ -446,6 +434,14 @@ dd::after {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
     gap: 4px 12px;
+}
+
+.grid-w {
+    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+}
+
+.grid-xl {
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
 }
 
 .radio-photo-wrapper {
@@ -572,14 +568,11 @@ dd::after {
 
 .cursor {
     animation:
-        cursor .5s linear infinite alternate-reverse;
+        blink 1s step-end infinite;
 }
 
-@keyframes cursor {
-    0%   { opacity: 0; }
-    49%   { opacity: 0; }
-    50%   { opacity: 100; }
-    100% { opacity: 100; }
+@keyframes blink {
+    50%   { opacity: 0; }
 }
 
 
@@ -594,6 +587,33 @@ dd::after {
     --bs-btn-active-border-color: var(--theme-color-accent);
 }
 
+.btn-outline-primary {
+  --bs-btn-color: var(--theme-color-accent);
+  --bs-btn-border-color: var(--theme-color-accent);
+  --bs-btn-hover-color: var(--bs-body-bg);
+  --bs-btn-hover-bg: var(--theme-color-accent);
+  --bs-btn-hover-border-color: var(--theme-color-accent);
+  --bs-btn-active-bg: var(--theme-color-accent-hover);
+  --bs-btn-active-border-color: var(--theme-color-accent-hover);
+  --bs-btn-disabled-color: var(--theme-color-accent);
+  --bs-btn-disabled-border-color: var(--theme-color-accent);
+}
+
 .btn {
     --bs-btn-border-radius: 0;
+    text-transform: uppercase;
+    border-bottom-style: solid !important;
+}
+
+.row.border-top {
+    margin-top: 1rem;
+}
+
+.pip-blocks {
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.pip-blocks .empty {
+    opacity: .2;
 }

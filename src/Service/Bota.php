@@ -8,8 +8,8 @@ use App\Dto\Bota\Bunker;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\Serializer\SerializerInterface;
-use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
+use Symfony\Contracts\Cache\TagAwareCacheInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class Bota
@@ -20,7 +20,7 @@ class Bota
         #[Target('wwbota.auth.client')]
         private HttpClientInterface $wwbotaAuthClient,
         private SerializerInterface $serializer,
-        private CacheInterface $cache,
+        private TagAwareCacheInterface $cache,
         private string $wwbotaUsername,
         private string $wwbotaPassword,
     ) {}
@@ -32,6 +32,7 @@ class Bota
                 'auth_bearer' => $this->getToken(),
             ]);
 
+            $item->tag(['awards']);
             $item->expiresAfter(86400);
             return $response->getContent();
         }));
@@ -45,17 +46,19 @@ class Bota
         return $awards;
     }
 
-    public function getLogs(array $query = []): array
+    public function getLogs(array $query = [], string|null $slug = null): array
     {
         $key = 'wwbota_api_log_' . base64_encode(json_encode($query));
 
         return json_decode(
-            $this->cache->get($key, function (ItemInterface $item) use ($query): string {
+            $this->cache->get($key, function (ItemInterface $item) use ($query, $slug): string {
                 $response = $this->wwbotaApiClient->request('GET', '/logs/activator', [
                     'auth_bearer' => $this->getToken(),
                     'query' => $query,
                 ]);
 
+                $item->tag(['logs', $slug]);
+                $item->expiresAfter(86400); 
                 return $response->getContent();
             })
         );
@@ -87,6 +90,7 @@ class Bota
                 unset($object->long);
             }
 
+            $item->tag(['objects']);
             $item->expiresAfter(86400);
             return json_encode($objects);
         }));
@@ -113,7 +117,7 @@ class Bota
                         $logs = $this->getLogs([
                             'reference' => $object->reference,
                             'limit' => 100,
-                        ]);
+                        ], $slug);
 
                         foreach ($logs as $log) {
                             $hunters[] = $this->extractCallsign($log->hunter_call);                            
@@ -142,6 +146,8 @@ class Bota
                 $operation['hunters'] = array_unique($operation['hunters']);
                 sort($operation['hunters']);
 
+                $item->tag(['operations', $slug]);
+                $item->expiresAfter(86400);
                 return json_encode($operation);
             }
 
@@ -172,6 +178,81 @@ class Bota
         }));
 
         return $filter ? array_filter($spots, $filter) : $spots;
+    }
+
+    public function uploadLogs(array $rows): int
+    {
+        $logs = [];
+
+        foreach ($rows as $row) {
+            $extra = !empty($row['extra_tags'])
+                ? json_decode((string) $row['extra_tags'], true, 512, JSON_THROW_ON_ERROR)
+                : [];
+
+            $stationCall = strtoupper($extra['STATION_CALLSIGN'] ?? $extra['OPERATOR'] ?? $this->wwbotaUsername);
+            $timeRaw = str_pad((string) ($row['time_on'] ?? '000000'), 6, '0');
+            $dateTime = \DateTimeImmutable::createFromFormat(
+                'Y-m-d His',
+                $row['qso_date'] . ' ' . $timeRaw,
+                new \DateTimeZone('UTC')
+            );
+
+            if (!$dateTime) {
+                continue;
+            }
+
+            $formattedTime = $dateTime->format('Y-m-d\TH:i:s\Z');
+
+            // 1. Own activation references (check MY_SIG_INFO first, fallback to MY_SIG)
+            $myRefsRaw = ($row['my_sig_info'] ?? '') !== '' ? $row['my_sig_info'] : ($row['my_sig'] ?? '');
+            preg_match_all('#([A-Z0-9]+/[A-Z0-9]+-\d+)#i', (string) $myRefsRaw, $matches);
+
+            foreach (array_unique($matches[1]) as $ref) {
+                $logs[] = [
+                    'activator_call' => $stationCall,
+                    'hunter_call'    => strtoupper((string) $row['call']),
+                    'reference'      => strtoupper($ref),
+                    'time'           => $formattedTime,
+                    'band'           => strtolower((string) $row['band']),
+                    'mode'           => strtoupper((string) $row['mode']),
+                    'rst_sent'       => $row['rst_sent'] ?? null,
+                    'rst_rcvd'       => $row['rst_rcvd'] ?? null,
+                ];
+            }
+
+            // 2. Bunker-to-Bunker (B2B) references from SIG_INFO in extra_tags
+            if (!empty($extra['SIG_INFO'])) {
+                preg_match_all('#([A-Z0-9]+/[A-Z0-9]+-\d+)#i', (string) $extra['SIG_INFO'], $b2bMatches);
+
+                foreach (array_unique($b2bMatches[1]) as $ref) {
+                    $logs[] = [
+                        'activator_call' => strtoupper((string) $row['call']),
+                        'hunter_call'    => $stationCall,
+                        'reference'      => strtoupper($ref),
+                        'time'           => $formattedTime,
+                        'band'           => strtolower((string) $row['band']),
+                        'mode'           => strtoupper((string) $row['mode']),
+                        'rst_sent'       => $row['rst_rcvd'] ?? null,
+                        'rst_rcvd'       => $row['rst_sent'] ?? null,
+                    ];
+                }
+            }
+        }
+
+        if ($logs === []) {
+            return 0;
+        }
+
+        $response = $this->wwbotaApiClient->request('POST', '/logs', [
+            'auth_bearer' => $this->getToken(),
+            'json'        => $logs,
+        ]);
+
+        if (!in_array($response->getStatusCode(), [200, 201], true)) {
+            throw new Exception('WWBOTA upload failed: ' . $response->getContent(false));
+        }
+
+        return count($logs);
     }
 
     private function getToken(): string

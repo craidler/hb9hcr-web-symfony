@@ -2,21 +2,86 @@
 
 {% block title %}{{ operation.name }} - HB9HCR{% endblock %}
 
+{% set objects = 0 %}
+{% set completed_locations = 0 %}
+{% set total_locations = operation.location|length %}
+{% set status = 'planned' %}
+
+{% for location in operation.location %}
+    {% set objects = objects + location.objects|length %}
+    
+    {% if location.completed %}
+        {% set completed_locations = completed_locations + 1 %}
+    {% endif %}
+
+    {% if location.last or location.completed %}
+        {% set status = 'in progress' %}
+    {% endif %}
+{% endfor %}
+
+{% if total_locations > 0 and completed_locations == total_locations %}
+    {% set status = 'complete' %}
+{% endif %}
+
+{% set bar_width = 10 %}
+{% set percent = total_locations > 0 ? ((completed_locations / total_locations) * 100)|round : 0 %}
+{% set filled_blocks = ((percent / 100) * bar_width)|round %}
+{% set empty_blocks = bar_width - filled_blocks %}
+
 {% block body %}
 <div class="card" id="operation">
     {{ include('partials/card-header.html.twig', { category: 'Operation - ' ~ operation.name}) }}
     <div class="card-body">
         <h2>{{ operation.name }}</h2>
         <div class="row">
-            <div class="col-12 col-md-4">
-
+            <div class="col-12 col-md-4 col-md-ps-0">
+                <div class="emplace pip h-100 d-flex flex-column justify-content-between">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td>SECTOR</td>
+                                <td>{{ operation.sector ?? 'Limmatstellung' }}</td>
+                            </tr>
+                            <tr>
+                                <td>CANTON</td>
+                                <td>{{ operation.canton ?? 'Zürich (ZH)' }}</td>
+                            </tr>
+                            <tr>
+                                <td>TYPE</td>
+                                <td>{{ operation.name|split(' ')|first }}</td>
+                            </tr>
+                            <tr>
+                                <td>NAME</td>
+                                <td>{{ operation.name|split(' ')|last }}</td>
+                            </tr>
+                            <tr>
+                                <td>LOCATIONS</td>
+                                <td>{{ operation.location|length }}</td>
+                            </tr>
+                            <tr>
+                                <td>OBJECTS</td>
+                                <td>{{ objects }}</td>
+                            </tr>
+                            <tr>
+                            <td>PROGRESS</td>
+                            <td>
+                                <span class="pip-blocks">
+                                {% for i in 1..bar_width %}{% if i <= filled_blocks %}&#9608;{% else %}<span class="empty">&#9608;</span>{% endif %}{% endfor %}
+                                </span>
+                                {{ percent }}%
+                            </td>
+                            </tr>
+                            <tr>
+                                <td>STATUS</td>
+                                <td>[ {{ status|upper }} ]</td>
+                            </tr>    
+                        </tbody>
+                    </table>
+                    <div>EOF <span class="cursor">&#9608;</span></div>
+                </div>
             </div>
             <div class="col-12 col-md-8 col-md-pe-0">
-                {% set objects = 0 %}
-                {% for location in operation.location %}
-                {% set objects = objects + location.objects|length %}
-                {% endfor %}
-                <figure class="polaroid map" data-controller="map" data-map-source-value="#map-operation-data" data-screenshot="Map.Operation.png" data-info=".map-info">
+                <figure class="polaroid map m-0" data-controller="map" data-map-source-value="#map-operation-data" data-screenshot="Map.Operation.png" data-info=".map-info">
                     <div class="canvas" style="width:100%;height:300px"></div>
                     <figcaption class="text-start small">
                         <span>{{objects|number_format(0,'.','\'')}} objects</span>
@@ -61,10 +126,10 @@
                     {% endfor %}
                     </div>
                     {% set status = 'planned' %}
-                    {% set status = location.last ? 'ongoing' : status %}
-                    {% set status = location.completed ? 'completed' : status %}
-                    <div class="dossier-status {{ status }}">
-                        <p>[ STATUS: {{ status|upper }} ]</p>
+                    {% set status = location.last ? 'in progress' : status %}
+                    {% set status = location.completed ? 'complete' : status %}
+                    <div class="dossier-status {{ status|replace({' ':'-'}) }}">
+                        <p>STATUS [ {{ status|upper }} ]</p>
                     </div>
                 </div>
             </div>
@@ -79,7 +144,7 @@
         </h3>
         <div class="row">
             <div class="col-12 grid">
-            {{ operation.hunters|map(callsign => "<span><a href='https://www.qrz.com/db/#{callsign}' target='_blank' rel='noopener noreferrer'>#{callsign}</a></span>")|join(' ')|raw}}
+            {{ operation.hunters|map(callsign => "<a href='https://www.qrz.com/db/#{callsign}' target='_blank' rel='noopener noreferrer' class='btn btn-sm btn-outline-primary'>#{callsign}</a>")|join(' ')|raw}}
             </div>
         </div>
     </div>

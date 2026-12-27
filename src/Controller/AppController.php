@@ -2,42 +2,64 @@
 
 namespace App\Controller;
 
+use App\Service\Adif\Importer;
 use App\Service\Bota;
+use Doctrine\DBAL\Connection;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
+use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
 final class AppController extends AbstractController
 {
     public function __construct(
-        private Bota $bota
+        private Bota $bota,
+        private TagAwareCacheInterface $cache,
     ) {}
 
     #[Route('/', name: 'app_index')]
-    public function index(): Response
+    public function index(
+        Bota $bota,
+        Connection $adifConnection,
+        Importer $adifImporter,
+    ): Response
     {
-        $spots = $this->bota->getSpots(function ($spot) {
+        $adifImporter->initSchema();
+
+        $latestQsos = $adifConnection->createQueryBuilder()
+            ->select('*')
+            ->from('qsos')
+            ->orderBy('qso_date', 'DESC')
+            ->addOrderBy('time_on', 'DESC')
+            ->setMaxResults(10)
+            ->executeQuery()
+            ->fetchAllAssociative();
+
+        $spots = $bota->getSpots(function ($spot) {
             return 'live' == strtolower($spot->type) && 'hb9hcr' == strtolower($spot->call);
         });
 
         return $this->render('pages/about.html.twig', [
             'onair' => count($spots) ? array_shift($spots) : false,
+            'qsos' => $latestQsos,
         ]);
     }
 
     #[Route('/bota', name: 'app_bota_index')]
-    public function bota(): Response
+    public function bota(
+        Bota $bota,
+    ): Response
     {
         return $this->render('pages/bota.html.twig', [
-            'operations' => $this->bota->getOperations(),
-            'objects' => $this->bota->getObjects(),
-            'awards' => $this->bota->getAwards(function ($award) {
+            'operations' => $bota->getOperations(),
+            'objects' => $bota->getObjects(),
+            'awards' => $bota->getAwards(function ($award) {
                 return 0 < $award->score && count($award->levels);
             }),
         ]);
     }
-    
+
     #[Route('/login', name: 'app_login')]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {

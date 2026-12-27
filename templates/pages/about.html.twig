@@ -29,11 +29,29 @@
                     {{ include('partials/herman.html.twig', {onair: onair})}}
                </figure>
             </div>
-            <div class="col-12">
+        </div>
+        <div class="row">
+            <div class="col-12 col-md-6">
+                <h4>Content</h4>
+                <dl>
+                    <dt><a href="#shack">Shack</a></dt>
+                    <dd>is where I operate from</dd>
+                    <dt><a href="{{ internal(path('app_project_index')) }}">Projects</a></dt>
+                    <dd>might be of interest</dd>
+                </dl>
                 <h4>Publications</h4>
                 <dl>
                     <dt><a href="/download/HBradio_26-06.pdf" download>HBradio 6/2026</a></dt>
-                    <dd>printed a little article about my BOTA experience</dd>
+                    <dd>about my BOTA experience</dd>
+                </dl>
+            </div>
+            <div class="col-12 col-md-6">
+                <h4>Latest QSOs</h4>
+                <dl>
+                    {% for qso in qsos %}
+                    <dt>{{ qso.qso_date }} {{ qso.time_on|slice(0, 2) ~ ':' ~ qso.time_on|slice(2, 2) }}</dt>
+                    <dd>{{ external(url_qrz ~ '/' ~ qso.call, qso.call) }} {{ qso.freq }}MHz {{ qso.mode }}</dd>
+                    {% endfor %}
                 </dl>
             </div>
         </div>
@@ -48,15 +66,15 @@
                     </div>
                     <figcaption>Shack</figcaption>
                 </figure>
-                <p>
-                    Every QSO you log with me came from outdoors, with real effort behind it.
-                </p>
             </div>
             <div class="col-12 col-md-6 col-md-pe-0">
                 <p>
                     My shack? Anywhere under the sky, run­ning up to 120 whiskey. 
-                    All out of the custom built rear compartment of my truck - 
-                    head over to my <a href="{{ internal(path('app_project_index')) }}">Projects</a> page to find out how I built it.
+                    All out of the custom built rear compartment of my truck &mdash; head over to
+                    <a href="{{ internal(path('app_project_index')) }}">Projects</a> to find out how I built it.
+                </p>
+                <p>
+                    Every QSO you log with me came from outdoors, with real effort behind it.
                 </p>
             </div>
             <div class="col-12">

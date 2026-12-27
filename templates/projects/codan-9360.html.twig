@@ -48,6 +48,11 @@
                     being a channel based one - not what we like as radio amateurs. So let's change that.
                 </p>
             </div>
+        </div>
+        <div class="row border-top">
+            <div class="col-12">
+                <h4>Menu</h4>
+            </div>
             <div class="col-12 col-md-6 col-md-ps-0">
                 <p>
                     After a bit of research I found the 1994 Codan XP Software on {{external(url_groups ~ '/files/Software/XP', 'Groups.io')}}
@@ -83,6 +88,8 @@ drwxr-xr-x. XM/
 -rw-r--r--. XPMENU.CFG</pre>
                     <figcaption>unpacked software</figcaption>
                 </figure>
+            </div>
+            <div class="col-12 col-md-6 col-md-pe-0">
                 <p>
                     To have all possible options of programmable transceivers displayed in the startup screen,
                     a null-byte file <i>TCVROPT.CFG</i> has to be present.
@@ -97,15 +104,16 @@ drwxr-xr-x. XM/
                     On Linux I am starting the program in a {{external(url_wiki ~ '/DOSBox', 'DOSBox')}}.
                 </p>
             </div>
-            <div class="col-12 col-md-6 col-md-pe-0">
+        </div>
+        <div class="row border-top">
+            <div class="col-12">
+                <h4>Settings</h4>
                 <p>
                     To allow bypassing the channel logic of the transceiver, the firmware's factory settings must be changed.
                     The programming software hides these settings per default but they can be unlocked by hexediting a few flags in the executable.
                 </p>
-                <p>
-                    Luckily, the required changes have been extracted from an Australian forum and documented on 
-                    {{external(url_groups ~ '/files/Software/XP/FactoryModeX3hack.docx', 'Groups.io')}} too.
-                </p>
+            </div>
+            <div class="col-12 col-md-6 col-md-ps-0">
                 <figure class="polaroid">
                     <pre>152D6 01 -> 00    2441E 00 -> 01    1A8A2 01 -> 00
 26CDD 01 -> 00    1AACD 01 -> 00    27EB6 01 -> 00
@@ -114,27 +122,37 @@ drwxr-xr-x. XM/
                     <figcaption>bytes to flip</figcaption>
                 </figure>
                 <p>
+                    Luckily, the required changes have been extracted from an Australian forum and documented on 
+                    {{external(url_groups ~ '/files/Software/XP/FactoryModeX3hack.docx', 'Groups.io')}} too.
+                </p>
+                <p>
                     As the Codan 9360 is programmed with the <i>X-3.EXE</i> program, I modified this compilation.
                 </p>
+            </div>
+            <div class="col-12 col-md-6 col-md-pe-0">
                 <figure class="polaroid">
                     <div>
                         <img src="/image/project/{{slug}}/xp.options.png" alt="factory options unlocked">
                     </div>
                     <figcaption>factory options unlocked</figcaption>
                 </figure>
+            </div>
+            <div class="col-12 col-md-6">
                 <p>
                     For bypassing the channel logic, enable <i>Dev Mode (&#9679;) S</i> via the software's 
                     <i>Options > Factory Masks > Page 1</i>, save and write the device.
                 </p>
+                <p>
+                    This enables <i>free-tuning</i> for transmission.
+                </p>
+            </div>
+            <div class="col-12 col-md-6 col-md-pe-0">
                 <figure class="polaroid">
                     <div>
                         <img src="/image/project/{{slug}}/xp.factory-masks.png" alt="factory options unlocked">
                     </div>
                     <figcaption>factory options unlocked</figcaption>
                 </figure>
-                <p>
-                    This enables <i>free-tuning</i> for transmission.
-                </p>
             </div>
         </div>
     </div>
@@ -288,6 +306,11 @@ drwxr-xr-x. XM/
                     for certain reasons a bit more complicated.
                 </p>
             </div>
+        </div>
+        <div class="row border-top">
+            <div class="col-12">
+                <h4>Preparation</h4>
+            </div>
             <div class="col-12 col-md-6 col-md-ps-0">
                 <p>
                     The bumper is made from 6mm steel. General instructions in {{external(url_manual_9350 ~ '#page=13', 'Handbook 3-1')}}
@@ -302,7 +325,12 @@ drwxr-xr-x. XM/
                 </figure>
                 <p>
                     After prototyping I ordered two 3mm thick 80x80mm steel plates from a metal workshop with a 
-                    15kW laser to sandwich the bumper in between. I know additional screws would increase strength
+                    15kW laser to sandwich the bumper in between.
+                </p>
+            </div>
+            <div class="col-12 col-md-6 col-md-pe-0">
+                <p>
+                    I know additional screws would increase strength
                     but I hope the sandwich is enough for mostly on-road usage. The antenna itself is mounted with a 
                     16mm bolt.
                 </p>
@@ -314,21 +342,36 @@ drwxr-xr-x. XM/
                 </figure>
                 <p>
                     The location on the bumper is in direct proximity of a corner, which helps prevent bending.
-                    Let's hope this is enough.
+                </p>
+                <p>
+                    73s &mdash; this shall do the job.
                 </p>
             </div>
-            <div class="col-12 col-md-6 col-md-pe-0">
+        </div>
+        <div class="row border-top">
+            <div class="col-12">
+                <h4>Cabling</h4>
                 <p>
                     Codan shipped a 6m {{external(url_wiki ~ '/RG-58', 'RG58')}} and 6-pole control cable with the transceiver.
                     I only own the original control cable which has a {{external(url_wiki ~ '/D-subminiature', 'DE15')}} and a 
                     {{external(url_wiki ~ '/U.S._Military_connector_specifications#mwlQ', 'Mil-DTL-26482')}} connector, 
                     both {{external(url_wiki ~ '/Amphenol', 'Amphenol')}}, soldered on each end.
                 </p>
+            </div>
+            <div class="col-12 col-md-6 col-md-ps-0">
                 <p>
-                    These connectors are very bulky and I unsoldered the DE15 to lead the cable through the truck's existing,
+                    These connectors are very bulky so I unsoldered the DE15 to lead the cable through the truck's existing,
                     narrow holes in its {{external(url_wiki ~ '/Firewall_(engine)', 'Firewall')}} all the way to the rear
                     compartment where I soldered it back together.
                 </p>
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/project/{{ slug }}/codan-9350.control-cable.png" alt="DE15 Desoldered">
+                    </div>
+                    <figcaption>DE15 unsoldered</figcaption>
+                </figure>
+            </div>
+            <div class="col-12 col-md-6 col-md-pe-0">
                 <div class="row">
                     <div class="col-12 col-md-6">
                         <figure class="polaroid crt">
@@ -348,17 +391,30 @@ drwxr-xr-x. XM/
                     </div>
                 </div>
                 <p>
-                    Just to be super sure I took pictures of the wiring before desoldering even if the cable
+                    Just to be super sure the chicken took pictures of the wiring before desoldering even if the cable
                     pins are documented in {{external(url_manual_9350 ~ '#page=20', 'Handbook 3-8')}}.
                 </p>
-                <figure class="polaroid crt">
-                    <div>
-                        <img src="/image/project/{{ slug }}/codan-9350.control-cable.png" alt="DE15 Desoldered">
-                    </div>
-                    <figcaption>DE15 unsoldered</figcaption>
-                </figure>
             </div>
-            <div class="col-12 col-md-6 col-md-ps-0">
+        </div>
+        <div class="row border-top">
+            <div class="col-12">
+                <h4>Installation</h4>
+            </div>
+            <div class="col-12 col-md-6">
+                <p>
+                    On one of my tours years ago through {{ external(url_wiki ~ '/Western_Sahara', 'Western Sahara') }}, 
+                    I saw a Codan 9350 on a truck.
+                </p> 
+                <p>
+                    Later, when I drilled the 16 mm hole for a heavy {{external(url_wiki ~ '/UHF_connector', 'UHF')}} socket
+                    to hold the {{ external('https://yaesu.co.uk/atas-120a/', 'ATAS-120A') }},
+                    I remembered that setup and already knew I would get one someday too. 
+                </p> 
+                <p>
+                    So the hole was already in the right spot &mdash; just waiting for the right antenna to dwarf the ATAS-120A :)
+                </p>
+            </div>
+            <div class="col-12 col-md-6 col-md-pe-0">
                 <div class="row">
                     <div class="col-12 col-md-6">
                         <figure class="polaroid crt">
@@ -377,19 +433,6 @@ drwxr-xr-x. XM/
                         </figure>                
                     </div>
                 </div>
-            </div>
-            <div class="col-12 col-md-6">
-                <p>
-                    On one of my tours years ago through {{ external(url_wiki ~ '/Western_Sahara', 'Western Sahara') }}, 
-                    I saw a Codan 9350 on a truck.
-                </p> 
-                <p>
-                    Later, when I drilled the 16 mm hole for a heavy {{external(url_wiki ~ '/UHF_connector', 'UHF')}} socket,
-                    I remembered that setup and already knew I would get one someday too. 
-                </p> 
-                <p>
-                    So the hole was already in the right spot &mdash; just waiting for the right antenna.
-                </p>
             </div>
             <div class="col-12 col-md-6 col-md-ps-0">
                 <figure class="polaroid crt">
