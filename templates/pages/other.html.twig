@@ -7,61 +7,126 @@
     {{ include('partials/card-header.html.twig', { category: 'Other' }) }}
     <div class="card-body">
         <h2>Other</h2>
-        <div class="row">
+        <section class="row">
             <div class="col-12">
                 <h4>Content</h4>
                 <dl>
-                    <dt><a href="#mufd-chart">MUFD Chart</a></dt>
-                    <dd>of the maximum usable frequency</dd>
-                    <dt><a href="#fof2-chart">FOF2 Chart</a></dt>
-                    <dd>of the critical frequency of F2 layer</dd>
+                    <dt><a href="#logbook">Logbook</a></dt>
+                    <dd>of my radio contacts</dd>
+                    <dt><a href="#charts">Charts</a></dt>
+                    <dd>about the current radio wave propagation</dd>
                     <dt class="d-none"><a href="#contact">Contact</a></dt>
                     <dd class="d-none">me via form &mdash; if you are human :) sorry bots ...</dd>
                 </dl>
             </div>
-        </div>
+        </section>
+    </div>
+    <div class="card-body" id="logbook">
+        <h3>Logbook</h3>
+        <form method="get" action="{{ path('app_other') }}">
+            <section class="row">
+                <div class="col-md-2">
+                    <input type="text" name="call" value="{{ filters.call }}" placeholder="Callsign" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-2">
+                    <input type="text" name="ref" value="{{ filters.ref }}" placeholder="Reference" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-2">
+                    <select name="band" class="form-select form-select-sm">
+                        <option value="">All Bands</option>
+                        {% for band in bands %}
+                            <option value="{{ band }}" {{ filters.band == band ? 'selected' }}>{{ band }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select name="mode" class="form-select form-select-sm">
+                        <option value="">All Modes</option>
+                        {% for mode in modes %}
+                            <option value="{{ mode }}" {{ filters.mode == mode ? 'selected' }}>{{ mode }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <input type="date" name="date_from" value="{{ filters.date_from }}" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-2">
+                    <input type="date" name="date_to" value="{{ filters.date_to }}" class="form-control form-control-sm">
+                </div>
+            </section>
+            <section class="row justify-content-end my-3">
+                <div class="col-md-2">
+                    <a href="{{ path('app_other') }}" class="btn btn-sm btn-outline-primary w-100">Reset</a>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-sm btn-primary w-100">Filter</button>
+                </div>
+            </section>
+        </form>
+        <section>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Date (UTC)</th>
+                        <th>Time</th>
+                        <th>Call</th>
+                        <th>Band</th>
+                        <th>Freq</th>
+                        <th>Mode</th>
+                        <th>RST S/R</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for qso in qsos %}
+                        <tr>
+                            <td>{{ qso.qso_date }}</td>
+                            <td>{{ qso.time_on|slice(0, 2) }}:{{ qso.time_on|slice(2, 2) }}</td>
+                            <td><strong>{{ qso.call }}</strong></td>
+                            <td>{{ qso.band }}</td>
+                            <td>{{ qso.freq ? qso.freq|number_format(4) : '' }}</td>
+                            <td>{{ qso.mode }}</td>
+                            <td>{{ qso.rst_sent }} / {{ qso.rst_rcvd }}</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="9">No QSOs found matching your filters.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% if pages > 1 %}
+            <div class="row">
+                <div class="col-12 text-center">
+                    <nav>
+                        {% if page > 1 %}
+                            <a href="{{ path('app_other', filters|merge({ page: page - 1 })) }}">previous</a>
+                        {% endif %}
+                        <span>Page {{ page }} of {{ pages }}</span>
+                        {% if page < pages %}
+                            <a href="{{ path('app_other', filters|merge({ page: page + 1 })) }}">next</a>
+                        {% endif %}
+                    </nav>
+                </div>
+            </div>
+            {% endif %}
+        </section>
     </div>
     <div class="card-body" id="mufd-chart">
-        <h3>MUFD Chart</h3>
-        <figure class="polaroid">
-            <div>
-                <img src="https://prop.kc2g.com/renders/current/mufd-normal-now.svg?v={{ date().timestamp }}" alt="MUFD Chart">
+        <h3>Charts</h3>
+        <section class="row">
+            <div class="col-12 col-md-6">
+                <figure class="polaroid">
+                    <img src="https://prop.kc2g.com/renders/current/mufd-normal-now.svg?v={{ date().timestamp }}" alt="MUFD Chart">
+                    <figcaption>MUFD Chart by prop.kc2g.com</figcaption>
+                </figure>
             </div>
-            <figcaption>MUFD Chart by prop.kc2g.com</figcaption>
-        </figure>
-    </div>
-    <div class="card-body" id="fof2-chart">
-        <h3>FOF2 Chart</h3>
-        <figure class="polaroid">
-            <div>
-                <img src="https://prop.kc2g.com/renders/current/fof2-normal-now.svg?v={{ date().timestamp }}" alt="FOF2 Chart">
+            <div class="col-12 col-md-6">
+                <figure class="polaroid">
+                    <img src="https://prop.kc2g.com/renders/current/fof2-normal-now.svg?v={{ date().timestamp }}" alt="FOF2 Chart">
+                    <figcaption>FOF2 Chart by prop.kc2g.com</figcaption>
+                </figure>
             </div>
-            <figcaption>FOF2 Chart by prop.kc2g.com</figcaption>
-        </figure>
-    </div>
-    <div class="card-body d-none" id="contact">
-        <h3>Contact</h3>
-        <div class="row">
-            <form method="post" action="{{ path('app_other_contact') }}">
-                <input type="hidden" name="_token" value="{{ csrf_token('other_contact') }}">
-                <div class="col-12 mb-3">
-                    {% for label, messages in app.flashes %}
-                        {% for message in messages %}
-                            <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show" role="alert">
-                                {{ message }}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                            </div>
-                        {% endfor %}
-                    {% endfor %}
-                    <input type="text" name="contact_name" placeholder="Your Name" class="form-control form-control-sm" required>
-                    <input type="email" name="contact_email" placeholder="your@email.ham" class="form-control form-control-sm mt-3" required>
-                    <textarea name="contact_message" class="form-control form-control-sm mt-3" rows="6" placeholder="Your story" required></textarea>
-                </div>
-                <div class="col-12 text-end grid grid-xl">
-                    <button type="submit" class="btn btn-sm btn-primary" style="grid-column: -2 / -1">Send</button>
-                </div>
-            </form>
-        </div>
+        </section>
     </div>
     {{ include('partials/card-footer.html.twig') }}
 </div>

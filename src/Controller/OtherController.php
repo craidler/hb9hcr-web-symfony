@@ -12,12 +12,11 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-#[IsGranted('IS_AUTHENTICATED')]
-final class QsoController extends AbstractController
+final class OtherController extends AbstractController
 {
-    private const PER_PAGE = 50;
+    private const PER_PAGE = 10;
 
-    #[Route('/logbook', name: 'app_logbook', methods: ['GET'])]
+    #[Route('/other', name: 'app_other', methods: ['GET'])]
     public function index(Request $request, Connection $adifConnection, Importer $adifImporter): Response
     {
         $adifImporter->initSchema();
@@ -93,7 +92,7 @@ final class QsoController extends AbstractController
         $bands = $adifConnection->fetchFirstColumn('SELECT DISTINCT band FROM qsos WHERE band IS NOT NULL ORDER BY band');
         $modes = $adifConnection->fetchFirstColumn('SELECT DISTINCT mode FROM qsos WHERE mode IS NOT NULL ORDER BY mode');
 
-        return $this->render('pages/logbook.html.twig', [
+        return $this->render('pages/other.html.twig', [
             'qsos' => $qsos,
             'filters' => $filters,
             'bands' => $bands,

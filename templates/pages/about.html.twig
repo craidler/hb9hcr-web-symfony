@@ -7,7 +7,7 @@
     {{ include('partials/card-header.html.twig', {category: 'About'}) }}
     <div class="card-body" id="welcome">
         <h2>Welcome to HB9HCR</h2>
-        <div class="row">
+        <section class="row">
             <div class="col-12 col-md-6">
                 <p>Chris here — a 1980 Swiss radio amateur, active on HF mainly playing <a href="{{ internal(path('app_bota_index')) }}">BOTA</a>.</p>
                 <p>
@@ -29,8 +29,8 @@
                     {{ include('partials/herman.html.twig', {onair: onair})}}
                </figure>
             </div>
-        </div>
-        <div class="row">
+        </section>
+        <section class="row">
             <div class="col-12 col-md-6">
                 <h4>Content</h4>
                 <dl>
@@ -54,11 +54,11 @@
                     {% endfor %}
                 </dl>
             </div>
-        </div>
+        </section>
     </div>
     <div class="card-body" id="shack">
         <h3>Shack</h3>
-        <div class="row">
+        <section class="row">
             <div class="col-12 col-md-6 col-md-ps-0">
                 <figure class="polaroid crt">
                     <div>
@@ -96,7 +96,7 @@
                     <dd>CW Key</dd>
                 </dl>
             </div>
-        </div>
+        </section>
     </div>
     {{ include('partials/card-footer.html.twig', {card: 'operator'}) }}
 </div>

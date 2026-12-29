@@ -46,11 +46,6 @@ h3 {
     font: 400 1rem var(--bs-font-pixel);
 }
 
-h3::before {
-    margin-right: .8rem;
-    content: '§';
-}
-
 h3::after {
     content: "";
     flex: 1;
@@ -210,16 +205,14 @@ footer p {
     right: 1rem;
 }
 
-.card-body a:not(.stealth),
-.terminal {
+.card-body a:not(.stealth):not(.btn) {
     text-transform: capitalize;
     padding: 2px;
     border-bottom: 1px dashed var(--theme-color-link);
     color: var(--theme-color-link);
 }
 
-.card-body a:not(.stealth):hover,
-.terminal:hover {
+.card-body a:not(.stealth):not(.btn):hover {
     background-color: var(--theme-color-link);
     color: var(--bs-body-bg);
 }
@@ -371,9 +364,8 @@ dd::after {
         padding: 1rem;
     }
 
-    .card-body>*:not(h2, h3) {
-        margin-right: 1rem;
-        margin-left: 1rem;
+    section {
+        padding: 0 1rem;
     }
 }
 
@@ -445,19 +437,6 @@ dd::after {
     display: none;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
-    gap: 4px 12px;
-}
-
-.grid-w {
-    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
-}
-
-.grid-xl {
-    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-}
 
 .radio-photo-wrapper {
     position: relative;

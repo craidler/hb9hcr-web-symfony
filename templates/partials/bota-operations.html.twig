@@ -3,7 +3,7 @@
             <span>{{ quantity ?? '' }}</span>
             <span>{{ title ?? 'Operations' }}</span>
         </h3>
-        <div class="row">
+        <section class="row">
             <div class="col-12 {{ intro ?? 'd-none' }}">
                 <p>
                     Organised into {{ operations|length }} smaller operations, each a grouping of nearby objects
@@ -48,5 +48,5 @@
                 {% endfor %}
                 </dl>
             </div>
-        </div>
+        </section>
     </div>

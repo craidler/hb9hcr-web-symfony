@@ -10,7 +10,7 @@
     {{ include('partials/card-header.html.twig', { category: 'Program'}) }}
     <div class="card-body">
         <h2>Bunkers On The Air</h2>
-        <div class="row">
+        <section class="row">
             <div class="col-12 col-md-8">
                 <p>
                     Activating bunkers for the BOTA programme has become my favourite radio activity. 
@@ -27,14 +27,14 @@
                     some of them became a home for a while.
                 </p>
             </div>
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-md-4 col-md-pe-0">
                 <figure class="polaroid">
                     <img src="/image/bota/sargeant.svg" alt="sArge" class="p-3">
                     <figcaption>Sergeant</figcaption>
                 </figure>
             </div>
-        </div>
-        <div class="row">
+        </section>
+        <section class="row">
             <div class="col-12 col-md-6">
                 <h4>Content</h4>
                 <dl>
@@ -57,11 +57,11 @@
                 {% endfor %}
                 </dl>
             </div>
-        </div>
+        </section>
     </div>
     <div class="card-body" id="awards">
         <h3>Awards</h3>
-        <div class="row">
+        <section class="row">
             <div class="col-12">
                 <p>
                     Every activation leaves a signal behind, and these awards track the milestones earned along the way —
@@ -69,7 +69,7 @@
                     Each bracket marks another threshold cleared in the field.
                 </p>
             </div>
-        </div>
+        </section>
         <div class="emplace pip">
             <table class="w-100">
                 <tbody>
@@ -91,7 +91,7 @@
     </div>
     <div class="card-body" id="campaign">
         <h3>Campaign</h3>
-        <div class="row">
+        <section class="row">
             <div class="col-12">
                 {% set objects_planned = 0 %}
                 {% for operation in operations %}
@@ -104,7 +104,7 @@
                     {{ objects_planned|number_format(0, '.', '\'') }} to form my campaign.
                 </p>
             </div>
-        </div>
+        </section>
         <figure class="polaroid map" data-controller="map" data-map-source-value="#map-campaign-data" data-screenshot="Map.Campaign.png" data-info=".map-info">
             <div class="canvas" style="width:100%;height:550px"></div>
             <div class="info d-none">
@@ -124,8 +124,8 @@
                 <span class="float-end">
                     <span style="color: #555555">&#9608;</span> Unplanned
                     <span style="color: #1a5c95">&#9608;</span> Planned
-                    <span style="color: #2a81cb">&#9608;</span> Activated
-                    <span style="color: #35bf6a">&#9608;</span> Completed
+                    <span style="color: #2a81cb">&#9608;</span> In Progress
+                    <span style="color: #35bf6a">&#9608;</span> Complete
                 </span>
             </figcaption>
         </figure>
@@ -140,7 +140,7 @@
     {{ include('partials/bota-operations.html.twig', { intro: true }) }}
     <div class="card-body" id="history">
         <h3>History</h3>
-        <div class="row">
+        <section class="row">
             <div class="col-12">
                 <p>
                     {{external('https://en.wikipedia.org/wiki/Henri_Guisan', 'General Henri Guisan')}} issued <i>Opera­tionsbefehl Nr. 2</i>
@@ -192,7 +192,7 @@
                     {{external('https://en.wikipedia.org/wiki/High_Alps', 'High Alps')}}.
                 </p>
             </div>
-        </div>
+        </section>
     </div>
     {{ include('partials/card-footer.html.twig') }}
 </div>

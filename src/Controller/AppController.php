@@ -94,51 +94,6 @@ final class AppController extends AbstractController
         throw new \LogicException('This method is intercepted by the logout key on your firewall.');
     }
     
-    #[Route('/other', name: 'app_other')]
-    public function other(): Response
-    {
-        return $this->render('pages/other.html.twig', [
-        ]);
-    }
-
-    #[Route('/other/contact', name: 'app_other_contact', methods: ['POST'])]
-    public function contact(
-        Request $request,
-        MailerInterface $mailer,
-    ): Response {
-        if (!$this->isCsrfTokenValid('other_contact', (string) $request->request->get('_token'))) {
-            throw $this->createAccessDeniedException('Invalid CSRF token.');
-        }
-
-        $name = trim((string) $request->request->get('contact_name'));
-        $senderEmail = trim((string) $request->request->get('contact_email'));
-        $message = trim((string) $request->request->get('contact_message'));
-
-        // Basic validation
-        if (empty($name) || !filter_var($senderEmail, FILTER_VALIDATE_EMAIL) || empty($message)) {
-            $this->addFlash('error', 'Please fill out all fields with a valid email address.');
-            return $this->redirectToRoute('app_other');
-        }
-
-        $email = (new Email())
-            ->from('operator@hb9hcr.ch')    // Must match your authenticated SMTP sender
-            ->replyTo($senderEmail)         // Lets you hit "Reply" directly to the user
-            ->to('hb9hcr@gmail.com')
-            ->subject('New Contact Form Message from ' . $name)
-            ->text(sprintf(
-                "Name: %s\nEmail: %s\n\nMessage:\n%s",
-                $name,
-                $senderEmail,
-                $message
-            ));
-
-        $mailer->send($email);
-
-        $this->addFlash('success', 'Thank you! Your message has been sent.');
-
-        return $this->redirectToRoute('app_other');
-    }
-    
     #[Route('/projects', name: 'app_project_index')]
     public function projects(): Response
     {

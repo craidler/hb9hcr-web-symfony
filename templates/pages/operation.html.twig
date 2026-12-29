@@ -87,8 +87,8 @@
                         <span>{{objects|number_format(0,'.','\'')}} objects</span>
                         <span class="float-end">
                             <span style="color: #1a5c95">&#9608;</span> Planned
-                            <span style="color: #2a81cb">&#9608;</span> Activated
-                            <span style="color: #66ee66">&#9608;</span> Completed
+                            <span style="color: #2a81cb">&#9608;</span> In Progress
+                            <span style="color: #66ee66">&#9608;</span> Complete
                         </span>
                     </figcaption>
                 </figure>
@@ -129,8 +129,7 @@
                     {% set status = location.last ? 'in progress' : status %}
                     {% set status = location.completed ? 'complete' : status %}
                     <div class="dossier-status {{ status|replace({' ':'-'}) }}">
-                        <p class="d-block d-md-none">{{ status|upper }}</p>
-                        <p class="d-none d-md-block">STATUS [ {{ status|upper }} ]</p>
+                        <p>[ {{ status|upper }} ]</p>
                     </div>
                 </div>
             </div>

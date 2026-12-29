@@ -1,0 +1,14 @@
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+    gap: 4px 12px;
+}
+
+.grid-md {
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+}
+
+.grid-xl {
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+}
