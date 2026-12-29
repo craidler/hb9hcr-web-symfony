@@ -25,7 +25,8 @@
                         <p class="m-0 pip">TAGS: {{ project.tags|join(' ') }}</p>
                     </div>
                     <div class="dossier-status {{ project.status|replace({' ':'-'})|lower }}">
-                        <p>STATUS [ {{ project.status|upper }} ]</p>
+                        <p class="d-block d-md-none">{{ project.status|upper }}</p>
+                        <p class="d-none d-md-block">STATUS [ {{ project.status|upper }} ]</p>
                     </div>
                 </a>
             </div>

@@ -96,6 +96,53 @@ class Bota implements ResetInterface
 
         return $failed ? Command::FAILURE : Command::SUCCESS;
     }
+    
+    /**
+     * The latest activations (one per day and reference in MY_SIG), newest first.
+     *
+     * @return list<object{qso_date: string, reference: string, qsos: int, time_from: string, time_to: string}>
+     */
+    public function getActivations(int $limit = 5): array
+    {
+        $this->adifImporter->initSchema();
+
+        $rows = $this->adifConnection->createQueryBuilder()
+            ->select('qso_date', 'time_on', 'qslmsg', 'my_sig_info')
+            ->from('qsos')
+            //->where("COALESCE(NULLIF(my_sig_info, ''), my_sig)")
+            ->where("qslmsg GLOB '*[A-Z0-9]/[A-Z0-9]*-[0-9]*'")
+            ->orderBy('qso_date', 'DESC')
+            ->addOrderBy('time_on', 'DESC')
+            ->executeQuery()
+            ->iterateAssociative();
+
+        $activations = [];
+        $date = null;
+
+        foreach ($rows as $row) {
+            // Stop only between days, so the counts of the last day stay complete
+            if ($row['qso_date'] !== $date && count($activations) >= $limit) {
+                break;
+            }
+            $date = $row['qso_date'];
+
+            preg_match_all('#([A-Z0-9]+/[A-Z0-9]+-\d+)#i', $row['qslmsg'], $matches);
+
+            foreach (array_unique(array_map('strtoupper', $matches[1])) as $reference) {
+                $activation = $activations[$date . ' ' . $reference] ??= (object) [
+                    'qso_date' => $date,
+                    'reference' => $reference,
+                    'qsos' => 0,
+                    'time_from' => $row['time_on'],
+                    'time_to' => $row['time_on'],
+                ];
+                ++$activation->qsos;
+                $activation->time_from = $row['time_on']; // rows run from late to early
+            }
+        }
+
+        return array_slice(array_values($activations), 0, $limit);
+    }
 
     public function getAwards(callable|null $filter = null): array
     {

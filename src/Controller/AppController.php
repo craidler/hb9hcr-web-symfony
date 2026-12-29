@@ -57,6 +57,7 @@ final class AppController extends AbstractController
     ): Response
     {
         return $this->render('pages/bota.html.twig', [
+            'activations' => $bota->getActivations(),
             'operations' => $bota->getOperations(),
             'objects' => $bota->getObjects(),
             'awards' => $bota->getAwards(function ($award) {

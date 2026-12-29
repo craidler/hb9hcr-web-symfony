@@ -35,7 +35,7 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-12">
+            <div class="col-12 col-md-6">
                 <h4>Content</h4>
                 <dl>
                     <dt><a href="#awards">Awards</a></dt>
@@ -46,6 +46,15 @@
                     <dd>to structure activations</dd>
                     <dt><a href="#history">History</a></dt>
                     <dd>behind the objects activated</dd>
+                </dl>
+            </div>
+            <div class="col-12 col-md-6">
+                <h4>Activations</h4>
+                <dl>
+                {% for activation in activations %}
+                    <dt>{{ activation.qso_date }}</dt>
+                    <dd>{{ activation.reference }} {{ activation.qsos }} QSOs</dd>
+                {% endfor %}
                 </dl>
             </div>
         </div>
