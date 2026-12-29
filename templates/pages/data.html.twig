@@ -32,7 +32,7 @@
         <form method="post" action="{{ path('app_data_upload') }}" id="form-upload">
             <input type="hidden" name="_token" value="{{ csrf_token('bota_upload') }}">
         </form>
-        <h3>ADIF<span class="cursor">_</span></h3>
+        <h3>ADIF</h3>
         <section class="row">
             <div class="col-12">
                 <dl>
@@ -91,7 +91,7 @@
         <form action="{{ path('app_data_cache') }}" method="post" id="form-cache">
             <input type="hidden" name="_token" value="{{ csrf_token('cache_invalidate') }}">
         </form>
-        <h3>Cache invalidate<span class="cursor">_</span></h3>
+        <h3>Cache</h3>
         <section class="row">
             <div class="col-12">
                 <h4>Tag</h4>

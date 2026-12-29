@@ -30,7 +30,7 @@
 
 {% block body %}
 <div class="card" id="operation">
-    {{ include('partials/card-header.html.twig', { category: 'Operation - ' ~ operation.name}) }}
+    {{ include('partials/card-header.html.twig', { category: 'Operation // ' ~ operation.name}) }}
     <div class="card-body">
         <h2>{{ operation.name }}</h2>
         <div class="row">
@@ -84,7 +84,7 @@
                 <figure class="polaroid map m-0" data-controller="map" data-map-source-value="#map-operation-data" data-screenshot="Map.Operation.png" data-info=".map-info">
                     <div class="canvas" style="width:100%;height:300px"></div>
                     <figcaption class="text-start small">
-                        <span>{{objects|number_format(0,'.','\'')}} objects</span>
+                        <span>{{ objects|number }} objects</span>
                         <span class="float-end">
                             <span style="color: #1a5c95">&#9608;</span> Planned
                             <span style="color: #2a81cb">&#9608;</span> In Progress
@@ -96,7 +96,7 @@
                     <tbody>
                         {% for location in operation.location %}
                         {% for object in location.objects %}
-                        {% set color = 0 < object.modes.cw + object.modes.ssb ? '#2a81cb' : '#1a5c95' %}
+                        {% set color = 0 < object.modes.cw + object.modes.ssb + object.modes.fm + object.modes.ft8 ? '#2a81cb' : '#1a5c95' %}
                         {% set color = 25 <= object.modes.cw ? '#66ee66' : color %}
                         <tr data-object="{{object|json_encode|e('html_attr')}}" data-color="{{color}}"></tr>
                         {% endfor %}

@@ -2,7 +2,6 @@
 
 {% block title %}Bunkers On The Air - HB9HCR{% endblock %}
 
-{% set url_wiki = 'https://en.wikipedia.org/wiki' %}
 {% set ranks = ['bronze', 'silver', 'gold', 'platinum', 'diamond', 'master', 'master_ii', 'master_iii'] %}
 
 {% block body %}
@@ -120,12 +119,12 @@
                 </div>
             </div>
             <figcaption class="text-start small">
-                <span>{{ objects|length|number_format(0, '.', '\'') }} objects</span>
+                <span>{{ objects|length|number }} objects</span>
                 <span class="float-end">
                     <span style="color: #555555">&#9608;</span> Unplanned
                     <span style="color: #1a5c95">&#9608;</span> Planned
                     <span style="color: #2a81cb">&#9608;</span> In Progress
-                    <span style="color: #35bf6a">&#9608;</span> Complete
+                    <span style="color: #66ee66">&#9608;</span> Complete
                 </span>
             </figcaption>
         </figure>

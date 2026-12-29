@@ -108,7 +108,7 @@ final class DataController  extends AbstractController {
     ): Response {
         if (!$this->isCsrfTokenValid('adif_import', $request->getPayload()->getString('_token'))) {
             $this->addFlash('error', 'Invalid CSRF token.');
-            return $this->redirectToRoute('app_logbook', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_data', [], Response::HTTP_SEE_OTHER);
         }
 
         /** @var UploadedFile|null $file */
