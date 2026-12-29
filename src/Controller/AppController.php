@@ -13,6 +13,7 @@ use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Serializer\Encoder\CsvEncoder;
 use Symfony\Component\Serializer\SerializerInterface;
+use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
 final class AppController extends AbstractController
@@ -73,6 +74,25 @@ final class AppController extends AbstractController
         ]);
     }
 
+    #[Route('/login', name: 'app_login')]
+    public function login(AuthenticationUtils $authenticationUtils): Response
+    {
+        if ($this->getUser()) {
+            return $this->redirectToRoute('app_index');
+        }
+
+        return $this->render('pages/login.html.twig', [
+            'last_username' => $authenticationUtils->getLastUsername(),
+            'error' => $authenticationUtils->getLastAuthenticationError(),
+        ]);
+    }
+
+    #[Route('/logout', name: 'app_logout')]
+    public function logout(): void
+    {
+        throw new \LogicException('This method is intercepted by the logout key on your firewall.');
+    }
+    
     #[Route('/other', name: 'app_other')]
     public function other(): Response
     {
