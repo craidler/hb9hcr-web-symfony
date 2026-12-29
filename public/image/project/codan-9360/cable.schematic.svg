@@ -49,7 +49,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            c_note="note_name"
            x="69.080002"
            y="-251.78999"
-           fill="#ece4d3"
+           fill="#66ee66"
            font-family="monospace"
            font-size=".5rem"
            font-weight=""
@@ -66,7 +66,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            c_note="note_pre"
            x="65.709999"
            y="-261.79001"
-           fill="#ece4d3"
+           fill="#66ee66"
            font-family="monospace"
            font-size=".5rem"
            font-weight=""
@@ -77,7 +77,7 @@ rect, circle, ellipse, polyline, line, polygon, path
       </g>
       <polyline
          points="73 -215 80 -215"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          id="gge32248"
          locked="0"
          stroke-width="1"
@@ -85,7 +85,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          stroke-linecap="round" />
       <polyline
          points="73 -235 80 -235"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          id="gge32251"
          locked="0"
          stroke-width="1"
@@ -93,7 +93,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          stroke-linecap="round" />
       <polyline
          points="73 -195 80 -195"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          id="gge32254"
          locked="0"
          stroke-width="1"
@@ -101,7 +101,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          stroke-linecap="round" />
       <polyline
          points="80 -225 63 -225"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          id="gge32257"
          locked="0"
          stroke-width="1"
@@ -109,7 +109,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          stroke-linecap="round" />
       <polyline
          points="73 -175 80 -175"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          id="gge32260"
          locked="0"
          stroke-width="1"
@@ -117,7 +117,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          stroke-linecap="round" />
       <polyline
          points="80 -205 63 -205"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          id="gge32263"
          locked="0"
          stroke-width="1"
@@ -125,7 +125,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          stroke-linecap="round" />
       <polyline
          points="73 -155 80 -155"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          id="gge32266"
          locked="0"
          stroke-width="1"
@@ -133,7 +133,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          stroke-linecap="round" />
       <polyline
          points="80 -185 63 -185"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          id="gge32269"
          locked="0"
          stroke-width="1"
@@ -141,7 +141,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          stroke-linecap="round" />
       <polyline
          points="80 -165 63 -165"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          id="gge32272"
          locked="0"
          stroke-width="1"
@@ -152,7 +152,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          cy="-165"
          id="gge32275"
          locked="0"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          fill="none"
          r="3" />
@@ -161,7 +161,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          cy="-185"
          id="gge32278"
          locked="0"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          fill="none"
          r="3" />
@@ -170,7 +170,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          cy="-205"
          id="gge32281"
          locked="0"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          fill="none"
          r="3" />
@@ -179,7 +179,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          cy="-225"
          id="gge32284"
          locked="0"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          fill="none"
          r="3" />
@@ -188,7 +188,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          cy="-155"
          id="gge32287"
          locked="0"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          fill="none"
          r="3" />
@@ -197,7 +197,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          cy="-175"
          id="gge32290"
          locked="0"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          fill="none"
          r="3" />
@@ -206,7 +206,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          cy="-195"
          id="gge32293"
          locked="0"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          fill="none"
          r="3" />
@@ -215,7 +215,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          cy="-215"
          id="gge32296"
          locked="0"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          fill="none"
          r="3" />
@@ -224,7 +224,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          cy="-235"
          id="gge32299"
          locked="0"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          fill="none"
          r="3" />
@@ -243,7 +243,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-232"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="end"
            c_pinname="1"
            display="none"
@@ -253,7 +253,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-236"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="start"
            c_pinnumber="1"
            id="text4">1</text>
@@ -269,14 +269,14 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="M 100,-235 H 80"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            id="path4" />
         <circle
            cx="83"
            cy="-235"
            r="3"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            fill="none"
            stroke-width="1"
            display="none"
@@ -284,7 +284,7 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="m 80,-238 -3,3 3,3"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            display="none"
            id="path5" />
@@ -304,7 +304,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-212"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="end"
            c_pinname="2"
            display="none"
@@ -314,7 +314,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-216"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="start"
            c_pinnumber="2"
            id="text6">2</text>
@@ -330,14 +330,14 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="M 100,-215 H 80"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            id="path6" />
         <circle
            cx="83"
            cy="-215"
            r="3"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            fill="none"
            stroke-width="1"
            display="none"
@@ -345,7 +345,7 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="m 80,-218 -3,3 3,3"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            display="none"
            id="path7" />
@@ -365,7 +365,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-192"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="end"
            c_pinname="3"
            display="none"
@@ -375,7 +375,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-196"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="start"
            c_pinnumber="3"
            id="text8">3</text>
@@ -391,14 +391,14 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="M 100,-195 H 80"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            id="path8" />
         <circle
            cx="83"
            cy="-195"
            r="3"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            fill="none"
            stroke-width="1"
            display="none"
@@ -406,7 +406,7 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="m 80,-198 -3,3 3,3"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            display="none"
            id="path9" />
@@ -426,7 +426,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-172"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="end"
            c_pinname="4"
            display="none"
@@ -436,7 +436,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-176"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="start"
            c_pinnumber="4"
            id="text10">4</text>
@@ -452,14 +452,14 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="M 100,-175 H 80"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            id="path10" />
         <circle
            cx="83"
            cy="-175"
            r="3"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            fill="none"
            stroke-width="1"
            display="none"
@@ -467,7 +467,7 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="m 80,-178 -3,3 3,3"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            display="none"
            id="path11" />
@@ -487,7 +487,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-152"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="end"
            c_pinname="5"
            display="none"
@@ -497,7 +497,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-156"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="start"
            c_pinnumber="5"
            id="text12">5</text>
@@ -513,14 +513,14 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="M 100,-155 H 80"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            id="path12" />
         <circle
            cx="83"
            cy="-155"
            r="3"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            fill="none"
            stroke-width="1"
            display="none"
@@ -528,7 +528,7 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="m 80,-158 -3,3 3,3"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            display="none"
            id="path13" />
@@ -548,7 +548,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-222"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="end"
            c_pinname="6"
            display="none"
@@ -558,7 +558,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-226"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="start"
            c_pinnumber="6"
            id="text14">6</text>
@@ -574,14 +574,14 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="M 100,-225 H 80"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            id="path14" />
         <circle
            cx="83"
            cy="-225"
            r="3"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            fill="none"
            stroke-width="1"
            display="none"
@@ -589,7 +589,7 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="m 80,-228 -3,3 3,3"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            display="none"
            id="path15" />
@@ -609,7 +609,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-202"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="end"
            c_pinname="7"
            display="none"
@@ -619,7 +619,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-206"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="start"
            c_pinnumber="7"
            id="text16">7</text>
@@ -635,14 +635,14 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="M 100,-205 H 80"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            id="path16" />
         <circle
            cx="83"
            cy="-205"
            r="3"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            fill="none"
            stroke-width="1"
            display="none"
@@ -650,7 +650,7 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="m 80,-208 -3,3 3,3"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            display="none"
            id="path17" />
@@ -670,7 +670,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-182"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="end"
            c_pinname="8"
            display="none"
@@ -680,7 +680,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-186"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="start"
            c_pinnumber="8"
            id="text18">8</text>
@@ -696,14 +696,14 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="M 100,-185 H 80"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            id="path18" />
         <circle
            cx="83"
            cy="-185"
            r="3"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            fill="none"
            stroke-width="1"
            display="none"
@@ -711,7 +711,7 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="m 80,-188 -3,3 3,3"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            display="none"
            id="path19" />
@@ -731,7 +731,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-162"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="end"
            c_pinname="9"
            display="none"
@@ -741,7 +741,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-166"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="start"
            c_pinnumber="9"
            id="text20">9</text>
@@ -757,14 +757,14 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="M 100,-165 H 80"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            id="path20" />
         <circle
            cx="83"
            cy="-165"
            r="3"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            fill="none"
            stroke-width="1"
            display="none"
@@ -772,14 +772,14 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="m 80,-168 -3,3 3,3"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            display="none"
            id="path21" />
       </g>
       <polyline
          points="80 -155 80 -235"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          id="gge32491"
          locked="0"
          stroke-width="1"
@@ -800,7 +800,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-202"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="start"
            c_pinname="MH2"
            display="none"
@@ -810,7 +810,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-206"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="end"
            c_pinnumber="11"
            id="text22">11</text>
@@ -826,14 +826,14 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="M 30,-205 H 50"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            id="path22" />
         <circle
            cx="47"
            cy="-205"
            r="3"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            fill="none"
            stroke-width="1"
            display="none"
@@ -841,7 +841,7 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="m 50,-202 3,-3 -3,-3"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            display="none"
            id="path23" />
@@ -861,7 +861,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-182"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="start"
            c_pinname="MH1"
            display="none"
@@ -871,7 +871,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-186"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="end"
            c_pinnumber="10"
            id="text24">10</text>
@@ -887,14 +887,14 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="M 30,-185 H 50"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            id="path24" />
         <circle
            cx="47"
            cy="-185"
            r="3"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            fill="none"
            stroke-width="1"
            display="none"
@@ -902,14 +902,14 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="m 50,-182 3,-3 -3,-3"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            display="none"
            id="path25" />
       </g>
       <polyline
          points="50 -155 50 -235"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          id="gge32536"
          locked="0"
          stroke-width="1"
@@ -919,13 +919,13 @@ rect, circle, ellipse, polyline, line, polygon, path
          d="m 50,-235 a 5,5 0 0 1 3.62,-4.8063"
          id="gge32539"
          locked="0"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          c_helper_type="arc1"
          fill="none" />
       <polyline
          points="80 -242 80 -235"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          id="gge32542"
          locked="0"
          stroke-width="1"
@@ -935,13 +935,13 @@ rect, circle, ellipse, polyline, line, polygon, path
          d="m 74.5183,-244.7866 a 4,3 0 0 1 5.4548,3.1342"
          id="gge32545"
          locked="0"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          c_helper_type="arc1"
          fill="none" />
       <polyline
          points="54 -240 75 -245"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          id="gge32548"
          locked="0"
          stroke-width="1"
@@ -951,13 +951,13 @@ rect, circle, ellipse, polyline, line, polygon, path
          d="M 53.7059,-150.1704 A 5,5 0 0 1 50,-155"
          id="gge32551"
          locked="0"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          c_helper_type="arc1"
          fill="none" />
       <polyline
          points="80 -148 80 -155"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          id="gge32554"
          locked="0"
          stroke-width="1"
@@ -967,13 +967,13 @@ rect, circle, ellipse, polyline, line, polygon, path
          d="m 79.9731,-148.3476 a 4,3 0 0 1 -5.4548,3.1342"
          id="gge32557"
          locked="0"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          c_helper_type="arc1"
          fill="none" />
       <polyline
          points="54 -150 75 -145"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          id="gge32560"
          locked="0"
          stroke-width="1"
@@ -999,14 +999,14 @@ rect, circle, ellipse, polyline, line, polygon, path
          y="-129"
          font-family="monospace"
          font-size=".5rem"
-         fill="#ece4d3"
+         fill="#66ee66"
          text-anchor="start"
          c_note="note_netflag"
          id="text26">GND</text>
     </g>
     <polyline
        points="30 -145 30 -155"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge32908"
        locked="0"
        stroke-width="1"
@@ -1014,7 +1014,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        stroke-linecap="round" />
     <polyline
        points="21 -145 39 -145"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge32911"
        locked="0"
        stroke-width="1"
@@ -1022,7 +1022,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        stroke-linecap="round" />
     <polyline
        points="24 -143 36 -143"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge32914"
        locked="0"
        stroke-width="1"
@@ -1030,7 +1030,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        stroke-linecap="round" />
     <polyline
        points="27 -141 33 -141"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge32917"
        locked="0"
        stroke-width="1"
@@ -1038,7 +1038,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        stroke-linecap="round" />
     <polyline
        points="29 -139 31 -139"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge32920"
        locked="0"
        stroke-width="1"
@@ -1048,7 +1048,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="wire"
        c_shapetype="line"
        points="30 -205 30 -155"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge32953"
        locked="0"
        stroke-width="1"
@@ -1063,7 +1063,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="pinpart">
       <path
          d="m 96,-239 8,8 m 0,-8 -8,8"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          style="shape-rendering:auto"
          id="path26" />
@@ -1077,7 +1077,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="pinpart">
       <path
          d="m 96,-179 8,8 m 0,-8 -8,8"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          style="shape-rendering:auto"
          id="path27" />
@@ -1091,7 +1091,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="pinpart">
       <path
          d="m 96,-229 8,8 m 0,-8 -8,8"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          style="shape-rendering:auto"
          id="path28" />
@@ -1105,7 +1105,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="pinpart">
       <path
          d="m 96,-209 8,8 m 0,-8 -8,8"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          style="shape-rendering:auto"
          id="path29" />
@@ -1119,7 +1119,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="pinpart">
       <path
          d="m 96,-189 8,8 m 0,-8 -8,8"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          style="shape-rendering:auto"
          id="path30" />
@@ -1133,7 +1133,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="pinpart">
       <path
          d="m 96,-169 8,8 m 0,-8 -8,8"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          style="shape-rendering:auto"
          id="path31" />
@@ -1157,14 +1157,14 @@ rect, circle, ellipse, polyline, line, polygon, path
          y="-211.75999"
          font-family="monospace"
          font-size=".5rem"
-         fill="#ece4d3"
+         fill="#66ee66"
          text-anchor="start"
          c_note="note_netflag"
          id="text31">RxD</text>
     </g>
     <polyline
        points="110 -215 115 -220 130 -220 130 -210 115 -210 110 -215"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge33048"
        locked="0"
        stroke-width="1"
@@ -1189,14 +1189,14 @@ rect, circle, ellipse, polyline, line, polygon, path
          y="-191.75999"
          font-family="monospace"
          font-size=".5rem"
-         fill="#ece4d3"
+         fill="#66ee66"
          text-anchor="start"
          c_note="note_netflag"
          id="text32">TxD</text>
     </g>
     <polyline
        points="110 -195 115 -200 130 -200 130 -190 115 -190 110 -195"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge33078"
        locked="0"
        stroke-width="1"
@@ -1221,14 +1221,14 @@ rect, circle, ellipse, polyline, line, polygon, path
          y="-151.75999"
          font-family="monospace"
          font-size=".5rem"
-         fill="#ece4d3"
+         fill="#66ee66"
          text-anchor="start"
          c_note="note_netflag"
          id="text33">GND</text>
     </g>
     <polyline
        points="110 -155 115 -160 130 -160 130 -150 115 -150 110 -155"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge33108"
        locked="0"
        stroke-width="1"
@@ -1259,7 +1259,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            c_note="note_name"
            x="278.01999"
            y="-252.64"
-           fill="#ece4d3"
+           fill="#66ee66"
            font-family="monospace"
            font-size=".5rem"
            font-weight=""
@@ -1276,7 +1276,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            c_note="note_pre"
            x="278.01999"
            y="-261.79001"
-           fill="#fff"
+           fill="#66ee66"
            font-family="monospace"
            font-size=".5rem"
            font-weight=""
@@ -1284,14 +1284,14 @@ rect, circle, ellipse, polyline, line, polygon, path
            dominant-baseline=""
            text-anchor="start"
            id="text35"
-           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:monospace;-inkscape-font-specification:'monospace, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-anchor:start;fill:#ece4d3"><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:monospace;-inkscape-font-specification:'monospace, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-anchor:start;fill:#66ee66"><tspan
              id="tspan1"
              x="278.01999"
              y="-261.79001">RS232</tspan></text>
       </g>
       <polyline
          points="265 -210 295 -210 295 -220"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          id="gge40632"
          locked="0"
          stroke-width="1"
@@ -1305,12 +1305,12 @@ rect, circle, ellipse, polyline, line, polygon, path
          y="-241"
          width="6"
          height="21"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          fill="none" />
       <polyline
          points="265 -230 282 -230 284 -234 286 -230"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          id="gge40638"
          locked="0"
          stroke-width="1"
@@ -1318,7 +1318,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          stroke-linecap="round" />
       <polyline
          points="265 -240 276 -240 278 -237 280 -240"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          id="gge40641"
          locked="0"
          stroke-width="1"
@@ -1339,7 +1339,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-207"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="start"
            c_pinname="1"
            display="none"
@@ -1349,7 +1349,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-211"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="end"
            c_pinnumber="1"
            id="text37">1</text>
@@ -1365,14 +1365,14 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="m 245,-210 h 20"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            id="path37" />
         <circle
            cx="262"
            cy="-210"
            r="3"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            fill="none"
            stroke-width="1"
            display="none"
@@ -1380,7 +1380,7 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="m 265,-207 3,-3 -3,-3"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            display="none"
            id="path38" />
@@ -1400,7 +1400,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-227"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="start"
            c_pinname="2"
            display="none"
@@ -1410,7 +1410,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-231"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="end"
            c_pinnumber="2"
            id="text39">2</text>
@@ -1426,14 +1426,14 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="m 245,-230 h 20"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            id="path39" />
         <circle
            cx="262"
            cy="-230"
            r="3"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            fill="none"
            stroke-width="1"
            display="none"
@@ -1441,7 +1441,7 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="m 265,-227 3,-3 -3,-3"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            display="none"
            id="path40" />
@@ -1461,7 +1461,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-237"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="start"
            c_pinname="3"
            display="none"
@@ -1471,7 +1471,7 @@ rect, circle, ellipse, polyline, line, polygon, path
            y="-241"
            font-family="monospace"
            font-size=".5rem"
-           fill="#ece4d3"
+           fill="#66ee66"
            text-anchor="end"
            c_pinnumber="3"
            id="text41">3</text>
@@ -1487,14 +1487,14 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="m 245,-240 h 20"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            id="path41" />
         <circle
            cx="262"
            cy="-240"
            r="3"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            fill="none"
            stroke-width="1"
            display="none"
@@ -1502,7 +1502,7 @@ rect, circle, ellipse, polyline, line, polygon, path
         <path
            d="m 265,-237 3,-3 -3,-3"
            fill="none"
-           stroke="#ece4d3"
+           stroke="#66ee66"
            stroke-width="1"
            display="none"
            id="path42" />
@@ -1527,14 +1527,14 @@ rect, circle, ellipse, polyline, line, polygon, path
          y="-226.45"
          font-family="monospace"
          font-size=".5rem"
-         fill="#ece4d3"
+         fill="#66ee66"
          text-anchor="start"
          c_note="note_netflag"
          id="text43">RxD</text>
     </g>
     <polyline
        points="225 -230 220 -225 205 -225 205 -235 220 -235 225 -230"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge40818"
        locked="0"
        stroke-width="1"
@@ -1559,14 +1559,14 @@ rect, circle, ellipse, polyline, line, polygon, path
          y="-246.45"
          font-family="monospace"
          font-size=".5rem"
-         fill="#ece4d3"
+         fill="#66ee66"
          text-anchor="start"
          c_note="note_netflag"
          id="text44">TxD</text>
     </g>
     <polyline
        points="225 -250 220 -245 205 -245 205 -255 220 -255 225 -250"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge40839"
        locked="0"
        stroke-width="1"
@@ -1592,14 +1592,14 @@ rect, circle, ellipse, polyline, line, polygon, path
          y="-206.45"
          font-family="monospace"
          font-size=".5rem"
-         fill="#ece4d3"
+         fill="#66ee66"
          text-anchor="start"
          c_note="note_netflag"
          id="text45">GND</text>
     </g>
     <polyline
        points="225 -210 220 -205 205 -205 205 -215 220 -215 225 -210"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge40860"
        locked="0"
        stroke-width="1"
@@ -1610,7 +1610,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="wire"
        c_shapetype="line"
        points="225 -250 245 -250 245 -240"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge40872"
        locked="0"
        stroke-width="1"
@@ -1620,7 +1620,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="wire"
        c_shapetype="line"
        points="225 -230 245 -230"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge40875"
        locked="0"
        stroke-width="1"
@@ -1630,7 +1630,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="wire"
        c_shapetype="line"
        points="225 -210 245 -210"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge40878"
        locked="0"
        stroke-width="1"
@@ -1644,7 +1644,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          c_note="note_name"
          x="343.32999"
          y="-217.64"
-         fill="#ece4d3"
+         fill="#66ee66"
          font-family="monospace"
          font-size=".5rem"
          font-weight=""
@@ -1661,7 +1661,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          c_note="note_pre"
          x="343.32999"
          y="-226.78999"
-         fill="#ece4d3"
+         fill="#66ee66"
          font-family="monospace"
          font-size=".5rem"
          font-weight=""
@@ -1675,7 +1675,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        y="-141"
        font-family="monospace"
        font-size=".5rem"
-       fill="#ece4d3"
+       fill="#66ee66"
        text-anchor="end"
        c_pinnumber="7"
        id="text49">7</text>
@@ -1691,14 +1691,14 @@ rect, circle, ellipse, polyline, line, polygon, path
     <path
        d="m 335,-140 h 10"
        fill="none"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        stroke-width="1"
        id="path49" />
     <circle
        cx="342"
        cy="-140"
        r="3"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        fill="none"
        stroke-width="1"
        display="none"
@@ -1706,7 +1706,7 @@ rect, circle, ellipse, polyline, line, polygon, path
     <path
        d="m 345,-137 3,-3 -3,-3"
        fill="none"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        stroke-width="1"
        display="none"
        id="path50" />
@@ -1715,7 +1715,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        y="-151"
        font-family="monospace"
        font-size=".5rem"
-       fill="#ece4d3"
+       fill="#66ee66"
        text-anchor="end"
        c_pinnumber="6"
        id="text51">6</text>
@@ -1731,14 +1731,14 @@ rect, circle, ellipse, polyline, line, polygon, path
     <path
        d="m 335,-150 h 10"
        fill="none"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        stroke-width="1"
        id="path51" />
     <circle
        cx="342"
        cy="-150"
        r="3"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        fill="none"
        stroke-width="1"
        display="none"
@@ -1746,7 +1746,7 @@ rect, circle, ellipse, polyline, line, polygon, path
     <path
        d="m 345,-147 3,-3 -3,-3"
        fill="none"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        stroke-width="1"
        display="none"
        id="path52" />
@@ -1755,7 +1755,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        y="-161"
        font-family="monospace"
        font-size=".5rem"
-       fill="#ece4d3"
+       fill="#66ee66"
        text-anchor="end"
        c_pinnumber="5"
        id="text53">5</text>
@@ -1771,14 +1771,14 @@ rect, circle, ellipse, polyline, line, polygon, path
     <path
        d="m 335,-160 h 10"
        fill="none"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        stroke-width="1"
        id="path53" />
     <circle
        cx="342"
        cy="-160"
        r="3"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        fill="none"
        stroke-width="1"
        display="none"
@@ -1786,7 +1786,7 @@ rect, circle, ellipse, polyline, line, polygon, path
     <path
        d="m 345,-157 3,-3 -3,-3"
        fill="none"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        stroke-width="1"
        display="none"
        id="path54" />
@@ -1795,7 +1795,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        y="-171"
        font-family="monospace"
        font-size=".5rem"
-       fill="#ece4d3"
+       fill="#66ee66"
        text-anchor="end"
        c_pinnumber="4"
        id="text55">4</text>
@@ -1811,14 +1811,14 @@ rect, circle, ellipse, polyline, line, polygon, path
     <path
        d="m 335,-170 h 10"
        fill="none"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        stroke-width="1"
        id="path55" />
     <circle
        cx="342"
        cy="-170"
        r="3"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        fill="none"
        stroke-width="1"
        display="none"
@@ -1826,7 +1826,7 @@ rect, circle, ellipse, polyline, line, polygon, path
     <path
        d="m 345,-167 3,-3 -3,-3"
        fill="none"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        stroke-width="1"
        display="none"
        id="path56" />
@@ -1835,7 +1835,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        y="-181"
        font-family="monospace"
        font-size=".5rem"
-       fill="#ece4d3"
+       fill="#66ee66"
        text-anchor="end"
        c_pinnumber="3"
        id="text57">3</text>
@@ -1851,14 +1851,14 @@ rect, circle, ellipse, polyline, line, polygon, path
     <path
        d="m 335,-180 h 10"
        fill="none"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        stroke-width="1"
        id="path57" />
     <circle
        cx="342"
        cy="-180"
        r="3"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        fill="none"
        stroke-width="1"
        display="none"
@@ -1866,7 +1866,7 @@ rect, circle, ellipse, polyline, line, polygon, path
     <path
        d="m 345,-177 3,-3 -3,-3"
        fill="none"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        stroke-width="1"
        display="none"
        id="path58" />
@@ -1875,7 +1875,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        y="-191"
        font-family="monospace"
        font-size=".5rem"
-       fill="#ece4d3"
+       fill="#66ee66"
        text-anchor="end"
        c_pinnumber="2"
        id="text59">2</text>
@@ -1891,14 +1891,14 @@ rect, circle, ellipse, polyline, line, polygon, path
     <path
        d="m 335,-190 h 10"
        fill="none"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        stroke-width="1"
        id="path59" />
     <circle
        cx="342"
        cy="-190"
        r="3"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        fill="none"
        stroke-width="1"
        display="none"
@@ -1906,7 +1906,7 @@ rect, circle, ellipse, polyline, line, polygon, path
     <path
        d="m 345,-187 3,-3 -3,-3"
        fill="none"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        stroke-width="1"
        display="none"
        id="path60" />
@@ -1915,7 +1915,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        y="-201"
        font-family="monospace"
        font-size=".5rem"
-       fill="#ece4d3"
+       fill="#66ee66"
        text-anchor="end"
        c_pinnumber="1"
        id="text61">1</text>
@@ -1931,14 +1931,14 @@ rect, circle, ellipse, polyline, line, polygon, path
     <path
        d="m 335,-200 h 10"
        fill="none"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        stroke-width="1"
        id="path61" />
     <circle
        cx="342"
        cy="-200"
        r="3"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        fill="none"
        stroke-width="1"
        display="none"
@@ -1946,7 +1946,7 @@ rect, circle, ellipse, polyline, line, polygon, path
     <path
        d="m 345,-197 3,-3 -3,-3"
        fill="none"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        stroke-width="1"
        display="none"
        id="path62" />
@@ -1955,9 +1955,9 @@ rect, circle, ellipse, polyline, line, polygon, path
        cy="-205"
        id="gge45660"
        locked="0"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        stroke-width="1"
-       fill="#ece4d3"
+       fill="#66ee66"
        r="1.5" />
     <rect
        id="gge45663"
@@ -1969,7 +1969,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        ry="2"
        width="20"
        height="80"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        stroke-width="1"
        fill="none" />
     <circle
@@ -1991,14 +1991,14 @@ rect, circle, ellipse, polyline, line, polygon, path
          y="-176.45"
          font-family="monospace"
          font-size=".5rem"
-         fill="#ece4d3"
+         fill="#66ee66"
          text-anchor="start"
          c_note="note_netflag"
          id="text63">GND</text>
     </g>
     <polyline
        points="225 -180 220 -175 205 -175 205 -185 220 -185 225 -180"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge45852"
        locked="0"
        stroke-width="1"
@@ -2009,7 +2009,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="wire"
        c_shapetype="line"
        points="225 -180 335 -180"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge45858"
        locked="0"
        stroke-width="1"
@@ -2019,7 +2019,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="wire"
        c_shapetype="line"
        points="335 -200 325 -200 325 -140 335 -140"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge45861"
        locked="0"
        stroke-width="1"
@@ -2044,14 +2044,14 @@ rect, circle, ellipse, polyline, line, polygon, path
          y="-136.45"
          font-family="monospace"
          font-size=".5rem"
-         fill="#ece4d3"
+         fill="#66ee66"
          text-anchor="start"
          c_note="note_netflag"
          id="text64">RxD</text>
     </g>
     <polyline
        points="225 -140 220 -135 205 -135 205 -145 220 -145 225 -140"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge45879"
        locked="0"
        stroke-width="1"
@@ -2062,7 +2062,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="wire"
        c_shapetype="line"
        points="225 -140 255 -140 255 -160 335 -160"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge45882"
        locked="0"
        stroke-width="1"
@@ -2086,14 +2086,14 @@ rect, circle, ellipse, polyline, line, polygon, path
          y="-156.45"
          font-family="monospace"
          font-size=".5rem"
-         fill="#ece4d3"
+         fill="#66ee66"
          text-anchor="start"
          c_note="note_netflag"
          id="text65">TxD</text>
     </g>
     <polyline
        points="225 -160 220 -155 205 -155 205 -165 220 -165 225 -160"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge45900"
        locked="0"
        stroke-width="1"
@@ -2104,7 +2104,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="wire"
        c_shapetype="line"
        points="225 -160 245 -160 245 -170 335 -170"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge45903"
        locked="0"
        stroke-width="1"
@@ -2119,7 +2119,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="pinpart">
       <path
          d="m 331,-194 8,8 m 0,-8 -8,8"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          style="shape-rendering:auto"
          id="path65" />
@@ -2133,7 +2133,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="pinpart">
       <path
          d="m 331,-154 8,8 m 0,-8 -8,8"
-         stroke="#ece4d3"
+         stroke="#66ee66"
          stroke-width="1"
          style="shape-rendering:auto"
          id="path66" />
@@ -2142,7 +2142,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="wire"
        c_shapetype="line"
        points="110 -155 100 -155"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge45924"
        locked="0"
        stroke-width="1"
@@ -2152,7 +2152,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="wire"
        c_shapetype="line"
        points="110 -195 100 -195"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge45927"
        locked="0"
        stroke-width="1"
@@ -2162,7 +2162,7 @@ rect, circle, ellipse, polyline, line, polygon, path
        c_etype="wire"
        c_shapetype="line"
        points="110 -215 100 -215"
-       stroke="#ece4d3"
+       stroke="#66ee66"
        id="gge45930"
        locked="0"
        stroke-width="1"
@@ -2188,7 +2188,7 @@ rect, circle, ellipse, polyline, line, polygon, path
          cx="30"
          cy="-185"
          r="2.5"
-         fill="#ece4d3"
+         fill="#66ee66"
          stroke-width="1"
          id="circle67" />
     </g>

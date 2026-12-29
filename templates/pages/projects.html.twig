@@ -9,6 +9,7 @@
         <h2>Projects</h2>
         <div class="row">
         {% for project in projects %}
+            {% if project.published ?? true %}
             <div class="col-12">
                 <a href="{{ internal(path('app_project_item', {slug: project.slug})) }}" class="stealth dossier">
                     <div>
@@ -21,13 +22,14 @@
                     <div class="dossier-text px-0">
                         <p class="dossier-link">{{ project.title }}</p>
                         <p>{{ project.teaser }}</p>
-                        <p class="m-0">TAGS: {{ project.tags|join(' ') }}</p>
+                        <p class="m-0 pip">TAGS: {{ project.tags|join(' ') }}</p>
                     </div>
-                    <div class="dossier-status {{ project.status|lower }}">
-                        <p>[ STATUS: {{ project.status|upper }} ]</p>
+                    <div class="dossier-status {{ project.status|replace({' ':'-'})|lower }}">
+                        <p>STATUS [ {{ project.status|upper }} ]</p>
                     </div>
                 </a>
             </div>
+            {% endif %}
         {% endfor %}
         </div>
     </div>

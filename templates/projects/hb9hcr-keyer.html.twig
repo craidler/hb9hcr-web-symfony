@@ -1,0 +1,263 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block title %}HB9HCR Keyer - Project - HB9HCR{% endblock %}
+
+{% block body %}
+<div class="card" id="project">
+    {{ include('partials/card-header.html.twig', { category: 'Project // HB9HCR Keyer'}) }}
+    <div class="card-body">
+        <h2>HB9HCR Keyer</h2>
+        <div class="row">
+            <div class="col-12">
+                <p>
+                    Off-the-shelf {{ external(url_wiki ~ '/Continuous_wave', 'CW') }} {{ external(url_wiki ~ '/Keyer', 'Keyers') }}
+                    are everywhere, and {{ external(url_wiki ~ '/Do_it_yourself', 'DIY') }} kits are easy to find. 
+                    Yet when one of my latest amateur radio projects 
+                    <a href="{{ internal(path('app_project_item', {slug: 'codan-9360'})) }}">Codan 9360</a> 
+                    called for a keyer, I decided to skip the shortcuts.
+                    With zero prior {{ external(url_wiki ~ '/Printed_circuit_board', 'PCB') }} design experience, 
+                    I set out to engineer, lay out, and assemble my own custom keyer from scratch &mdash; with the help of uncle C.
+                </p>
+                <h4>Content</h4>
+                <dl>
+                    <dt><a href="#requirements">Requirements</a></dt>
+                    <dd>define the exact specs needed for the Codan 9360</dd>
+                    <dt><a href="#schematics">Schematics</a></dt>
+                    <dd>are the first step to map out the logic and circuitry</dd>
+                    <dt><a href="#prototype">Prototype</a></dt>
+                    <dd>on a breadboard to test the firmware and some circuits</dd>
+                    <dt><a href="#firmware">Firmware</a></dt>
+                    <dd>vibe coding C with uncle C</dd>
+                    <dt><a href="#board">Board</a></dt>
+                    <dd>layouting and routing</dd>
+                    <dt><a href="#bom">BOM</a></dt>
+                    <dd>to build your own</dd>
+                    <dt><a href="#takeaways">Takeaways</a></dt>
+                    <dd>from ordering my very first board</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="card-body" id="requirements">
+        <h3>Requirements</h3>
+        <div class="row">
+            <div class="col-12">
+                <p>
+                    Because I don't want to constantly swap plugs between two transceivers, 
+                    one of my first requirements was having two separate output ports on the device. 
+                    Each port needs to be switchable in both mode &mdash; converting an 
+                    {{ external(url_wiki ~ '/Telegraph_key#mwyg', 'Iambic Paddle') }} to a 
+                    {{ external(url_wiki ~ '/Telegraph_key#mwMQ', 'Straight Key') }} output for the Codan, 
+                    or acting as a direct passthrough for the Yaesu &mdash; and state (<i>ON</i> or <i>OFF</i>).
+                </p>
+                <p>
+                    Paired with the need to adjust {{ external(url_wiki ~ '/Words_per_minute#mw7Q', 'WPM') }}
+                    and other keyer parameters, this clearly calls for a built-in user interface (UI).
+                    Since everything in my <a href="{{ internal(path('app_project_item', {slug: 'hdj80-shack'} )) }}">HDJ80 Shack</a>
+                    runs off {{ external(url_wiki ~ '/Lithium_iron_phosphate', 'LiFePO4') }} batteries, 
+                    supporting a wide input voltage range is also a must. 
+                </p>
+                <p>
+                    Finally, the unit needs a sturdy enclosure that can be mounted directly onto aluminum rails.
+                </p>
+                <ul>
+                    <li>Arduino Nano {{ external(url_wiki ~ '/Microcontroller', 'Microcontroller') }}</li>
+                    <li>{{ external(url_wiki ~ '/Segment_display', 'Segment LED') }} to display parameters</li>
+                    <li>{{ external(url_wiki ~'/Rotary_switch', 'Rotary Switch') }} to set parameters</li>
+                    <li>3.5mm TRS Phone Connectors for input and two switchable outputs</li>
+                    <li>10-16V input voltage range to support LiFePO4 source</li>
+                    <li>Switched onboard speaker to sound a sidetone</li>
+                    <li>Black aluminum enclosure shall make it a real device rather than loose parts</li>
+                    <li>Blue board, because its fancy :)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="card-body" id="schematics">
+        <h3>Schematics</h3>
+        <div class="row">
+            <div class="col-12">
+                <p>
+                    The schematic descriptions below are my own interpretation of how the circuits work.
+                    I make no claim to their technical accuracy &mdash; this is simply an exercise as part of
+                    my electronics learning journey. Allthough my english has been refined with AI for readability.
+                </p>
+            </div>
+        </div>
+        <div class="row border-top">
+            <div class="col-12">
+                <h4>Power</h4>
+            </div>
+            <div class="col-12">
+                <p>
+                    The power supply stage is fairly straightforward. A front-panel micro switch connects via socket <i>J10</i>
+                    to pull the gate of {{ external(url_wiki ~ '/MOSFET', 'P-Channel MOSFET') }} <i>Q10</i> (DMP3099L-7) to ground, 
+                    acting as a high-side power switch while also providing reverse-polarity protection.
+                </p>
+            </div>
+            <div class="col-12 col-md-4">
+                <p>
+                    From there, an {{ external(url_wiki ~ '/78xx', 'LM7809 Linear Regulator') }} steps the input down to a 
+                    steady +9V rail to power both the microcontroller and the audio amplifier. 
+                    With a typical dropout voltage of about 2V (requiring at least ~11V in), a 4S LiFePO4 battery provides
+                    plenty of headroom across almost its entire discharge curve. 
+                </p>
+            </div>
+            <div class="col-12 col-md-8 col-md-ps-0">
+                <figure class="emplace pip">
+                    <img src="/image/project/hb9hcr-keyer/schematic.power-supply.v1.svg" atl="Power Supply Schematic">
+                </figure>
+            </div>
+            <div class="col-12">
+                <p>
+                    Finally, <i>C10</i> (330nF), <i>C11</i> (47µF), and <i>C12</i> (100nF) handle decoupling and smooth out
+                    voltage spikes before and after the regulator.
+                </p>
+            </div>
+        </div>
+        <div class="row border-top">
+            <div class="col-12">
+                <h4>Display</h4>
+            </div>
+            <div class="col-12 col-md-px-0">
+                <figure class="emplace pip">
+                    <img src="/image/project/hb9hcr-keyer/schematic.display.v1.svg" atl="Display Schematic">
+                </figure>
+            </div>
+            <div class="col-12">
+                <p>
+                    The {{ external(url_wiki ~ '/Shift_Register', 'Shift Register SN74HC595N')}} is used to reduce the number of
+                    pins used on the microcontroller to power the segments of the 2-Digit 7-Segment LED. Only one register
+                    is used to drive the two digits, both share a common cathode which is switched by a
+                    {{ external(url_wiki ~'Bipolar_junction_transistor#Function', 'PNP Transistor') }} from the
+                    controller to multiplex both digits. Resistors for the LED and one capacitance to reduce voltage ripple
+                    at the register's power supply. 
+                </p>
+            </div>
+        </div>
+        <div class="row border-top">
+            <div class="col-12">
+                <h4>Rotary</h4>
+            </div>
+            <div class="col-12 col-md-6">
+                <p>
+                    A rotary encoder is basically three switches in one package: two for tracking which way you spin it, 
+                    and one for the push-button click.
+                </p>
+                <p>
+                    To read them cleanly on pins <i>D2</i>, <i>D3</i>, and <i>D4</i>,
+                    each switch gets its own identical RC filter circuit:
+                </p>
+                <p>
+                    <strong>Idle state:</strong> Pull-up resistors (<i>R31</i>, <i>R33</i>, <i>R35</i>) keep the lines resting at +3.3V (<i>HIGH</i>).
+                </p>
+                <p>
+                    <strong>Debouncing:</strong> 10kΩ resistors (<i>R30</i>, <i>R32</i>, <i>R34</i>) paired with 100nF capacitors 
+                    (<i>C30</i>, <i>C31</i>, <i>C32</i>) smooth out noisy mechanical switch bounces.
+                </p>
+                <p>
+                    <strong>Active state:</strong> Turning or pressing the knob closes the switch at connector <i>J30</i>, 
+                    pulling the signal line down to <i>LOW</i>.
+                </p>
+            </div>
+            <div class="col-12 col-md-6 col-md-pe-0">
+                <figure class="emplace pip">
+                    <img src="/image/project/hb9hcr-keyer/schematic.input-user.v1.svg" atl="User Input Schematic">
+                </figure>
+            </div>
+        </div>
+        <div class="row border-top">
+            <div class="col-12">
+                <h4>Input</h4>
+            </div>
+            <div class="col-12 col-md-px-0">
+                <figure class="emplace pip">
+                    <img src="/image/project/hb9hcr-keyer/schematic.input-key.v1.svg" atl="Key Input Schematic">
+                </figure>
+            </div>
+            <div class="col-12">
+                <p>
+                    A paddle has two signal lines, therefore a TRS socket is used to read a connected key through some resistances
+                    into the microcontrollers pin <i>D14</i> and <i>D15</i>. 
+                    Actuated paddles pull the line to <i>LOW</i> and the voltage change is de-bounced with some capacitances.
+                    Maybe a <i>LOW</i> in released state would be more reliable at controller startup &mdash; experience will tell.
+                </p>
+            </div>
+        </div>
+        <div class="row border-top">
+            <div class="col-12">
+                <h4>Output</h4>
+            </div>
+            <div class="col-12 col-md-px-0">
+                <figure class="emplace pip">
+                    <img src="/image/project/hb9hcr-keyer/schematic.output-keyer.v1.svg" atl="Keyer Output Schematic">
+                </figure>
+            </div>
+            <div class="col-12">
+                <p>
+                    Two identical, independently triggered output circuits are forseen. Each connects an external transceiver through
+                    a PC817 opto-isolator. To prevent stray HF to get into the coupler, a small capacitance is placed parallel to sleeve
+                    and tip of the TRS socket.
+                </p>
+            </div>
+        </div>
+        <div class="row border-top">
+            <div class="col-12">
+                <h4>Audio</h4>
+            </div>
+        </div>
+    </div>
+    <div class="card-body" id="prototype">
+        <h3>Prototype</h3>
+        <div class="row">
+            <div class="col-12 col-md-6">
+            </div>
+            <div class="col-12 col-md-6 col-md-pe-0">
+                <figure class="polaroid crt">
+                    <div>
+                        <image src="/image/project/hb9hcr-keyer/teaser.gif" alt="Prototype">
+                    </div>
+                </figure>
+            </div>
+        </div>
+    </div>
+    <div class="card-body" id="board">
+        <h3>Board</h3>
+    </div>
+    <div class="card-body" id="bom">
+        <h3>BOM</h3>
+        <div class="row">
+            <div class="col-12">
+                <table class="table table-bom">
+                    <thead>
+                        <tr>
+                            <th>Designator</th>
+                            <th>Name</th>
+                            <th>Footprint</th>
+                            <th>Qty</th>
+                            <th>&nbsp;</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for part in bom %}
+                        <tr>
+                            <td>{{ part.designator }}</td>
+                            <td>{{ part.name }}</td>
+                            <td>{{ part.footprint }}</td>
+                            <td class="text-end">{{ part.quantity }}</td>
+                            <td>
+                                <input type="checkbox">
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="card-body" id="takeaways">
+        <h3>Takeaways</h3>
+    </div>
+    {{ include('partials/card-footer.html.twig') }}
+</div>
+{% endblock %}

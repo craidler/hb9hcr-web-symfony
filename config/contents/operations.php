@@ -53,6 +53,7 @@ return [
     [
         'name' => 'Sperrstelle Heitersberg',
         'slug' => 'sperrstelle-heitersberg',
+        'canton' => 'Aargau (AG)',
         'location' => [
             ['Hasenberg A', '47.373226/8.363855', ['B/HB-2561','B/HB-2571','B/HB-2572','B/HB-2573','B/HB-2574']],
             ['Heitersberg A', '47.388421/8.362430', ['B/HB-2575','B/HB-2576','B/HB-2578','B/HB-2579','B/HB-2580']],
@@ -75,6 +76,7 @@ return [
     [
         'name' => 'Artilleriestellung Hegnau',
         'slug' => 'artilleriestellung-hegnau',
+        'canton' => 'Aargau (AG)',
         'location' => [
             ['Hegnau A', '47.365619/8.326084', ['B/HB-2099','B/HB-2100','B/HB-2101','B/HB-2102'], ['P/CH-0120']],
             ['Hegnau B', '47.365619/8.326084', ['B/HB-2103','B/HB-2104','B/HB-2105','B/HB-2106'], ['P/CH-0120']],
@@ -84,6 +86,7 @@ return [
     [
         'name' => 'Artilleriestellung Hausen',
         'slug' => 'artilleriestellung-hausen',
+        'canton' => 'Aargau (AG)',
         'location' => [
             ['Hausen A', '47.456924/8.220297', ['B/HB-2074','B/HB-2075','B/HB-2076','B/HB-2077'], ['P/CH-0120']],
             ['Hausen B', '47.456924/8.220297', ['B/HB-2078','B/HB-2079','B/HB-2080'], ['P/CH-0120']],
@@ -171,6 +174,7 @@ return [
     [
         'name' => 'Sperrstelle Baden-Münzlishausen',
         'slug' => 'sperrstelle-baden-muenzlishausen',
+        'canton' => 'Aargau (AG)',
         'location' => [
             ['Münzlishausen A', '47.474515/8.278969', ['B/HB-2029','B/HB-2030','B/HB-2031','B/HB-2032','B/HB-2033']],
             ['Münzlishausen B', '47.474515/8.278969', ['B/HB-2034','B/HB-2035','B/HB-2036','B/HB-2037','B/HB-2038']],
@@ -185,6 +189,7 @@ return [
     [
         'name' => 'Sperrstelle Dättwil-Neuenhof',
         'slug' => 'sperrstelle-daettwil-neuenhof',
+        'canton' => 'Aargau (AG)',
         'location' => [
             ['Baregg A', '47.459775/8.304609', ['B/HB-1988','B/HB-1989','B/HB-1990','B/HB-1991','B/HB-1993']],
             ['Baregg B', '47.459775/8.304609', ['B/HB-1994','B/HB-1995','B/HB-1996','B/HB-1997','B/HB-1998']],
@@ -208,6 +213,7 @@ return [
     [
         'name' => 'Sperrstelle Villigen',
         'slug' => 'sperrstelle-villigen',
+        'canton' => 'Aargau (AG)',
         'location' => [
             ['Besserstein A', '47.526170/8.217598', ['B/HB-1869','B/HB-1878','B/HB-1879','B/HB-1880','B/HB-1881'], ['P/CH-0002']],
             ['Besserstein B', '47.526170/8.217598', ['B/HB-1882','B/HB-1883','B/HB-1884','B/HB-1885','B/HB-0081'], ['P/CH-0002']],
@@ -216,6 +222,7 @@ return [
     [
         'name' => 'Sperrstelle Rein-Roost',
         'slug' => 'sperrstelle-rein-roost',
+        'canton' => 'Aargau (AG)',
         'location' => [
             ['Wasserschloss A', '47.509989/8.228765', ['B/HB-0080','B/HB-1865','B/HB-1870','B/HB-1871','B/HB-1872'], ['P/CH-0101']],
             ['Wasserschloss B', '47.509989/8.228765', ['B/HB-1873','B/HB-1874','B/HB-1875','B/HB-1876','B/HB-1877'], ['P/CH-0101']],
@@ -225,6 +232,7 @@ return [
     [
         'name' => 'Sperrstelle Gebenstorf',
         'slug' => 'sperrstelle-gebenstorf',
+        'canton' => 'Aargau (AG)',
         'location' => [
             ['Wasserschloss D', '47.489634/8.242487', ['B/HB-2039','B/HB-2040','B/HB-2041','B/HB-2043','B/HB-2044']],
             ['Wasserschloss E', '47.489634/8.242487', ['B/HB-2045','B/HB-2046','B/HB-2047','B/HB-2048','B/HB-2049']],
@@ -237,6 +245,7 @@ return [
     [
         'name' => 'Sperrstelle Bruggerberg',
         'slug' => 'sperrstelle-bruggerberg',
+        'canton' => 'Aargau (AG)',
         'location' => [
             ['Bruggerberg A', '47.507831/8.211612', ['B/HB-1892','B/HB-1893','B/HB-1894','B/HB-1895','B/HB-1908'], ['P/CH-0101']],
             ['Bruggerberg B', '47.494436/8.192612', ['B/HB-1896','B/HB-1900','B/HB-1901','B/HB-1902','B/HB-1903'], ['P/CH-0101']],
@@ -245,6 +254,7 @@ return [
     [
         'name' => 'Sperrstelle Zeihen-Eichwald',
         'slug' => 'sperrstelle-zeihen-eichwald',
+        'canton' => 'Aargau (AG)',
         'location' => [
             ['Wideregg A', '47.477289/8.099981', ['B/HB-1948','B/HB-1949','B/HB-1950','B/HB-1951','B/HB-1952'], ['P/CH-0002']],
             ['Eichwald A', '47.477289/8.099981', ['B/HB-1953','B/HB-1954','B/HB-1955','B/HB-1956','B/HB-1957'], ['P/CH-0002']],
@@ -254,6 +264,7 @@ return [
     [
         'name' => 'Sperrstelle Frick',
         'slug' => 'sperrstelle-frick',
+        'canton' => 'Baselland (BL)',
         'location' => [
             ['Frickerberg A', '47.507989/8.040488', ['B/HB-2221','B/HB-2222','B/HB-2223','B/HB-2224','B/HB-2225'], ['P/CH-0002']],
             ['Frickerberg B', '47.507989/8.040488', ['B/HB-2226','B/HB-2227','B/HB-2228','B/HB-2229','B/HB-2230'], ['P/CH-0002']],
@@ -322,6 +333,7 @@ return [
     [
         'name' => 'Artilleriestellung Schinznach',
         'slug' => 'artilleriestellung-schinznach',
+        'canton' => 'Aargau (AG)',
         'location' => [
             ['Habsburg', '47.449797/8.176192', ['B/HB-2081','B/HB-2082','B/HB-2083','B/HB-2084']],
             ['Scherz', '47.449797/8.176192', ['B/HB-2085','B/HB-2086','B/HB-2087']],

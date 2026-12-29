@@ -13,5 +13,6 @@ import 'bootstrap-icons/font/bootstrap-icons.min.css'
 import '@fontsource/silkscreen/400.css';
 import '@fontsource/silkscreen/700.css';
 import './styles/app.css';
+import './styles/table.css';
 import './styles/pip.css';
 import './styles/snow.css';

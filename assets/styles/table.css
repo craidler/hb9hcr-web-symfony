@@ -1,0 +1,16 @@
+.table {
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-bg: transparent;
+    --bs-thead-color: #666;
+    font-size: .8rem;
+}
+
+.table th {
+    text-transform: uppercase;
+    font-weight: normal;
+    color: var(--bs-thead-color);
+}
+
+.table-bom {
+    font-size: .75rem;
+}

@@ -12,6 +12,7 @@
 .emplace.pip {
   position: relative;
   overflow: hidden;
+  margin-bottom: 1rem;
 }
 
 /* Only animate the inner elements (table & EOF footer), keeping the frame fixed */

@@ -1,0 +1,2584 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="320.56256"
+   height="159.03694"
+   viewBox="0 0 320.56256 159.03694"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="layer1"
+     transform="translate(-78.283669,-102.80589)">
+    <polyline
+       c_etype="wire"
+       c_shapetype="line"
+       points="350 655 270 655 270 660"
+       stroke="#66ee66"
+       id="gge641"
+       locked="0"
+       stroke-width="1"
+       fill="none"
+       stroke-linecap="round"
+       transform="translate(-21.653776,-531.15716)" />
+    <polyline
+       c_etype="wire"
+       c_shapetype="line"
+       points="350 685 350 685 350 685 270 685 270 680"
+       stroke="#66ee66"
+       id="gge644"
+       locked="0"
+       stroke-width="1"
+       fill="none"
+       stroke-linecap="round"
+       transform="translate(-21.653776,-531.15716)" />
+    <polyline
+       c_etype="wire"
+       c_shapetype="line"
+       points="350 765 350 765 350 765 270 765 270 760"
+       stroke="#66ee66"
+       id="gge13843"
+       locked="0"
+       stroke-width="1"
+       fill="none"
+       stroke-linecap="round"
+       transform="translate(-21.653776,-531.15716)" />
+    <polyline
+       c_etype="wire"
+       c_shapetype="line"
+       points="350 735 270 735 270 740"
+       stroke="#66ee66"
+       id="gge13846"
+       locked="0"
+       stroke-width="1"
+       fill="none"
+       stroke-linecap="round"
+       transform="translate(-21.653776,-531.15716)" />
+    <g
+       c_partid="part_netLabel_gnD"
+       c_etype="pinpart"
+       c_origin="180,760"
+       id="gge14479"
+       locked="0"
+       c_shapetype="group"
+       c_rotation="0"
+       transform="translate(-21.653776,-531.15716)">
+      <circle
+         c_pindot="true"
+         class="pindot"
+         cx="180"
+         cy="760"
+         r="2"
+         fill="none"
+         stroke="none"
+         id="circle4" />
+      <g
+         c_partid="part_annotation"
+         id="flag_gge16"
+         c_shapetype="group">
+        <text
+           x="167"
+           y="786"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_note="note_netflag"
+           id="text4">GND</text>
+      </g>
+      <polyline
+         points="180 770 180 760"
+         stroke="#66ee66"
+         id="gge14491"
+         locked="0"
+         stroke-width="1"
+         fill="transparent"
+         stroke-linecap="round" />
+      <polyline
+         points="171 770 189 770"
+         stroke="#66ee66"
+         id="gge14494"
+         locked="0"
+         stroke-width="1"
+         fill="transparent"
+         stroke-linecap="round" />
+      <polyline
+         points="174 772 186 772"
+         stroke="#66ee66"
+         id="gge14497"
+         locked="0"
+         stroke-width="1"
+         fill="transparent"
+         stroke-linecap="round" />
+      <polyline
+         points="177 774 183 774"
+         stroke="#66ee66"
+         id="gge14500"
+         locked="0"
+         stroke-width="1"
+         fill="transparent"
+         stroke-linecap="round" />
+      <polyline
+         points="179 776 181 776"
+         stroke="#66ee66"
+         id="gge14503"
+         locked="0"
+         stroke-width="1"
+         fill="transparent"
+         stroke-linecap="round" />
+    </g>
+    <g
+       c_partid="part_netLabel_gnD"
+       c_etype="pinpart"
+       c_origin="180,680"
+       id="gge14506"
+       locked="0"
+       c_shapetype="group"
+       c_rotation="0"
+       transform="translate(-21.653776,-531.15716)">
+      <circle
+         c_pindot="true"
+         class="pindot"
+         cx="180"
+         cy="680"
+         r="2"
+         fill="none"
+         stroke="none"
+         id="circle5" />
+      <g
+         c_partid="part_annotation"
+         id="flag_gge19"
+         c_shapetype="group">
+        <text
+           x="167"
+           y="706"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_note="note_netflag"
+           id="text5">GND</text>
+      </g>
+      <polyline
+         points="180 690 180 680"
+         stroke="#66ee66"
+         id="gge14518"
+         locked="0"
+         stroke-width="1"
+         fill="transparent"
+         stroke-linecap="round" />
+      <polyline
+         points="171 690 189 690"
+         stroke="#66ee66"
+         id="gge14521"
+         locked="0"
+         stroke-width="1"
+         fill="transparent"
+         stroke-linecap="round" />
+      <polyline
+         points="174 692 186 692"
+         stroke="#66ee66"
+         id="gge14524"
+         locked="0"
+         stroke-width="1"
+         fill="transparent"
+         stroke-linecap="round" />
+      <polyline
+         points="177 694 183 694"
+         stroke="#66ee66"
+         id="gge14527"
+         locked="0"
+         stroke-width="1"
+         fill="transparent"
+         stroke-linecap="round" />
+      <polyline
+         points="179 696 181 696"
+         stroke="#66ee66"
+         id="gge14530"
+         locked="0"
+         stroke-width="1"
+         fill="transparent"
+         stroke-linecap="round" />
+    </g>
+    <g
+       c_partid="part_netLabel_netPort"
+       c_etype="pinpart"
+       c_origin="140,660"
+       id="gge14643"
+       locked="0"
+       c_shapetype="group"
+       c_rotation="0"
+       transform="translate(-21.653776,-531.15716)">
+      <circle
+         c_pindot="true"
+         class="pindot"
+         cx="140"
+         cy="660"
+         r="2"
+         fill="none"
+         stroke="none"
+         id="circle6" />
+      <g
+         c_partid="part_annotation"
+         id="flag_gge22"
+         c_shapetype="group">
+        <text
+           x="118"
+           y="663.52502"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_note="note_netflag"
+           id="text6">D16</text>
+      </g>
+      <polyline
+         points="140 660 135 665 120 665 120 655 135 655 140 660"
+         stroke="#66ee66"
+         id="gge14655"
+         locked="0"
+         stroke-width="1"
+         fill="transparent"
+         stroke-linecap="round"
+         style="fill:none" />
+    </g>
+    <g
+       c_partid="part_netLabel_netPort"
+       c_etype="pinpart"
+       c_origin="140,740"
+       id="gge14679"
+       locked="0"
+       c_shapetype="group"
+       c_rotation="0"
+       transform="translate(-21.653776,-531.15716)">
+      <circle
+         c_pindot="true"
+         class="pindot"
+         cx="140"
+         cy="740"
+         r="2"
+         fill="none"
+         stroke="none"
+         id="circle7" />
+      <g
+         c_partid="part_annotation"
+         id="flag_gge25"
+         c_shapetype="group">
+        <text
+           x="118"
+           y="743.52002"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_note="note_netflag"
+           id="text7">D17</text>
+      </g>
+      <polyline
+         points="140 740 135 745 120 745 120 735 135 735 140 740"
+         stroke="#66ee66"
+         id="gge14691"
+         locked="0"
+         stroke-width="1"
+         fill="transparent"
+         stroke-linecap="round"
+         style="fill:none" />
+    </g>
+    <polyline
+       c_etype="wire"
+       c_shapetype="line"
+       points="290 655 350 655"
+       stroke="#66ee66"
+       id="gge43321"
+       locked="0"
+       stroke-width="1"
+       fill="none"
+       stroke-linecap="round"
+       transform="translate(-21.653776,-531.15716)" />
+    <g
+       c_origin="230,670"
+       c_para="package`DIP-4_L6.5-W4.6-P2.54-LS7.6-BL`Supplier`LCSC`Supplier Part`C52098316`Manufacturer`YONGYUTAI(永裕泰)`Manufacturer Part`PC817C`Contributor`lcsc`JLCPCB Part Class`Extended Part`spicePre`U`spiceSymbolName`PC817C_C52098316`"
+       c_partid="part_lib_gge60a1fbcdd76bacd7"
+       id="gge60a1fbcdd76bacd7"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart"
+       puuid="0d68acd2b0244dbca203b10e4872a345"
+       uuid="f81bae8912334be09192d80c9bc77a32"
+       convert_to_pcb="yes"
+       datastrid=""
+       pdatastrid=""
+       utime="1778223548"
+       add_into_bom="yes"
+       transform="translate(-21.653776,-531.15716)">
+      <g
+         c_partid="part_annotation"
+         id="gge46706"
+         c_shapetype="group">
+        <text
+           c_note="note_name"
+           x="219.03999"
+           y="649.52002"
+           fill="#66ee66"
+           font-family="monospace"
+           font-size="0.5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="start"
+           id="text168">PC817C_C52098316</text>
+      </g>
+      <g
+         c_partid="part_annotation"
+         id="gge46712"
+         c_shapetype="group">
+        <text
+           c_note="note_pre"
+           x="219.03999"
+           y="640.47998"
+           fill="#66ee66"
+           font-family="monospace"
+           font-size="0.5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="start"
+           id="text169">U22</text>
+      </g>
+      <polyline
+         points="200 660 213 660 213 680 200 680"
+         stroke="#66ee66"
+         id="gge46718"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <path
+         d="m 207,665 6,10 7,-10 z"
+         id="gge46721"
+         locked="0"
+         c_etype=""
+         stroke="#66ee66"
+         stroke-width="1"
+         fill="#66ee66" />
+      <polyline
+         points="221 675 205 675"
+         stroke="#66ee66"
+         id="gge46724"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="224 667 231 674"
+         stroke="#66ee66"
+         id="gge46727"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="221 671 228 678"
+         stroke="#66ee66"
+         id="gge46730"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <path
+         d="m 231,674 -2,-4 -2,2 z"
+         id="gge46733"
+         locked="0"
+         c_etype=""
+         stroke="#66ee66"
+         stroke-width="1"
+         fill="#66ee66" />
+      <path
+         d="m 228,678 -2,-4 -2,2 z"
+         id="gge46736"
+         locked="0"
+         c_etype=""
+         stroke="#66ee66"
+         stroke-width="1"
+         fill="#66ee66" />
+      <polygon
+         points="250,680 247,675 244,679 "
+         stroke="#66ee66"
+         id="gge46739"
+         locked="0"
+         stroke-width="1"
+         fill="#66ee66"
+         stroke-linecap="round" />
+      <polyline
+         points="240 661 240 679"
+         stroke="#66ee66"
+         id="gge46742"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="240 673 250 680"
+         stroke="#66ee66"
+         id="gge46745"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="250 660 240 667"
+         stroke="#66ee66"
+         id="gge46748"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="0"
+         c_spicepin="4"
+         c_origin="270,660"
+         id="gge46751"
+         locked="0"
+         c_rotation="0">
+        <text
+           x="248"
+           y="663"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinname="4"
+           display="none"
+           id="text170">4</text>
+        <text
+           x="255"
+           y="659"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinnumber="4"
+           id="text171">4</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="270"
+           cy="660"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle171" />
+        <path
+           d="M 270,660 H 250"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path171" />
+        <circle
+           cx="253"
+           cy="660"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle172" />
+        <path
+           d="m 250,657 -3,3 3,3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path172" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="0"
+         c_spicepin="3"
+         c_origin="270,680"
+         id="gge46772"
+         locked="0"
+         c_rotation="0">
+        <text
+           x="248"
+           y="683"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinname="3"
+           display="none"
+           id="text172">3</text>
+        <text
+           x="255"
+           y="679"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinnumber="3"
+           id="text173">3</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="270"
+           cy="680"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle173" />
+        <path
+           d="M 270,680 H 250"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path173" />
+        <circle
+           cx="253"
+           cy="680"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle174" />
+        <path
+           d="m 250,677 -3,3 3,3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path174" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="0"
+         c_spicepin="2"
+         c_origin="180,680"
+         id="gge46793"
+         locked="0"
+         c_rotation="180">
+        <text
+           x="202"
+           y="683"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinname="2"
+           display="none"
+           id="text174">2</text>
+        <text
+           x="195"
+           y="679"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinnumber="2"
+           id="text175">2</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="180"
+           cy="680"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle175" />
+        <path
+           d="m 180,680 h 20"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path175" />
+        <circle
+           cx="197"
+           cy="680"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle176" />
+        <path
+           d="m 200,683 3,-3 -3,-3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path176" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="0"
+         c_spicepin="1"
+         c_origin="180,660"
+         id="gge46814"
+         locked="0"
+         c_rotation="180">
+        <text
+           x="202"
+           y="663"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinname="1"
+           display="none"
+           id="text176">1</text>
+        <text
+           x="195"
+           y="659"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinnumber="1"
+           id="text177">1</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="180"
+           cy="660"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle177" />
+        <path
+           d="m 180,660 h 20"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path177" />
+        <circle
+           cx="197"
+           cy="660"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle178" />
+        <path
+           d="m 200,663 3,-3 -3,-3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path178" />
+      </g>
+      <rect
+         id="gge46835"
+         locked="0"
+         c_etype=""
+         x="200"
+         y="653"
+         rx="2"
+         ry="2"
+         width="50"
+         height="34"
+         stroke="#66ee66"
+         stroke-width="1"
+         fill="none" />
+    </g>
+    <g
+       c_origin="230,750"
+       c_para="package`DIP-4_L6.5-W4.6-P2.54-LS7.6-BL`Supplier`LCSC`Supplier Part`C52098316`Manufacturer`YONGYUTAI(永裕泰)`Manufacturer Part`PC817C`Contributor`lcsc`JLCPCB Part Class`Extended Part`spicePre`U`spiceSymbolName`PC817C_C52098316`"
+       c_partid="part_lib_gged8f180d120869cea"
+       id="gged8f180d120869cea"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart"
+       puuid="0d68acd2b0244dbca203b10e4872a345"
+       uuid="f81bae8912334be09192d80c9bc77a32"
+       convert_to_pcb="yes"
+       datastrid=""
+       pdatastrid=""
+       utime="1778223548"
+       add_into_bom="yes"
+       transform="translate(-21.653776,-531.15716)">
+      <g
+         c_partid="part_annotation"
+         id="gge46844"
+         c_shapetype="group">
+        <text
+           c_note="note_name"
+           x="219.03999"
+           y="729.52002"
+           fill="#66ee66"
+           font-family="monospace"
+           font-size="0.5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="start"
+           id="text178">PC817C_C52098316</text>
+      </g>
+      <g
+         c_partid="part_annotation"
+         id="gge46850"
+         c_shapetype="group">
+        <text
+           c_note="note_pre"
+           x="219.03999"
+           y="720.47998"
+           fill="#66ee66"
+           font-family="monospace"
+           font-size="0.5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="start"
+           id="text179">U23</text>
+      </g>
+      <polyline
+         points="200 740 213 740 213 760 200 760"
+         stroke="#66ee66"
+         id="gge46856"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <path
+         d="m 207,745 6,10 7,-10 z"
+         id="gge46859"
+         locked="0"
+         c_etype=""
+         stroke="#66ee66"
+         stroke-width="1"
+         fill="#66ee66" />
+      <polyline
+         points="221 755 205 755"
+         stroke="#66ee66"
+         id="gge46862"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="224 747 231 754"
+         stroke="#66ee66"
+         id="gge46865"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="221 751 228 758"
+         stroke="#66ee66"
+         id="gge46868"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <path
+         d="m 231,754 -2,-4 -2,2 z"
+         id="gge46871"
+         locked="0"
+         c_etype=""
+         stroke="#66ee66"
+         stroke-width="1"
+         fill="#66ee66" />
+      <path
+         d="m 228,758 -2,-4 -2,2 z"
+         id="gge46874"
+         locked="0"
+         c_etype=""
+         stroke="#66ee66"
+         stroke-width="1"
+         fill="#66ee66" />
+      <polygon
+         points="250,760 247,755 244,759 "
+         stroke="#66ee66"
+         id="gge46877"
+         locked="0"
+         stroke-width="1"
+         fill="#66ee66"
+         stroke-linecap="round" />
+      <polyline
+         points="240 741 240 759"
+         stroke="#66ee66"
+         id="gge46880"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="240 753 250 760"
+         stroke="#66ee66"
+         id="gge46883"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="250 740 240 747"
+         stroke="#66ee66"
+         id="gge46886"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="0"
+         c_spicepin="4"
+         c_origin="270,740"
+         id="gge46889"
+         locked="0"
+         c_rotation="0">
+        <text
+           x="248"
+           y="743"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinname="4"
+           display="none"
+           id="text180">4</text>
+        <text
+           x="255"
+           y="739"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinnumber="4"
+           id="text181">4</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="270"
+           cy="740"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle181" />
+        <path
+           d="M 270,740 H 250"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path181" />
+        <circle
+           cx="253"
+           cy="740"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle182" />
+        <path
+           d="m 250,737 -3,3 3,3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path182" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="0"
+         c_spicepin="3"
+         c_origin="270,760"
+         id="gge46910"
+         locked="0"
+         c_rotation="0">
+        <text
+           x="248"
+           y="763"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinname="3"
+           display="none"
+           id="text182">3</text>
+        <text
+           x="255"
+           y="759"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinnumber="3"
+           id="text183">3</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="270"
+           cy="760"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle183" />
+        <path
+           d="M 270,760 H 250"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path183" />
+        <circle
+           cx="253"
+           cy="760"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle184" />
+        <path
+           d="m 250,757 -3,3 3,3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path184" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="0"
+         c_spicepin="2"
+         c_origin="180,760"
+         id="gge46931"
+         locked="0"
+         c_rotation="180">
+        <text
+           x="202"
+           y="763"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinname="2"
+           display="none"
+           id="text184">2</text>
+        <text
+           x="195"
+           y="759"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinnumber="2"
+           id="text185">2</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="180"
+           cy="760"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle185" />
+        <path
+           d="m 180,760 h 20"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path185" />
+        <circle
+           cx="197"
+           cy="760"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle186" />
+        <path
+           d="m 200,763 3,-3 -3,-3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path186" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="0"
+         c_spicepin="1"
+         c_origin="180,740"
+         id="gge46952"
+         locked="0"
+         c_rotation="180">
+        <text
+           x="202"
+           y="743"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinname="1"
+           display="none"
+           id="text186">1</text>
+        <text
+           x="195"
+           y="739"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinnumber="1"
+           id="text187">1</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="180"
+           cy="740"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle187" />
+        <path
+           d="m 180,740 h 20"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path187" />
+        <circle
+           cx="197"
+           cy="740"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle188" />
+        <path
+           d="m 200,743 3,-3 -3,-3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path188" />
+      </g>
+      <rect
+         id="gge46973"
+         locked="0"
+         c_etype=""
+         x="200"
+         y="733"
+         rx="2"
+         ry="2"
+         width="50"
+         height="34"
+         stroke="#66ee66"
+         stroke-width="1"
+         fill="none" />
+    </g>
+    <g
+       c_partid="part_no_connect_flag"
+       c_origin="350,675"
+       id="gge49326"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart"
+       transform="translate(-21.653776,-531.15716)">
+      <path
+         d="m 346,671 8,8 m 0,-8 -8,8"
+         stroke="#66ee66"
+         stroke-width="1"
+         style="shape-rendering:auto"
+         id="path210" />
+    </g>
+    <g
+       c_partid="part_no_connect_flag"
+       c_origin="350,755"
+       id="gge49332"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart"
+       transform="translate(-21.653776,-531.15716)">
+      <path
+         d="m 346,751 8,8 m 0,-8 -8,8"
+         stroke="#66ee66"
+         stroke-width="1"
+         style="shape-rendering:auto"
+         id="path211" />
+    </g>
+    <g
+       c_origin="160,740"
+       c_para="package`R0805`nameAlias`Value`Supplier`LCSC`Manufacturer`UNI-ROYAL(厚声)`Manufacturer Part`0805W8F3300T5E`Supplier Part`C17630`JLCPCB Part Class`Basic Part`spicePre`R`spiceSymbolName`0805W8F3300T5E`"
+       c_partid="part_lib_gge5d4a67627075ac6a"
+       id="gge5d4a67627075ac6a"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart"
+       puuid="b60f399a7a7e41848b2be1eb49c79141"
+       uuid="601e28e2d526778bd5f3bf932df1d717"
+       convert_to_pcb="yes"
+       datastrid=""
+       pdatastrid=""
+       utime="1542403638"
+       add_into_bom="yes"
+       transform="translate(-21.653776,-531.15716)">
+      <g
+         c_partid="part_annotation"
+         id="gge52489"
+         c_shapetype="group">
+        <text
+           c_note="note_name"
+           x="154.03"
+           y="733"
+           fill="#66ee66"
+           font-family="monospace"
+           font-size="0.5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="start"
+           id="text268">330Ω</text>
+      </g>
+      <g
+         c_partid="part_annotation"
+         id="gge52495"
+         c_shapetype="group">
+        <text
+           c_note="note_pre"
+           x="154.03"
+           y="723.85999"
+           fill="#66ee66"
+           font-family="monospace"
+           font-size="0.5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="start"
+           id="text269">R25</text>
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="2"
+         c_origin="180,740"
+         id="gge52501"
+         locked="0"
+         c_rotation="0">
+        <text
+           x="165"
+           y="743"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinname="2"
+           display="none"
+           id="text270">2</text>
+        <text
+           x="175"
+           y="739"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinnumber="2"
+           display="none"
+           id="text271">2</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="180"
+           cy="740"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle271" />
+        <path
+           d="M 180,740 H 170"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path271" />
+        <circle
+           cx="173"
+           cy="740"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle272" />
+        <path
+           d="m 170,737 -3,3 3,3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path272" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="1"
+         c_origin="140,740"
+         id="gge52522"
+         locked="0"
+         c_rotation="180">
+        <text
+           x="155"
+           y="743"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinname="1"
+           display="none"
+           id="text272">1</text>
+        <text
+           x="145"
+           y="739"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinnumber="1"
+           display="none"
+           id="text273">1</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="140"
+           cy="740"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle273" />
+        <path
+           d="m 140,740 h 10"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path273" />
+        <circle
+           cx="147"
+           cy="740"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle274" />
+        <path
+           d="m 150,743 3,-3 -3,-3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path274" />
+      </g>
+      <rect
+         id="gge52543"
+         locked="0"
+         c_etype=""
+         x="150"
+         y="736"
+         width="20"
+         height="8"
+         stroke="#66ee66"
+         stroke-width="1"
+         fill="none" />
+    </g>
+    <g
+       c_origin="160,660"
+       c_para="package`R0805`nameAlias`Value`Supplier`LCSC`Manufacturer`UNI-ROYAL(厚声)`Manufacturer Part`0805W8F3300T5E`Supplier Part`C17630`JLCPCB Part Class`Basic Part`spicePre`R`spiceSymbolName`0805W8F3300T5E`"
+       c_partid="part_lib_gge561cf43ef2de281f"
+       id="gge561cf43ef2de281f"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart"
+       puuid="b60f399a7a7e41848b2be1eb49c79141"
+       uuid="601e28e2d526778bd5f3bf932df1d717"
+       convert_to_pcb="yes"
+       datastrid=""
+       pdatastrid=""
+       utime="1542403638"
+       add_into_bom="yes"
+       transform="translate(-21.653776,-531.15716)">
+      <g
+         c_partid="part_annotation"
+         id="gge52642"
+         c_shapetype="group">
+        <text
+           c_note="note_name"
+           x="154.03"
+           y="653"
+           fill="#66ee66"
+           font-family="monospace"
+           font-size="0.5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="start"
+           id="text274">330Ω</text>
+      </g>
+      <g
+         c_partid="part_annotation"
+         id="gge52648"
+         c_shapetype="group">
+        <text
+           c_note="note_pre"
+           x="154.03"
+           y="643.85999"
+           fill="#66ee66"
+           font-family="monospace"
+           font-size="0.5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="start"
+           id="text275">R24</text>
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="2"
+         c_origin="180,660"
+         id="gge52654"
+         locked="0"
+         c_rotation="0">
+        <text
+           x="165"
+           y="663"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinname="2"
+           display="none"
+           id="text276">2</text>
+        <text
+           x="175"
+           y="659"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinnumber="2"
+           display="none"
+           id="text277">2</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="180"
+           cy="660"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle277" />
+        <path
+           d="M 180,660 H 170"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path277" />
+        <circle
+           cx="173"
+           cy="660"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle278" />
+        <path
+           d="m 170,657 -3,3 3,3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path278" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="1"
+         c_origin="140,660"
+         id="gge52675"
+         locked="0"
+         c_rotation="180">
+        <text
+           x="155"
+           y="663"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinname="1"
+           display="none"
+           id="text278">1</text>
+        <text
+           x="145"
+           y="659"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinnumber="1"
+           display="none"
+           id="text279">1</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="140"
+           cy="660"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle279" />
+        <path
+           d="m 140,660 h 10"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path279" />
+        <circle
+           cx="147"
+           cy="660"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle280" />
+        <path
+           d="m 150,663 3,-3 -3,-3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path280" />
+      </g>
+      <rect
+         id="gge52696"
+         locked="0"
+         c_etype=""
+         x="150"
+         y="656"
+         width="20"
+         height="8"
+         stroke="#66ee66"
+         stroke-width="1"
+         fill="none" />
+    </g>
+    <g
+       c_origin="380,665"
+       c_para="package`AUDIO-SMD_PJ-320B_C2884998`Contributor`LCSC`Supplier`LCSC`Supplier Part`C2884998`Manufacturer`XKB Connection(中国星坤)`Manufacturer Part`PJ-320B-SMT`JLCPCB Part Class`Extended Part`spicePre`U`spiceSymbolName`PJ-320B_C2884998`"
+       c_partid="part_lib_ggec2df2c1633876210"
+       id="ggec2df2c1633876210"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart"
+       puuid="ce57c5eeda6e47cf9f2d23a1577a4821"
+       uuid="3be09c9ed5864610b1bd615a2e1aa784"
+       convert_to_pcb="yes"
+       datastrid=""
+       pdatastrid=""
+       utime="1656400759"
+       add_into_bom="yes"
+       transform="translate(-21.653776,-531.15716)">
+      <g
+         c_partid="part_annotation"
+         id="gge62815"
+         c_shapetype="group">
+        <text
+           c_note="note_name"
+           x="389.96484"
+           y="704"
+           fill="#66ee66"
+           font-family="monospace"
+           font-size="0.5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="end"
+           id="text488">PJ-320B_C2884998</text>
+      </g>
+      <g
+         c_partid="part_annotation"
+         id="gge62821"
+         c_shapetype="group">
+        <text
+           c_note="note_pre"
+           x="389.96484"
+           y="713"
+           fill="#66ee66"
+           font-family="monospace"
+           font-size="0.5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="end"
+           id="text489">TX1</text>
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="0"
+         c_spicepin="1"
+         c_origin="350,685"
+         id="gge62827"
+         locked="0"
+         c_rotation="180">
+        <text
+           x="372"
+           y="688"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinname="1"
+           display="none"
+           id="text490">1</text>
+        <text
+           x="365"
+           y="684"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinnumber="1"
+           id="text491">1</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="350"
+           cy="685"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle491" />
+        <path
+           d="m 350,685 h 20"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path491" />
+        <circle
+           cx="367"
+           cy="685"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle492" />
+        <path
+           d="m 370,688 3,-3 -3,-3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path492" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="0"
+         c_spicepin="2"
+         c_origin="350,675"
+         id="gge62848"
+         locked="0"
+         c_rotation="180">
+        <text
+           x="372"
+           y="678"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinname="2"
+           display="none"
+           id="text492">2</text>
+        <text
+           x="365"
+           y="674"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinnumber="2"
+           id="text493">2</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="350"
+           cy="675"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle493" />
+        <path
+           d="m 350,675 h 20"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path493" />
+        <circle
+           cx="367"
+           cy="675"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle494" />
+        <path
+           d="m 370,678 3,-3 -3,-3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path494" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="0"
+         c_spicepin="3"
+         c_origin="350,655"
+         id="gge62869"
+         locked="0"
+         c_rotation="180">
+        <text
+           x="372"
+           y="658"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinname="3"
+           display="none"
+           id="text494">3</text>
+        <text
+           x="365"
+           y="654"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinnumber="3"
+           id="text495">3</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="350"
+           cy="655"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle495" />
+        <path
+           d="m 350,655 h 20"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path495" />
+        <circle
+           cx="367"
+           cy="655"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle496" />
+        <path
+           d="m 370,658 3,-3 -3,-3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path496" />
+      </g>
+      <polyline
+         points="370 685 416 685 416 678"
+         stroke="#66ee66"
+         id="gge62890"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <rect
+         id="gge62893"
+         locked="0"
+         c_etype=""
+         x="412"
+         y="653"
+         width="8"
+         height="25"
+         stroke="#66ee66"
+         stroke-width="1"
+         fill="none" />
+      <polyline
+         points="370 675 399 675 401 671 403 675"
+         stroke="#66ee66"
+         id="gge62896"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="370 655 393 655 395 659 397 655"
+         stroke="#66ee66"
+         id="gge62899"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+    </g>
+    <g
+       c_origin="380,745"
+       c_para="package`AUDIO-SMD_PJ-320B_C2884998`Contributor`LCSC`Supplier`LCSC`Supplier Part`C2884998`Manufacturer`XKB Connection(中国星坤)`Manufacturer Part`PJ-320B-SMT`JLCPCB Part Class`Extended Part`spicePre`U`spiceSymbolName`PJ-320B_C2884998`"
+       c_partid="part_lib_ggef7a7f6a750f3c870"
+       id="ggef7a7f6a750f3c870"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart"
+       puuid="ce57c5eeda6e47cf9f2d23a1577a4821"
+       uuid="3be09c9ed5864610b1bd615a2e1aa784"
+       convert_to_pcb="yes"
+       datastrid=""
+       pdatastrid=""
+       utime="1656400759"
+       add_into_bom="yes"
+       transform="translate(-21.653776,-531.15716)">
+      <g
+         c_partid="part_annotation"
+         id="gge63005"
+         c_shapetype="group">
+        <text
+           c_note="note_name"
+           x="389.96484"
+           y="784"
+           fill="#66ee66"
+           font-family="monospace"
+           font-size="0.5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="end"
+           id="text496">PJ-320B_C2884998</text>
+      </g>
+      <g
+         c_partid="part_annotation"
+         id="gge63011"
+         c_shapetype="group">
+        <text
+           c_note="note_pre"
+           x="389.96484"
+           y="793"
+           fill="#66ee66"
+           font-family="monospace"
+           font-size="0.5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="end"
+           id="text497">TX2</text>
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="0"
+         c_spicepin="1"
+         c_origin="350,765"
+         id="gge63017"
+         locked="0"
+         c_rotation="180">
+        <text
+           x="372"
+           y="768"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinname="1"
+           display="none"
+           id="text498">1</text>
+        <text
+           x="365"
+           y="764"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinnumber="1"
+           id="text499">1</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="350"
+           cy="765"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle499" />
+        <path
+           d="m 350,765 h 20"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path499" />
+        <circle
+           cx="367"
+           cy="765"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle500" />
+        <path
+           d="m 370,768 3,-3 -3,-3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path500" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="0"
+         c_spicepin="2"
+         c_origin="350,755"
+         id="gge63038"
+         locked="0"
+         c_rotation="180">
+        <text
+           x="372"
+           y="758"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinname="2"
+           display="none"
+           id="text500">2</text>
+        <text
+           x="365"
+           y="754"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinnumber="2"
+           id="text501">2</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="350"
+           cy="755"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle501" />
+        <path
+           d="m 350,755 h 20"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path501" />
+        <circle
+           cx="367"
+           cy="755"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle502" />
+        <path
+           d="m 370,758 3,-3 -3,-3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path502" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="0"
+         c_spicepin="3"
+         c_origin="350,735"
+         id="gge63059"
+         locked="0"
+         c_rotation="180">
+        <text
+           x="372"
+           y="738"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinname="3"
+           display="none"
+           id="text502">3</text>
+        <text
+           x="365"
+           y="734"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinnumber="3"
+           id="text503">3</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="350"
+           cy="735"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle503" />
+        <path
+           d="m 350,735 h 20"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path503" />
+        <circle
+           cx="367"
+           cy="735"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle504" />
+        <path
+           d="m 370,738 3,-3 -3,-3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path504" />
+      </g>
+      <polyline
+         points="370 765 416 765 416 758"
+         stroke="#66ee66"
+         id="gge63080"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <rect
+         id="gge63083"
+         locked="0"
+         c_etype=""
+         x="412"
+         y="733"
+         width="8"
+         height="25"
+         stroke="#66ee66"
+         stroke-width="1"
+         fill="none" />
+      <polyline
+         points="370 755 399 755 401 751 403 755"
+         stroke="#66ee66"
+         id="gge63086"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="370 735 393 735 395 739 397 735"
+         stroke="#66ee66"
+         id="gge63089"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+    </g>
+    <g
+       c_origin="290,670"
+       c_para="package`C0805`nameAlias`Value`Supplier`LCSC`Manufacturer`FH(风华)`Manufacturer Part`0805B104J500NT`Supplier Part`C29926`JLCPCB Part Class`Extended Part`spicePre`C`spiceSymbolName`0805B104J500NT`"
+       c_partid="part_lib_ggef3c31926d5dd86f1"
+       id="ggef3c31926d5dd86f1"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart"
+       puuid="2ee8eb13a0124a108e622ce40c0c25a8"
+       uuid="075027f27437671783a0d751ed27cdf8"
+       convert_to_pcb="yes"
+       datastrid="668421012b8d46b49c917addacd5c166"
+       pdatastrid="d9efcf2716784caebba5d5226fd9b4ff"
+       utime="1742386870"
+       add_into_bom="yes"
+       c_rotation="90"
+       transform="translate(-21.653776,-531.15716)">
+      <g
+         c_partid="part_annotation"
+         id="gge67835"
+         c_shapetype="group">
+        <text
+           c_note="note_name"
+           x="300"
+           y="682.20001"
+           fill="#66ee66"
+           font-family="monospace"
+           font-size="0.5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="start"
+           id="text640">100nF</text>
+      </g>
+      <g
+         c_partid="part_annotation"
+         id="gge67841"
+         c_shapetype="group">
+        <text
+           c_note="note_pre"
+           x="300"
+           y="673.09003"
+           fill="#66ee66"
+           font-family="monospace"
+           font-size="0.5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="start"
+           id="text641">C22</text>
+      </g>
+      <polyline
+         points="282 672 298 672"
+         stroke="#66ee66"
+         id="gge67847"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="282 668 298 668"
+         stroke="#66ee66"
+         id="gge67850"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="1"
+         c_origin="290,685"
+         id="gge67853"
+         locked="0"
+         c_rotation="270">
+        <text
+           x="293"
+           y="670"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinname="1"
+           display="none"
+           transform="rotate(-90,293,670)"
+           id="text642">1</text>
+        <text
+           x="289"
+           y="680"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinnumber="1"
+           display="none"
+           transform="rotate(-90,289,680)"
+           id="text643">1</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="290"
+           cy="685"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle643" />
+        <path
+           d="M 290,685 V 675"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path643" />
+        <circle
+           cx="290"
+           cy="678"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle644" />
+        <path
+           d="m 293,675 -3,-3 -3,3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path644" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="2"
+         c_origin="290,655"
+         id="gge67874"
+         locked="0"
+         c_rotation="90">
+        <text
+           x="293"
+           y="670"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinname="2"
+           display="none"
+           transform="rotate(-90,293,670)"
+           id="text644">2</text>
+        <text
+           x="289"
+           y="660"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinnumber="2"
+           display="none"
+           transform="rotate(-90,289,660)"
+           id="text645">2</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="290"
+           cy="655"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle645" />
+        <path
+           d="m 290,655 v 10"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path645" />
+        <circle
+           cx="290"
+           cy="662"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle646" />
+        <path
+           d="m 287,665 3,3 3,-3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path646" />
+      </g>
+      <polyline
+         points="290 675 290 672"
+         stroke="#66ee66"
+         id="gge67895"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="290 668 290 665"
+         stroke="#66ee66"
+         id="gge67898"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+    </g>
+    <g
+       c_origin="290,750"
+       c_para="package`C0805`nameAlias`Value`Supplier`LCSC`Manufacturer`FH(风华)`Manufacturer Part`0805B104J500NT`Supplier Part`C29926`JLCPCB Part Class`Extended Part`spicePre`C`spiceSymbolName`0805B104J500NT`"
+       c_partid="part_lib_gge0996926031cd9953"
+       id="gge0996926031cd9953"
+       locked="0"
+       c_shapetype="group"
+       c_etype="pinpart"
+       puuid="2ee8eb13a0124a108e622ce40c0c25a8"
+       uuid="075027f27437671783a0d751ed27cdf8"
+       convert_to_pcb="yes"
+       datastrid="668421012b8d46b49c917addacd5c166"
+       pdatastrid="d9efcf2716784caebba5d5226fd9b4ff"
+       utime="1742386870"
+       add_into_bom="yes"
+       c_rotation="90"
+       transform="translate(-21.653776,-531.15716)">
+      <g
+         c_partid="part_annotation"
+         id="gge67919"
+         c_shapetype="group">
+        <text
+           c_note="note_name"
+           x="300"
+           y="762.20001"
+           fill="#66ee66"
+           font-family="monospace"
+           font-size="0.5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="start"
+           id="text646">100nF</text>
+      </g>
+      <g
+         c_partid="part_annotation"
+         id="gge67925"
+         c_shapetype="group">
+        <text
+           c_note="note_pre"
+           x="300"
+           y="753.09003"
+           fill="#66ee66"
+           font-family="monospace"
+           font-size="0.5rem"
+           font-weight=""
+           font-style=""
+           dominant-baseline=""
+           text-anchor="start"
+           id="text647">C23</text>
+      </g>
+      <polyline
+         points="282 752 298 752"
+         stroke="#66ee66"
+         id="gge67931"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="282 748 298 748"
+         stroke="#66ee66"
+         id="gge67934"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="1"
+         c_origin="290,765"
+         id="gge67937"
+         locked="0"
+         c_rotation="270">
+        <text
+           x="293"
+           y="750"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinname="1"
+           display="none"
+           transform="rotate(-90,293,750)"
+           id="text648">1</text>
+        <text
+           x="289"
+           y="760"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinnumber="1"
+           display="none"
+           transform="rotate(-90,289,760)"
+           id="text649">1</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="290"
+           cy="765"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle649" />
+        <path
+           d="M 290,765 V 755"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path649" />
+        <circle
+           cx="290"
+           cy="758"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle650" />
+        <path
+           d="m 293,755 -3,-3 -3,3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path650" />
+      </g>
+      <g
+         c_partid="part_pin"
+         c_etype="pinpart"
+         c_show="show"
+         c_elec="1"
+         c_spicepin="2"
+         c_origin="290,735"
+         id="gge67958"
+         locked="0"
+         c_rotation="90">
+        <text
+           x="293"
+           y="750"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="end"
+           c_pinname="2"
+           display="none"
+           transform="rotate(-90,293,750)"
+           id="text650">2</text>
+        <text
+           x="289"
+           y="740"
+           font-family="monospace"
+           font-size="0.5rem"
+           fill="#66ee66"
+           text-anchor="start"
+           c_pinnumber="2"
+           display="none"
+           transform="rotate(-90,289,740)"
+           id="text651">2</text>
+        <circle
+           c_pindot="true"
+           class="pindot"
+           cx="290"
+           cy="735"
+           r="2"
+           fill="none"
+           stroke="none"
+           id="circle651" />
+        <path
+           d="m 290,735 v 10"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           id="path651" />
+        <circle
+           cx="290"
+           cy="742"
+           r="3"
+           stroke="#66ee66"
+           fill="none"
+           stroke-width="1"
+           display="none"
+           id="circle652" />
+        <path
+           d="m 287,745 3,3 3,-3"
+           fill="none"
+           stroke="#66ee66"
+           stroke-width="1"
+           display="none"
+           id="path652" />
+      </g>
+      <polyline
+         points="290 755 290 752"
+         stroke="#66ee66"
+         id="gge67979"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+      <polyline
+         points="290 748 290 745"
+         stroke="#66ee66"
+         id="gge67982"
+         locked="0"
+         stroke-width="1"
+         fill="none"
+         stroke-linecap="round" />
+    </g>
+    <g
+       c_partid="part_junction"
+       c_etype="pinpart"
+       c_origin="290,655"
+       id="gge55901"
+       locked="0"
+       c_shapetype="group"
+       transform="translate(-21.653776,-531.15716)">
+      <circle
+         c_pindot="true"
+         class="pindot"
+         cx="290"
+         cy="655"
+         r="2"
+         fill="none"
+         stroke="none"
+         id="circle716" />
+      <circle
+         cx="290"
+         cy="655"
+         r="2.5"
+         fill="#66ee66"
+         stroke-width="1"
+         id="circle717" />
+    </g>
+    <g
+       c_partid="part_junction"
+       c_etype="pinpart"
+       c_origin="350,655"
+       id="gge55902"
+       locked="0"
+       c_shapetype="group"
+       transform="translate(-21.653776,-531.15716)">
+      <circle
+         c_pindot="true"
+         class="pindot"
+         cx="350"
+         cy="655"
+         r="2"
+         fill="none"
+         stroke="none"
+         id="circle718" />
+      <circle
+         cx="350"
+         cy="655"
+         r="2.5"
+         fill="#66ee66"
+         stroke-width="1"
+         id="circle719" />
+    </g>
+    <g
+       c_partid="part_junction"
+       c_etype="pinpart"
+       c_origin="290,685"
+       id="gge67996"
+       locked="0"
+       c_shapetype="group"
+       transform="translate(-21.653776,-531.15716)">
+      <circle
+         c_pindot="true"
+         class="pindot"
+         cx="290"
+         cy="685"
+         r="2"
+         fill="none"
+         stroke="none"
+         id="circle758" />
+      <circle
+         cx="290"
+         cy="685"
+         r="2.5"
+         fill="#66ee66"
+         stroke-width="1"
+         id="circle759" />
+    </g>
+    <g
+       c_partid="part_junction"
+       c_etype="pinpart"
+       c_origin="290,735"
+       id="gge68000"
+       locked="0"
+       c_shapetype="group"
+       transform="translate(-21.653776,-531.15716)">
+      <circle
+         c_pindot="true"
+         class="pindot"
+         cx="290"
+         cy="735"
+         r="2"
+         fill="none"
+         stroke="none"
+         id="circle760" />
+      <circle
+         cx="290"
+         cy="735"
+         r="2.5"
+         fill="#66ee66"
+         stroke-width="1"
+         id="circle761" />
+    </g>
+    <g
+       c_partid="part_junction"
+       c_etype="pinpart"
+       c_origin="290,765"
+       id="gge68001"
+       locked="0"
+       c_shapetype="group"
+       transform="translate(-21.653776,-531.15716)">
+      <circle
+         c_pindot="true"
+         class="pindot"
+         cx="290"
+         cy="765"
+         r="2"
+         fill="none"
+         stroke="none"
+         id="circle762" />
+      <circle
+         cx="290"
+         cy="765"
+         r="2.5"
+         fill="#66ee66"
+         stroke-width="1"
+         id="circle763" />
+    </g>
+  </g>
+</svg>

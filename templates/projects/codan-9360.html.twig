@@ -6,11 +6,10 @@
 {% set url_manual_9350 = 'https://www.vk5pas.com/uploads/1/3/9/8/13982788/9350-manual.pdf' %}
 {% set url_manual_9360 = 'https://manuals.repeater-builder.com/Codan/Codan%209323-9360-9390-9780_TSM.pdf' %}
 {% set url_groups = 'https://groups.io/g/codan-amateur-radio' %}
-{% set url_wiki = 'https://en.wikipedia.org/wiki' %}
 
 {% block body %}
 <div class="card" id="project">
-    {{ include('partials/card-header.html.twig', { title: 'Codan 9360', category: 'Project // Codan 9360'}) }}
+    {{ include('partials/card-header.html.twig', { category: 'Project // Codan 9360'}) }}
     <div class="card-body">
         <h2>Codan 9360</h2>
         <div class="row">
@@ -58,7 +57,7 @@
                     After a bit of research I found the 1994 Codan XP Software on {{external(url_groups ~ '/files/Software/XP', 'Groups.io')}}
                     which I downloaded and extracted to a local directory.
                 </p>
-                <figure class="polaroid">
+                <div class="emplace pip">
                     <pre>-rw-r--r--. CONFIG.XP
 -rw-r--r--. CONFIG.XP3
 -rw-r--r--. CONFIG.XPM
@@ -86,8 +85,8 @@ drwxr-xr-x. XM/
 -rw-r--r--. X-M.EXE
 -rw-r--r--. XP.EXE
 -rw-r--r--. XPMENU.CFG</pre>
-                    <figcaption>unpacked software</figcaption>
-                </figure>
+                    <div class="mt-3">EOF <span class="cursor">&#9608;</span></div>
+                </div>
             </div>
             <div class="col-12 col-md-6 col-md-pe-0">
                 <p>
@@ -114,13 +113,13 @@ drwxr-xr-x. XM/
                 </p>
             </div>
             <div class="col-12 col-md-6 col-md-ps-0">
-                <figure class="polaroid">
+                <div class="emplace pip">
                     <pre>152D6 01 -> 00    2441E 00 -> 01    1A8A2 01 -> 00
 26CDD 01 -> 00    1AACD 01 -> 00    27EB6 01 -> 00
 1AAE6 01 -> 00    51A6B 01 -> 00    1AD79 01 -> 00
 51CFD 01 -> 00    1B0B0 01 -> 00    1D1FD 01 -> 00</pre>
-                    <figcaption>bytes to flip</figcaption>
-                </figure>
+                    <div class="mt-3">EOF <span class="cursor">&#9608;</span></div>
+                </div>
                 <p>
                     Luckily, the required changes have been extracted from an Australian forum and documented on 
                     {{external(url_groups ~ '/files/Software/XP/FactoryModeX3hack.docx', 'Groups.io')}} too.
@@ -197,12 +196,10 @@ drwxr-xr-x. XM/
                 </p> 
             </div>
             <div class="col-12 px-0">
-                <figure class="polaroid grid-bg">
-                    <div>
-                        <img src="/image/project/{{slug}}/cable.schematic.svg" alt="Programming Cable Schematic" class="p-3">
-                    </div>
-                    <figcaption>Programming Cable Schematic</figcaption>
-                </figure>
+                <div class="emplace pip">
+                    <img src="/image/project/{{slug}}/cable.schematic.svg" alt="Programming Cable Schematic" class="p-3">
+                    <div class="mt-3">EOF <span class="cursor">&#9608;</span></div>
+                </div>
             </div>
         </div>
     </div>
@@ -284,13 +281,46 @@ drwxr-xr-x. XM/
     <div class="card-body" id="transceiver-installation">
         <h3>Transceiver Installation</h3>
         <div class="row">
-            <div class="col-12">
+            <div class="col-12 col-md-4">
                 <p>
                     As you may know, my shack is completely mobile - built into my truck's rear compartment.
-                   The Codan 9360 is a mobile configuration and served somewhere with
-                    {{external('https://www.vtg.admin.ch/de/swisscoy-kfor', 'Swisscoy KFOR')}}, this is just perfect match.
+                </p>
+                <p>
+                    The Codan 9360 is a mobile configuration and served somewhere with
+                    {{external('https://www.peacekeeping.ch/en/', 'Swissint')}}, this is just perfect match.
+                <p>
+                </p>
                     For details of the shack build head over to my project 
                     <a href="{{ internal(path('app_project_item', {slug: 'hdj80-shack'})) }}">HDJ80 Shack</a>.
+                </p>
+            </div>
+            <div class="col-12 col-md-8 col-md-pe-0">
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/project/{{slug}}/codan-9360.installed-00.png" alt="Transceiver Installed">
+                    </div>
+                    <figcaption>Transceiver Installed</figcaption>
+                </figure>
+            </div>
+            <div class="col-12 col-md-6 col-md-ps-0">
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/project/{{slug}}/codan-9360.illumination-00.png" alt="Illumination">
+                    </div>
+                    <figcaption>Illumination</figcaption>
+                </figure>
+            </div>
+            <div class="col-12 col-md-6 col-md-pe-0">
+                <figure class="polaroid crt">
+                    <div>
+                        <img src="/image/project/{{slug}}/codan-9360.illumination-01.png" alt="Illumination">
+                    </div>
+                    <figcaption>Illumination</figcaption>
+                </figure>
+            </div>
+            <div class="col-12">
+                <p>
+                    OMG - I just love the Apollo space craft style illumination!
                 </p>
             </div>
         </div>
@@ -473,6 +503,6 @@ drwxr-xr-x. XM/
             </div>
         </div>
     </div>
-    {{ include('partials/card-footer.html.twig', {card: 'project'}) }}
+    {{ include('partials/card-footer.html.twig') }}
 </div>
 {% endblock %}
