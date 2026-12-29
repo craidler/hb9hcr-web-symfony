@@ -143,9 +143,11 @@
             <span>Hunters</span>
         </h3>
         <section class="row">
-            <div class="col-12 grid">
-            {{ operation.hunters|map(callsign => "<a href='https://www.qrz.com/db/#{callsign}' target='_blank' rel='noopener noreferrer' class='btn btn-sm btn-outline-primary'>#{callsign}</a>")|join(' ')|raw}}
-            </div>
+        {% for hunter in operation.hunters %}
+            <div class="col-6 col-sm-4 col-md-2 mb-3">
+                {{ external(url_qrz ~ '/' ~ hunter, hunter, 'btn btn-sm btn-outline-primary w-100') }}
+            </div>        
+        {% endfor %}
         </section>
     </div>
     {% endif %}

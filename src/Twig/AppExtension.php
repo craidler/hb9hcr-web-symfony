@@ -18,11 +18,12 @@ class AppExtension
     }
 
     #[AsTwigFunction('external', isSafe: ['html'])]
-    public function external(string $url, string $text): string
+    public function external(string $url, string $text, string|null $class = null): string
     {
         return sprintf(
-            '<a href="%s" target="_blank" rel="noopener noreferrer nofollow external">%s</a>',
+            '<a href="%s" target="_blank" rel="noopener noreferrer nofollow external"%s>%s</a>',
             htmlspecialchars($url, ENT_QUOTES, 'UTF-8'),
+            $class ? ' class="' . $class . '"' : '',
             htmlspecialchars($text, ENT_QUOTES, 'UTF-8'), 
         );
     }
