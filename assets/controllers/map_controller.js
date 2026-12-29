@@ -11,6 +11,13 @@ export default class extends Controller {
         const s = document.querySelector(this.sourceValue);
         if (!s) return;
 
+        const STATUS_COLORS = {
+            unplanned: '#555555',   // Vorschlag
+            planned: '#1a5c95',     // "Planned" in der Legende
+            inprogress: '#2a81cb',  // "Activated" in der Legende
+            complete: '#66ee66',
+        };
+        
         const i = JSON.parse(s.dataset.init);
         const canvasEl = this.element.querySelector('.canvas');
 
@@ -26,7 +33,7 @@ export default class extends Controller {
             const d = JSON.parse(objEl.dataset.object);
             const l = [d.lat, d.lng];
             L.circle(l, {
-                color: objEl.dataset.color ?? '#66ee66',
+                color: objEl.dataset.color ?? STATUS_COLORS[d.status] ?? '#66ee66',
                 radius: d.radius ?? 10,
             }).addTo(m.objects);
         });

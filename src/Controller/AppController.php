@@ -81,7 +81,7 @@ final class AppController extends AbstractController
     }
 
     #[Route('/other/contact', name: 'app_other_contact', methods: ['POST'])]
-    public function upload(
+    public function contact(
         Request $request,
         MailerInterface $mailer,
     ): Response {

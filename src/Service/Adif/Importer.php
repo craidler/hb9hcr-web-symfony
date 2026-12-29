@@ -120,6 +120,7 @@ final class Importer
                 my_sig_info TEXT,
                 qslmsg TEXT,
                 extra_tags TEXT,
+                created_at TEXT,
                 UNIQUE(call, qso_date, time_on, band, mode)
             );
         SQL);

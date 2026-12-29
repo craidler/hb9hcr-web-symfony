@@ -3,17 +3,23 @@
 namespace App\Service;
 
 use Exception;
-use App\Dto\Bota\Log;
-use App\Dto\Bota\Bunker;
+use App\Service\Adif\Importer;
+use Doctrine\DBAL\Connection;
+use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
+use Symfony\Contracts\Service\ResetInterface;
 
-class Bota
+class Bota implements ResetInterface
 {
+    private const CW_QSOS_COMPLETE = 25;
+
     public function __construct(
         #[Target('wwbota.api.client')]
         private HttpClientInterface $wwbotaApiClient,
@@ -23,7 +29,73 @@ class Bota
         private TagAwareCacheInterface $cache,
         private string $wwbotaUsername,
         private string $wwbotaPassword,
+        private Connection $adifConnection,
+        private Importer $adifImporter,
     ) {}
+
+    #[AsCommand('bota:warmup', description: 'Warms up the operations with QSOs added during the last hour')]
+    public function warmup(SymfonyStyle $io): int
+    {
+        $this->adifImporter->initSchema();
+
+        $rows = $this->adifConnection->fetchAllAssociative(
+            "SELECT my_sig, my_sig_info FROM qsos WHERE created_at >= datetime('now', '-1 hour')"
+        );
+
+        $references = [];
+
+        foreach ($rows as $row) {
+            // MY_SIG_INFO first, fallback to MY_SIG (same as uploadLogs())
+            $raw = ($row['my_sig_info'] ?? '') !== '' ? $row['my_sig_info'] : ($row['my_sig'] ?? '');
+            preg_match_all('#([A-Z0-9]+/[A-Z0-9]+-\d+)#i', (string) $raw, $matches);
+
+            foreach ($matches[1] as $reference) {
+                $references[strtoupper($reference)] = true;
+            }
+        }
+
+        if ($references === []) {
+            $io->success('No new references during the last hour.');
+
+            return Command::SUCCESS;
+        }
+
+        $slugs = [];
+        $unlisted = $references;
+
+        foreach ($this->getOperations() as $operation) {
+            foreach ($operation['location'] as $location) {
+                foreach ($location[2] as $reference) {
+                    if (isset($references[$reference])) {
+                        $slugs[$operation['slug']] = true;
+                        unset($unlisted[$reference]);
+                    }
+                }
+            }
+        }
+
+        if ($unlisted !== []) {
+            $io->note('Not part of any operation: ' . implode(', ', array_keys($unlisted)));
+        }
+
+        $slugs = array_keys($slugs);
+        $failed = false;
+
+        // Drops the operations and their logs, otherwise the stale entries would be reused
+        $this->cache->invalidateTags($slugs);
+
+        foreach ($slugs as $slug) {
+            try {
+                $this->getOperation($slug);
+                $io->writeln('Warmed up ' . $slug);
+            } catch (\Throwable $e) {
+                $io->error($slug . ': ' . $e->getMessage());
+                $failed = true;
+            }
+        }
+
+        return $failed ? Command::FAILURE : Command::SUCCESS;
+    }
 
     public function getAwards(callable|null $filter = null): array
     {
@@ -66,14 +138,59 @@ class Bota
 
     public function getObject(string $reference): object
     {
-        foreach ($this->getObjects() as $object) {
-            if ($object->reference == $reference) return $object;
-        }
+        // Decode the bunker list only once, not once per lookup
+        $this->bunkerIndex ??= array_column($this->getBunkers(), null, 'reference');
 
-        throw new Exception('Object ' . $reference . ' not found');
+        // Cloned, because getOperation() adds properties to the object
+        return isset($this->bunkerIndex[$reference])
+            ? clone $this->bunkerIndex[$reference]
+            : throw new Exception('Object ' . $reference . ' not found');
     }
 
+    public function reset(): void
+    {
+        $this->bunkerIndex = null;
+    }
+
+    /**
+     * All objects, each with a status: unplanned, planned, inprogress or complete.
+     * QSO counts come from the cached operations.
+     */
     public function getObjects(): array
+    {
+        $statuses = [];
+
+        foreach ($this->getOperations() as $operation) {
+            foreach ($this->getOperation($operation['slug'])->location as $location) {
+                foreach ($location->objects as $object) {
+                    $statuses[$object->reference] = match (true) {
+                        $object->modes->cw >= self::CW_QSOS_COMPLETE => 'complete',
+                        array_sum((array) $object->modes) > 0 => 'inprogress',
+                        default => 'planned',
+                    };
+                }
+            }
+        }
+
+        $objects = $this->getBunkers();
+
+        foreach ($objects as $object) {
+            $object->status = $statuses[$object->reference] ?? 'unplanned';
+        }
+
+        return $objects;
+    }
+
+    public function getBunker(string $reference): object
+    {
+        foreach ($this->getBunkers() as $bunker) {
+            if ($bunker->reference == $reference) return $bunker;
+        }
+
+        throw new Exception("bunker $reference not found");
+    }
+
+    public function getBunkers(): array
     {
         return json_decode($this->cache->get('wwbota_api_bunkers', function (ItemInterface $item): string {
             $response = $this->wwbotaApiClient->request('GET', '/bunkers', [
@@ -109,7 +226,7 @@ class Bota
                     $objects = [];
 
                     foreach ($location[2] as $object) {
-                        $objects[] = $object = $this->getObject($object);
+                        $objects[] = $object = $this->getBunker($object);
                         $hunters = [];
                         $modes = ['cw' => 0, 'fm' => 0, 'ssb' => 0, 'ft8' => 0];
                         $last = null;
