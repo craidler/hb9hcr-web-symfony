@@ -1,5 +1,9 @@
 <div class="card-header">
     {% if category is defined %}
-    <p>HB9HCR // {{category ?? 'Category'}}<span class="cursor">_</span> <span class="float-end">{{ app_globals.mode ?? '' }}</span></p>
+    <p>
+        HB9HCR // {{category ?? 'Category'}}
+        <span class="cursor">&#9608;</span>
+        <span class="float-end">{{ app_globals.mode ?? '' }}</span>
+    </p>
     {% endif %}
 </div>

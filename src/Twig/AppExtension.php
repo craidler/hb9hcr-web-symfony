@@ -41,6 +41,12 @@ class AppExtension
         return sprintf('%' . $char . $length . 'd', $value);
     }
 
+    #[AsTwigFilter('number')]
+    public function number(float|int $value, int $decimals = 0): string
+    {
+        return number_format($value, $decimals, '.', '\'');
+    }
+
     #[AsTwigFunction('singular')]
     public function singular(string $plural, int $value, string $character_mask = 's'): string
     {

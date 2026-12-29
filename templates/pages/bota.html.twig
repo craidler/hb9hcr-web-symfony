@@ -75,13 +75,13 @@
                 <tbody>
                 {% for award in awards %}
                     <tr>
-                        <td>{{award.scheme}}</td>
-                        <td>{{award.name}}</td>
+                        <td>{{ award.scheme }}</td>
+                        <td>{{ award.name }}</td>
                     {% for rank in ranks %}
                         <td>[{{ rank in award.levels ? '■' : ' ' }}]</td>
                     {% endfor %}
-                        <td class="text-end pe-3">{{award.score|number_format(0, '.', '\'')}}</td>
-                        <td>{{award.levels|last|replace({'_ii': ' 2','_iii': ' 3'})|capitalize}}</td>
+                        <td class="text-end pe-3">{{ award.score|number }}</td>
+                        <td>{{ award.levels|last|replace({'_ii': ' 2','_iii': ' 3'})|capitalize }}</td>
                     </tr>
                 {% endfor %}
                 </tbody>
@@ -100,8 +100,8 @@
                 {% endfor %}
                 {% endfor %}
                 <p>
-                    From the {{ objects|length|number_format(0, '.', '\'') }} objects across Switzerland, I selected 
-                    {{ objects_planned|number_format(0, '.', '\'') }} to form my campaign.
+                    From the {{ objects|length|number }} objects across Switzerland, I selected 
+                    {{ objects_planned|number }} to form my campaign.
                 </p>
             </div>
         </section>

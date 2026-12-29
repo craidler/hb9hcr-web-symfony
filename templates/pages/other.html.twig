@@ -9,7 +9,7 @@
         <h2>Other</h2>
         <section class="row">
             <div class="col-12">
-                <h4>Content</h4>
+                <h4 class="mt-0">Content</h4>
                 <dl>
                     <dt><a href="#logbook">Logbook</a></dt>
                     <dd>of my radio contacts</dd>
@@ -22,7 +22,10 @@
         </section>
     </div>
     <div class="card-body" id="logbook">
-        <h3>Logbook</h3>
+        <h3>
+            <span>{{ total|number }}</span>
+            <span>Logbook</span>
+        </h3>
         <form method="get" action="{{ path('app_other') }}">
             <section class="row">
                 <div class="col-md-2">
@@ -99,11 +102,11 @@
                 <div class="col-12 text-center">
                     <nav>
                         {% if page > 1 %}
-                            <a href="{{ path('app_other', filters|merge({ page: page - 1 })) }}">previous</a>
+                            <a href="{{ path('app_other', filters|merge({ page: page - 1 })) }}" class="btn btn-sm btn-outline-primary">&laquo;</a>
                         {% endif %}
-                        <span>Page {{ page }} of {{ pages }}</span>
+                        <span>{{ page }} of {{ pages }}</span>
                         {% if page < pages %}
-                            <a href="{{ path('app_other', filters|merge({ page: page + 1 })) }}">next</a>
+                            <a href="{{ path('app_other', filters|merge({ page: page + 1 })) }}" class="btn btn-sm btn-outline-primary">&raquo;</a>
                         {% endif %}
                     </nav>
                 </div>

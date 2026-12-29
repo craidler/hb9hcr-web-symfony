@@ -7,7 +7,7 @@
     {{ include('partials/card-header.html.twig', { category: 'Data' }) }}
     <div class="card-body">
         <h2>Data</h2>
-        <div class="row">
+        <section class="row">
             <div class="col-12">
                 {% for label, messages in app.flashes %}
                     {% for message in messages %}
@@ -22,11 +22,18 @@
                     <dd>invalidate</dd>
                 </dl>
             </div>
-        </div>
+        </section>
     </div>
     <div class="card-body" id="adif">
-        <h3>ADIF</h3>
-        <div class="row">
+        <form method="get" action="{{ path('app_data_export') }}" data-turbo="false" id="form-export"></form>
+        <form method="post" action="{{ path('app_data_import') }}" enctype="multipart/form-data" id="form-import">
+            <input type="hidden" name="_token" value="{{ csrf_token('adif_import') }}">
+        </form>
+        <form method="post" action="{{ path('app_data_upload') }}" id="form-upload">
+            <input type="hidden" name="_token" value="{{ csrf_token('bota_upload') }}">
+        </form>
+        <h3>ADIF<span class="cursor">_</span></h3>
+        <section class="row">
             <div class="col-12">
                 <dl>
                     <dt>QSOs:</dt>
@@ -43,62 +50,75 @@
             </div>
             <div class="col-12">
                 <h4>Export</h4>
+            </div>  
+            <div class="col-12 col-md-2">
+                <button form="form-export" type="submit" name="period" class="btn btn-sm btn-outline-primary w-100" value="day">Day</button>
             </div>
-            <form method="get" action="{{ path('app_data_export') }}" data-turbo="false">
-                <div class="col-12 grid grid-w">
-                    <button type="submit" name="period" class="btn btn-sm btn-outline-primary" value="day">Day</button>
-                    <button type="submit" name="period" class="btn btn-sm btn-outline-primary" value="week">Week</button>
-                    <button type="submit" name="period" class="btn btn-sm btn-outline-primary" value="month">Month</button>
-                    <button type="submit" name="period" class="btn btn-sm btn-outline-primary" value="year">Year</button>
-                    <button type="submit" name="period" class="btn btn-sm btn-primary" value="all">All</button>
-                </div>
-            </form>
+            <div class="col-12 col-md-2">
+                <button form="form-export" type="submit" name="period" class="btn btn-sm btn-outline-primary w-100" value="week">Week</button>
+            </div>
+            <div class="col-12 col-md-2">
+                <button form="form-export" type="submit" name="period" class="btn btn-sm btn-outline-primary w-100" value="month">Month</button>
+            </div>
+            <div class="col-12 col-md-2">
+                <button form="form-export" type="submit" name="period" class="btn btn-sm btn-outline-primary w-100" value="year">Year</button>
+            </div>
+            <div class="col-12 col-md-2">
+                <button form="form-export" type="submit" name="period" class="btn btn-sm btn-primary w-100" value="all">All</button>
+            </div>
             <div class="col-12">
                 <h4>Import</h4>
             </div>
-            <form method="post" action="{{ path('app_data_import') }}" enctype="multipart/form-data">
-                <input type="hidden" name="_token" value="{{ csrf_token('adif_import') }}">
-                <div class="col-12 position-relative" data-controller="file">
-                    <input type="text" id="adif_dummy" name="adif_dummy" data-file-target="dummy" class="form-control form-control-sm pe-none" placeholder=".adi,.adif,.txt" readonly>
-                    <input type="file" id="adif_file" name="adif_file" data-file-target="file" data-action="change->file#update"  accept=".adi,.adif,.txt" class="form-control form-control-sm opacity-0 position-absolute top-0 start-0" style="cursor: pointer;" required>
-                </div>
-                <div class="col-12 grid grid-w mt-1">
-                    <button type="submit" class="btn btn-sm btn-primary">Import</button>
-                </div>
-            </form>
+            <div class="col-12 col-md-10 position-relative" data-controller="file">
+                <input form="form-import" type="text" id="adif_dummy" name="adif_dummy" data-file-target="dummy" class="form-control form-control-sm pe-none" placeholder=".adi,.adif,.txt" readonly>
+                <input form="form-import" type="file" id="adif_file" name="adif_file" data-file-target="file" data-action="change->file#update"  accept=".adi,.adif,.txt" class="form-control form-control-sm opacity-0 position-absolute top-0 start-0" style="cursor: pointer;" required>
+            </div>
+            <div class="col-12 col-md-2">
+                <button form="form-import" type="submit" class="btn btn-sm btn-primary w-100">Import</button>
+            </div>
             <div class="col-12">
                 <h4>Upload</h4>
             </div>
-            <form method="post" action="{{ path('app_data_upload') }}">
-                <input type="hidden" name="_token" value="{{ csrf_token('bota_upload') }}">
-                <div class="col-12 grid grid-w mt-1">
-                    <button type="submit" name="period" value="yesterday" class="btn btn-sm btn-outline-primary">Yesterday</button>
-                    <button type="submit" name="period" value="day" class="btn btn-sm btn-primary">Day</button>
-                </div>
-            </form>
-        </div>
+            <div class="col-12 col-md-2">
+                <button form="form-upload" type="submit" name="period" value="yesterday" class="btn btn-sm btn-outline-primary w-100">Yesterday</button>
+            </div>
+            <div class="col-12 col-md-2">
+                <button form="form-upload" type="submit" name="period" value="day" class="btn btn-sm btn-primary w-100">Day</button>
+            </div>
+        </section>
     </div>
     <div class="card-body" id="cache">
-        <h3>Cache invalidate</h3>
-        <div class="row">
-            <form action="{{ path('app_data_cache') }}" method="post">
-                <input type="hidden" name="_token" value="{{ csrf_token('cache_invalidate') }}">
-                <div class="col-12 grid grid-w">
-                    <button type="submit" class="btn btn-sm btn-outline-primary" name="tag" value="awards">Awards</button>
-                    <button type="submit" class="btn btn-sm btn-outline-primary" name="tag" value="logs">Logs</button>
-                    <button type="submit" class="btn btn-sm btn-outline-primary" name="tag" value="objects">Objects</button>
-                    <button type="submit" class="btn btn-sm btn-outline-primary" name="tag" value="operations">Operations</button>
-                </div>
-                <div class="col-12">
-                    <h4>Operations</h4>
-                </div>
-                <div class="col-12 grid grid-w">
-                    {% for operation in operations %}
-                        <button type="submit" class="btn btn-sm btn-outline-primary" name="tag" value="{{ operation.slug }}">{{ operation.name|replace({'Artilleriestellung':'', 'Sperrstelle':''})|split('-')|first }}</button>
-                    {% endfor %}
-                </div>
-            </form>
-        </div>
+        <form action="{{ path('app_data_cache') }}" method="post" id="form-cache">
+            <input type="hidden" name="_token" value="{{ csrf_token('cache_invalidate') }}">
+        </form>
+        <h3>Cache invalidate<span class="cursor">_</span></h3>
+        <section class="row">
+            <div class="col-12">
+                <h4>Tag</h4>
+            </div>
+            <div class="col-12 col-md-2">
+                <button form="form-cache" type="submit" class="btn btn-sm btn-outline-primary w-100" name="tag" value="awards">Awards</button>
+            </div>
+            <div class="col-12 col-md-2">
+                <button form="form-cache" type="submit" class="btn btn-sm btn-outline-primary w-100" name="tag" value="logs">Logs</button>
+            </div>
+            <div class="col-12 col-md-2">
+                <button form="form-cache" type="submit" class="btn btn-sm btn-outline-primary w-100" name="tag" value="objects">Objects</button>
+            </div>
+            <div class="col-12 col-md-2">
+                <button form="form-cache" type="submit" class="btn btn-sm btn-outline-primary w-100" name="tag" value="operations">Operations</button>
+            </div>
+        </section>
+        <section class="row">
+            <div class="col-12">
+                <h4>Operations</h4>
+            </div>
+        {% for operation in operations %}
+            <div class="col-12 col-md-2 mb-3">
+                <button form="form-cache" type="submit" class="btn btn-sm btn-outline-primary w-100" name="tag" value="{{ operation.slug }}">{{ operation.name|replace({'Artilleriestellung':'', 'Sperrstelle':''})|split('-')|first }}</button>
+            </div>
+        {% endfor %}
+        </section>
     </div>
     {{ include('partials/card-footer.html.twig') }}
 </div>
