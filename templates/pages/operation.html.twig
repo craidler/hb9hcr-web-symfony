@@ -33,7 +33,7 @@
     {{ include('partials/card-header.html.twig', { category: 'Operation // ' ~ operation.name}) }}
     <div class="card-body">
         <h2>{{ operation.name }}</h2>
-        <div class="row">
+        <section class="row">
             <div class="col-12 col-md-4 mb-3">
                 <div class="emplace pip h-100 d-flex flex-column justify-content-between">
                     <table>
@@ -104,14 +104,14 @@
                     </tbody>
                 </table>
             </div>
-        </div>
+        </section>
     </div>
     <div class="card-body" id="objects">
         <h3>
             <span>{{objects}}</span>
             <span>Objects</span>
         </h3>
-        <div class="row">
+        <section class="row">
         {% for location in operation.location %}
             <div class="col-12">
                 <div class="dossier">
@@ -134,7 +134,7 @@
                 </div>
             </div>
         {% endfor %}
-        </div>
+        </section>
     </div>
     {% if operation.hunters is not empty %}
     <div class="card-body" id="hunters">
@@ -142,11 +142,11 @@
             <span>{{operation.hunters|length}}</span>
             <span>Hunters</span>
         </h3>
-        <div class="row">
+        <section class="row">
             <div class="col-12 grid">
             {{ operation.hunters|map(callsign => "<a href='https://www.qrz.com/db/#{callsign}' target='_blank' rel='noopener noreferrer' class='btn btn-sm btn-outline-primary'>#{callsign}</a>")|join(' ')|raw}}
             </div>
-        </div>
+        </section>
     </div>
     {% endif %}
     {{ include('partials/bota-operations.html.twig', {title: 'Related', quantity: operations|length }) }}

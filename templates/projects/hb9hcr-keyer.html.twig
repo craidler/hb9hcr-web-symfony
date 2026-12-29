@@ -7,7 +7,7 @@
     {{ include('partials/card-header.html.twig', { category: 'Project // HB9HCR Keyer'}) }}
     <div class="card-body">
         <h2>HB9HCR Keyer</h2>
-        <div class="row">
+        <section class="row">
             <div class="col-12">
                 <p>
                     Off-the-shelf {{ external(url_wiki ~ '/Continuous_wave', 'CW') }} {{ external(url_wiki ~ '/Keyer', 'Keyers') }}
@@ -36,11 +36,11 @@
                     <dd>from ordering my very first board</dd>
                 </dl>
             </div>
-        </div>
+        </section>
     </div>
     <div class="card-body" id="requirements">
         <h3>Requirements</h3>
-        <div class="row">
+        <section class="row">
             <div class="col-12">
                 <p>
                     Because I don't want to constantly swap plugs between two transceivers, 
@@ -71,11 +71,11 @@
                     <li>Blue board, because its fancy :)</li>
                 </ul>
             </div>
-        </div>
+        </section>
     </div>
     <div class="card-body" id="schematics">
         <h3>Schematics</h3>
-        <div class="row">
+        <section class="row">
             <div class="col-12">
                 <p>
                     The schematic descriptions below are my own interpretation of how the circuits work.
@@ -83,8 +83,8 @@
                     my electronics learning journey. Allthough my english has been refined with AI for readability.
                 </p>
             </div>
-        </div>
-        <div class="row border-top">
+        </section>
+        <section class="row border-top">
             <div class="col-12">
                 <h4>Power</h4>
             </div>
@@ -114,8 +114,8 @@
                     voltage spikes before and after the regulator.
                 </p>
             </div>
-        </div>
-        <div class="row border-top">
+        </section>
+        <section class="row border-top">
             <div class="col-12">
                 <h4>Display</h4>
             </div>
@@ -134,8 +134,8 @@
                     at the register's power supply. 
                 </p>
             </div>
-        </div>
-        <div class="row border-top">
+        </section>
+        <section class="row border-top">
             <div class="col-12">
                 <h4>Rotary</h4>
             </div>
@@ -165,8 +165,8 @@
                     <img src="/image/project/hb9hcr-keyer/schematic.input-user.v1.svg" alt="User Input Schematic">
                 </figure>
             </div>
-        </div>
-        <div class="row border-top">
+        </section>
+        <section class="row border-top">
             <div class="col-12">
                 <h4>Input</h4>
             </div>
@@ -183,8 +183,8 @@
                     Maybe a <i>LOW</i> in released state would be more reliable at controller startup &mdash; experience will tell.
                 </p>
             </div>
-        </div>
-        <div class="row border-top">
+        </section>
+        <section class="row border-top">
             <div class="col-12">
                 <h4>Output</h4>
             </div>
@@ -200,8 +200,8 @@
                     and tip of the TRS socket.
                 </p>
             </div>
-        </div>
-        <div class="row border-top">
+        </section>
+        <section class="row border-top">
             <div class="col-12">
                 <h4>Audio</h4>
             </div>
@@ -209,7 +209,7 @@
     </div>
     <div class="card-body" id="prototype">
         <h3>Prototype</h3>
-        <div class="row">
+        <section class="row">
             <div class="col-12 col-md-6">
             </div>
             <div class="col-12 col-md-6 col-md-pe-0">
@@ -219,14 +219,14 @@
                     </div>
                 </figure>
             </div>
-        </div>
+        </section>
     </div>
     <div class="card-body" id="board">
         <h3>Board</h3>
     </div>
     <div class="card-body" id="bom">
         <h3>BOM</h3>
-        <div class="row">
+        <section class="row">
             <div class="col-12">
                 <table class="table table-bom">
                     <thead>
@@ -253,7 +253,7 @@
                     </tbody>
                 </table>
             </div>
-        </div>
+        </section>
     </div>
     <div class="card-body" id="takeaways">
         <h3>Takeaways</h3>

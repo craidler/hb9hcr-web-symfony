@@ -7,7 +7,7 @@
     {{ include('partials/card-header.html.twig', {category: 'Projects'}) }}
     <div class="card-body">
         <h2>Projects</h2>
-        <div class="row">
+        <section class="row">
         {% for project in projects %}
             {% if project.published ?? true %}
             <div class="col-12">
@@ -31,7 +31,7 @@
             </div>
             {% endif %}
         {% endfor %}
-        </div>
+        </section>
     </div>
     {{ include('partials/card-footer.html.twig') }}
 </div>

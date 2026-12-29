@@ -12,7 +12,7 @@
     {{ include('partials/card-header.html.twig', { category: 'Project // Codan 9360'}) }}
     <div class="card-body">
         <h2>Codan 9360</h2>
-        <div class="row">
+        <section class="row">
             <div class="col-12">
                 <p>
                     One of my auction-portal watchdogs started to bark after a few months I placed it to look out for {{external(url_wiki ~ '/Codan', 'Codan')}} radio equipment.
@@ -33,11 +33,11 @@
                     <dd>on the truck's front bumper</dd>
                 </dl>
             </div>
-        </div>
+        </section>
     </div>
     <div class="card-body" id="firmware-changes">
         <h3>Firmware changes</h3>
-        <div class="row">
+        <section class="row">
             <div class="col-12">
                 <p>
                     The Codan 9360 was designed as a communications transceiver for use in the Australian outback, for law enforcement and 
@@ -47,8 +47,8 @@
                     being a channel based one - not what we like as radio amateurs. So let's change that.
                 </p>
             </div>
-        </div>
-        <div class="row border-top">
+        </section>
+        <section class="row border-top">
             <div class="col-12">
                 <h4>Menu</h4>
             </div>
@@ -103,8 +103,8 @@ drwxr-xr-x. XM/
                     On Linux I am starting the program in a {{external(url_wiki ~ '/DOSBox', 'DOSBox')}}.
                 </p>
             </div>
-        </div>
-        <div class="row border-top">
+        </section>
+        <section class="row border-top">
             <div class="col-12">
                 <h4>Settings</h4>
                 <p>
@@ -153,11 +153,11 @@ drwxr-xr-x. XM/
                     <figcaption>factory options unlocked</figcaption>
                 </figure>
             </div>
-        </div>
+        </section>
     </div>
     <div class="card-body" id="programming-cable">
         <h3>Programming Cable</h3>
-        <div class="row">
+        <section class="row">
             <div class="col-12">
                 <p>
                     Having the software ready to read and write the transceiver - without a 
@@ -201,11 +201,11 @@ drwxr-xr-x. XM/
                     <div class="mt-3">EOF <span class="cursor">&#9608;</span></div>
                 </div>
             </div>
-        </div>
+        </section>
     </div>
     <div class="card-body" id="hardware-changes">
         <h3>Hardware Changes</h3>
-        <div class="row">
+        <section class="row">
             <div class="col-12">
                 <p>
                     As I like to participate in the <a href="{{ internal(path('app_bota_index')) }}">BOTA</a> programme in 
@@ -276,11 +276,11 @@ drwxr-xr-x. XM/
                     already somewhat prepared on the transceiver board.
                 </p>
             </div>
-        </div>
+        </section>
     </div>
     <div class="card-body" id="transceiver-installation">
         <h3>Transceiver Installation</h3>
-        <div class="row">
+        <section class="row">
             <div class="col-12 col-md-4">
                 <p>
                     As you may know, my shack is completely mobile - built into my truck's rear compartment.
@@ -323,11 +323,11 @@ drwxr-xr-x. XM/
                     OMG - I just love the Apollo space craft style illumination!
                 </p>
             </div>
-        </div>
+        </section>
     </div>
     <div class="card-body" id="antenna-installation">
         <h3>Antenna Installation</h3>
-        <div class="row">
+        <section class="row">
             <div class="col-12">
                 <p>
                     The Codan 9350 autotuning antenna system is being mounted on the front bumper like shown on
@@ -336,8 +336,8 @@ drwxr-xr-x. XM/
                     for certain reasons a bit more complicated.
                 </p>
             </div>
-        </div>
-        <div class="row border-top">
+        </section>
+        <section class="row border-top">
             <div class="col-12">
                 <h4>Preparation</h4>
             </div>
@@ -377,8 +377,8 @@ drwxr-xr-x. XM/
                     73s &mdash; this shall do the job.
                 </p>
             </div>
-        </div>
-        <div class="row border-top">
+        </section>
+        <section class="row border-top">
             <div class="col-12">
                 <h4>Cabling</h4>
                 <p>
@@ -425,8 +425,8 @@ drwxr-xr-x. XM/
                     pins are documented in {{external(url_manual_9350 ~ '#page=20', 'Handbook 3-8')}}.
                 </p>
             </div>
-        </div>
-        <div class="row border-top">
+        </section>
+        <section class="row border-top">
             <div class="col-12">
                 <h4>Installation</h4>
             </div>
@@ -486,11 +486,11 @@ drwxr-xr-x. XM/
                     For the feedline I simply laid a new RG58 and crimped UHF connectors.
                 </p>
             </div>
-        </div>
+        </section>
     </div>
     <div class="card-body">
         <h3>Resources</h3>
-        <div class="row">
+        <section class="row">
             <div class="col-12">
                 <dl>
                     <dt>{{external(url_manual_9360, 'Technical Service Manual')}}</dt>
@@ -501,7 +501,7 @@ drwxr-xr-x. XM/
                     <dd>for the Codan 9350 Automatic Tuning Whip Antenna</dd>
                 </dl>
             </div>
-        </div>
+        </section>
     </div>
     {{ include('partials/card-footer.html.twig') }}
 </div>
