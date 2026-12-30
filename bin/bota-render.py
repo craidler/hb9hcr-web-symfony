@@ -1,35 +1,29 @@
 #!/usr/bin/env python3
 """
-Screenshot a specific HTML element of a fully rendered (JavaScript) website.
-
-Setup:
-    pip install playwright
-    playwright install chromium
-    # On Linux servers / Docker you may also need:
-    # playwright install-deps chromium
+Screenshot specific HTML elements of fully rendered (JavaScript) websites in parallel.
 
 Usage:
     python bota-render.py https://example.com "[data-screenshot]"
-    python bota-render.py https://example.com "#main .card" -o card.png
-    python bota-render.py https://example.com "h1" --scale 2 --delay 1500
+    python bota-render.py https://example.com https://example.com "[data-screenshot]" --concurrency 4
 """
 
 import argparse
+import asyncio
 import os
 import sys
 
-from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
+from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeout
 
 
-def auto_scroll(page, step=600, pause_ms=150, max_steps=200):
+async def auto_scroll(page, step=600, pause_ms=150, max_steps=200):
     """Scroll through the page to trigger lazy-loaded content, then return to top."""
-    page.evaluate(
+    await page.evaluate(
         """async ({step, pause, maxSteps}) => {
             for (let i = 0; i < maxSteps; i++) {
                 const before = window.scrollY;
                 window.scrollBy(0, step);
                 await new Promise(r => setTimeout(r, pause));
-                if (window.scrollY === before) break;   // reached bottom
+                if (window.scrollY === before) break;
             }
             window.scrollTo(0, 0);
         }""",
@@ -37,9 +31,9 @@ def auto_scroll(page, step=600, pause_ms=150, max_steps=200):
     )
 
 
-def wait_for_images_and_fonts(page, timeout_ms=15000):
+async def wait_for_images_and_fonts(page, timeout_ms=15000):
     """Wait until all <img> elements are loaded and web fonts are ready."""
-    page.evaluate(
+    await page.evaluate(
         """async (timeout) => {
             const imgs = Array.from(document.images).filter(i => !i.complete);
             const imgPromises = imgs.map(i => new Promise(res => {
@@ -56,7 +50,7 @@ def wait_for_images_and_fonts(page, timeout_ms=15000):
     )
 
 
-def resolve_output_filename(locator, explicit_output=None, index=0, total=1):
+async def resolve_output_filename(locator, explicit_output=None, index=0, total=1):
     """Use explicit -o path, or derive filename from the element's data-screenshot attribute."""
     if explicit_output:
         if total == 1:
@@ -64,7 +58,7 @@ def resolve_output_filename(locator, explicit_output=None, index=0, total=1):
         root, ext = os.path.splitext(explicit_output)
         return f"{root}-{index + 1}{ext or '.png'}"
 
-    attr_val = (locator.get_attribute("data-screenshot") or "").strip()
+    attr_val = ((await locator.get_attribute("data-screenshot")) or "").strip()
     if not attr_val:
         return "element.png" if index == 0 else f"element-{index + 1}.png"
 
@@ -80,10 +74,74 @@ def resolve_output_filename(locator, explicit_output=None, index=0, total=1):
     return filename
 
 
-def screenshot_element(
+async def render_single_url(
+    semaphore,
+    context,
     url,
     selector,
     output=None,
+    timeout=30000,
+    delay=500,
+    scroll=True,
+    omit_background=False,
+    hide=None,
+):
+    async with semaphore:
+        page = await context.new_page()
+        saved_files = []
+        try:
+            await page.goto(url, wait_until="load", timeout=timeout)
+            try:
+                await page.wait_for_load_state("networkidle", timeout=timeout)
+            except PlaywrightTimeout:
+                print(f"Warning: network never became idle on {url}, continuing anyway.", file=sys.stderr)
+
+            locators = page.locator(selector)
+            await locators.first.wait_for(state="visible", timeout=timeout)
+
+            if scroll:
+                await auto_scroll(page)
+            await wait_for_images_and_fonts(page)
+
+            if hide:
+                for sel in hide:
+                    await page.add_style_tag(content=f"{sel} {{ display: none !important; }}")
+
+            if delay:
+                await page.wait_for_timeout(delay)
+
+            count = await locators.count()
+            for i in range(count):
+                el = locators.nth(i)
+                await el.wait_for(state="visible", timeout=timeout)
+                resolved_output = await resolve_output_filename(el, output, index=i, total=count)
+                await el.scroll_into_view_if_needed()
+                await el.screenshot(
+                    path=resolved_output,
+                    omit_background=omit_background,
+                    animations="disabled",
+                )
+                saved_files.append(resolved_output)
+
+            for path in saved_files:
+                print(f"Saved: {path}", flush=True)
+            return True
+
+        except PlaywrightTimeout:
+            print(f"Timeout: element '{selector}' not found/visible on {url}", file=sys.stderr)
+            return False
+        except Exception as exc:
+            print(f"Error rendering {url}: {exc}", file=sys.stderr)
+            return False
+        finally:
+            await page.close()
+
+
+async def screenshot_urls(
+    urls,
+    selector,
+    output=None,
+    concurrency=4,
     width=1440,
     height=900,
     scale=1.0,
@@ -95,72 +153,49 @@ def screenshot_element(
     user_agent=None,
     hide=None,
 ):
-    saved_files = []
+    semaphore = asyncio.Semaphore(max(1, concurrency))
 
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=headless)
-        context = browser.new_context(
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(headless=headless)
+        context = await browser.new_context(
             viewport={"width": width, "height": height},
             device_scale_factor=scale,
             user_agent=user_agent,
         )
-        page = context.new_page()
 
-        # 1) Load page and wait for network to settle (JS, XHR, etc.)
-        page.goto(url, wait_until="load", timeout=timeout)
-        try:
-            page.wait_for_load_state("networkidle", timeout=timeout)
-        except PlaywrightTimeout:
-            print("Warning: network never became idle, continuing anyway.", file=sys.stderr)
-
-        # 2) Wait until at least one target element exists and is visible
-        locators = page.locator(selector)
-        locators.first.wait_for(state="visible", timeout=timeout)
-
-        # 3) Trigger lazy loading, wait for images + fonts
-        if scroll:
-            auto_scroll(page)
-        wait_for_images_and_fonts(page)
-
-        # 4) Optionally hide annoying elements (cookie banners, chat widgets, ...)
-        if hide:
-            for sel in hide:
-                page.add_style_tag(content=f"{sel} {{ display: none !important; }}")
-
-        # 5) Extra settle time for animations / late JS
-        if delay:
-            page.wait_for_timeout(delay)
-
-        # 6) Screenshot every matching element
-        count = locators.count()
-        for i in range(count):
-            el = locators.nth(i)
-            el.wait_for(state="visible", timeout=timeout)
-            resolved_output = resolve_output_filename(el, output, index=i, total=count)
-            el.scroll_into_view_if_needed()
-            el.screenshot(
-                path=resolved_output,
+        tasks = [
+            render_single_url(
+                semaphore=semaphore,
+                context=context,
+                url=url,
+                selector=selector,
+                output=output if len(urls) == 1 else None,
+                timeout=timeout,
+                delay=delay,
+                scroll=scroll,
                 omit_background=omit_background,
-                animations="disabled",  # freeze CSS animations for a stable image
+                hide=hide,
             )
-            saved_files.append(resolved_output)
+            for url in urls
+        ]
 
-        browser.close()
+        results = await asyncio.gather(*tasks)
+        await browser.close()
 
-    for path in saved_files:
-        print(f"Saved: {path}")
+    return all(results)
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Screenshot a specific element of a rendered website.")
-    ap.add_argument("url", help="Page URL")
-    ap.add_argument("selector", help="CSS selector (or Playwright selector, e.g. 'text=Hello')")
+    ap = argparse.ArgumentParser(description="Screenshot specific elements of rendered websites.")
+    ap.add_argument("urls", nargs="+", help="One or more page URLs")
+    ap.add_argument("selector", help="CSS selector (or Playwright selector, e.g. '[data-screenshot]')")
     ap.add_argument(
         "-o",
         "--output",
         default=None,
-        help="Output file (defaults to element's data-screenshot attribute, or element.png)",
+        help="Output file (single URL only; defaults to element's data-screenshot attribute)",
     )
+    ap.add_argument("-c", "--concurrency", type=int, default=4, help="Max parallel pages (default: 4)")
     ap.add_argument("--width", type=int, default=1440, help="Viewport width")
     ap.add_argument("--height", type=int, default=900, help="Viewport height")
     ap.add_argument("--scale", type=float, default=1.0, help="Device scale factor (2 = retina)")
@@ -173,11 +208,12 @@ def main():
     ap.add_argument("--hide", action="append", help="CSS selector to hide (repeatable)")
     args = ap.parse_args()
 
-    try:
-        screenshot_element(
-            url=args.url,
+    success = asyncio.run(
+        screenshot_urls(
+            urls=args.urls,
             selector=args.selector,
             output=args.output,
+            concurrency=args.concurrency,
             width=args.width,
             height=args.height,
             scale=args.scale,
@@ -189,8 +225,9 @@ def main():
             user_agent=args.user_agent,
             hide=args.hide,
         )
-    except PlaywrightTimeout:
-        print(f"Timeout: element '{args.selector}' not found/visible on {args.url}", file=sys.stderr)
+    )
+
+    if not success:
         sys.exit(1)
 
 

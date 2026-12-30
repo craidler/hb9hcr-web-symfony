@@ -35,62 +35,57 @@ class Bota implements ResetInterface
         private Importer $adifImporter,
     ) {}
 
-    #[AsCommand('bota:render', description: 'Renders map screenshots for /bota and all operations via Playwright')]
+        #[AsCommand('bota:render', description: 'Renders map screenshots for /bota and all operations via Playwright')]
     public function render(
         SymfonyStyle $io,
         #[Option(description: 'Base URL of the running application')]
-        string $baseUrl = 'http://127.0.0.1:8000/',
+        string $baseUrl = 'http://127.0.0.1:8000',
         #[Option(description: 'CSS selector to screenshot')]
         string $selector = '[data-screenshot]',
+        #[Option(description: 'Number of parallel browser tabs')]
+        int $concurrency = 4,
     ): int {
         $base = rtrim($baseUrl, '/');
 
-        $urls = [
-            '/bota' => $base . '/bota',
-        ];
+        $urls = [$base . '/bota'];
 
         foreach ($this->getOperations() as $operation) {
-            $slug = $operation['slug'];
-            $urls[$slug] = $base . '/bota/operation/' . $slug;
+            $urls[] = $base . '/bota/operation/' . $operation['slug'];
         }
 
         $io->progressStart(count($urls));
-        $failed = false;
 
-        foreach ($urls as $label => $url) {
-            $process = new Process([
-                'docker',
-                'exec',
-                'playwright_runner',
-                'python3',
-                '/app/bin/bota-render.py',
-                $url,
-                $selector,
-            ]);
-            $process->setTimeout(60);
-            $process->run();
+        $process = new Process([
+            'docker',
+            'exec',
+            'playwright_runner',
+            'python3',
+            '/app/bin/bota-render.py',
+            ...$urls,
+            $selector,
+            '--concurrency',
+            (string) $concurrency,
+        ]);
+        $process->setTimeout(300);
 
-            $io->progressAdvance();
-
-            if (!$process->isSuccessful()) {
-                $io->newLine();
-                $io->error(sprintf(
-                    'Failed rendering %s (%s): %s',
-                    $label,
-                    $url,
-                    trim($process->getErrorOutput() ?: $process->getOutput())
-                ));
-                $failed = true;
+        $process->run(function (string $type, string $buffer) use ($io): void {
+            if ($type === Process::OUT) {
+                $savedCount = substr_count($buffer, 'Saved:');
+                if ($savedCount > 0) {
+                    $io->progressAdvance($savedCount);
+                }
             }
-        }
+        });
 
         $io->progressFinish();
 
-        if ($failed) {
+        if (!$process->isSuccessful()) {
+            $io->error(trim($process->getErrorOutput() ?: $process->getOutput()));
+
             return Command::FAILURE;
         }
 
-        $io->success(sprintf('Rendered %d screenshots.', count($urls)));
+        $io->success(sprintf('Rendered screenshots for %d pages.', count($urls)));
 
         return Command::SUCCESS;
     }
