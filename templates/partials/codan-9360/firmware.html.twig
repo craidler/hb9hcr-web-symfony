@@ -1,0 +1,119 @@
+<div class="card-body" id="firmware-changes">
+    <h3>Firmware changes</h3>
+    <section class="row">
+        <div class="col-12">
+            <p>
+                The Codan 9360 was engineered as a rugged transceiver for the Australian outback, serving law enforcement, 
+                emergency agencies, the military, and NGOs, before becoming the de facto standard shortwave radio on 
+                {{external('https://www.un.org/en/', 'United Nations')}} vehicles. 
+                Because the design prioritized {{external(url_wiki ~ '/Selcall', 'Selcall')}} functionality and rapid channel access,
+                the unit operates strictly on a channelized basis. 
+                For radio amateurs, this is far from ideal &mdash; so let's change that.
+            </p>
+        </div>
+    </section>
+    <section class="row">
+        <div class="col-12 border-top mt-3">
+            <h4>Menu</h4>
+        </div>
+        <div class="col-12 col-md-6">
+            <p>
+                After a bit of research, I found the 1994 Codan XP software on {{external(url_groups ~ '/files/Software/XP', 'Groups.io')}}, 
+                which I downloaded and extracted to a local folder.
+            </p>
+            <p>
+                For the XP startup screen to show all available programmable transceiver options, 
+                a zero-byte file named <i>TCVROPT.CFG</i> must be present in the directory.
+            </p>
+            <figure class="polaroid">
+                <div>
+                    <img src="/image/project/{{slug}}/xp.startup.png" alt="XP Startup Screen">
+                </div>
+                <figcaption>XP Startup Screen</figcaption>
+            </figure>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="emplace pip">
+                <pre>-rw-r--r--. CONFIG.XP
+-rw-r--r--. CONFIG.XP3
+-rw-r--r--. CONFIG.XPM
+drwxr-xr-x. DATA/
+-rw-r--r--. DDINSTAL.EXE
+-rw-r--r--. DNGLINST.W95
+-rw-r--r--. INSTALL.CFG
+-rw-r--r--. INSTALL.EXE
+-rw-r--r--. INST.EXE
+-rw-r--r--. ISOSEL.EXE
+-rw-r--r--. MOREINFO.BAT
+-rw-r--r--. MOREINFO.TXT
+-rw-r--r--. README.BAT
+-rw-r--r--. README.TXT
+-rw-r--r--. SSIACT.386
+-rw-r--r--. TCVROPT.CFG
+-rw-r--r--. WINSSI.DLL
+drwxr-xr-x. X2/
+-rw-r--r--. X-2.EXE
+drwxr-xr-x. X3/
+-rw-r--r--. X-3.BAK
+-rw-r--r--. X-3.EXE
+-rw-r--r--. X3RTDSEL.EXE
+drwxr-xr-x. XM/
+-rw-r--r--. X-M.EXE
+-rw-r--r--. XP.EXE
+-rw-r--r--. XPMENU.CFG</pre>
+                <div class="mt-3">EOF <span class="cursor">&#9608;</span></div>
+            </div>
+            <p>
+                On Linux, run the program inside {{external(url_wiki ~ '/DOSBox', 'DOSBox')}}.
+            </p>
+        </div>
+    </section>
+    <section class="row">
+        <div class="col-12 border-top mt-3">
+            <h4>Settings</h4>
+        </div>
+        <div class="col-12 col-md-6">
+            <p>
+                To bypass the transceiver's channel-based restrictions, we need to modify the firmware's factory settings.
+            </p>
+                The programming software hides these options by default,
+                but you can unlock them by hex-editing a few flags in the executable.
+            </p>
+            <div class="emplace pip">
+                <pre>152D6 01 -> 00    2441E 00 -> 01    1A8A2 01 -> 00
+26CDD 01 -> 00    1AACD 01 -> 00    27EB6 01 -> 00
+1AAE6 01 -> 00    51A6B 01 -> 00    1AD79 01 -> 00
+51CFD 01 -> 00    1B0B0 01 -> 00    1D1FD 01 -> 00</pre>
+                <div class="mt-3">EOF <span class="cursor">&#9608;</span></div>
+            </div>
+            <p>
+                Fortunately, the required hex edits were already recovered from an old Australian forum and documented on 
+                {{external(url_groups ~ '/files/Software/XP/FactoryModeX3hack.docx', 'Groups.io')}}.
+            </p>
+            <p>
+                Since the Codan 9360 is programmed using X-3.EXE, I applied the modifications directly to that executable.
+            </p>
+            <p>
+                To bypass the channel restrictions, go to <i>Options</i> > <i>Factory Masks</i> > <i>Page 1</i>, 
+                enable <i>Dev Mode (●) S</i>, save your changes, and write the configuration to the radio.
+            </p>
+            <p>
+                This unlocks <i>free-tuning</i> for transmission.
+            </p>
+        </div>
+        <div class="col-12 col-md-6 col-md-pe-0">
+            <figure class="polaroid">
+                <div>
+                    <img src="/image/project/{{slug}}/xp.options.png" alt="Factory Options">
+                </div>
+                <figcaption>Factory Options Unlocked</figcaption>
+            </figure>
+            <figure class="polaroid">
+                <div>
+                    <img src="/image/project/{{slug}}/xp.factory-masks.png" alt="Factory Masks">
+                </div>
+                <figcaption>Factory Masks</figcaption>
+            </figure>
+        </div>
+    </section>
+</div>

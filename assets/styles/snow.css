@@ -26,7 +26,7 @@
 /* Smooth GPU-accelerated vertical fall across 120vh */
 @keyframes snowfall {
   0% {
-    transform: translateY(0);
+    transform: translateY(0) rotate(0deg);
     opacity: 0;
   }
   5% {
@@ -36,10 +36,13 @@
     opacity: 0.9;
   }
   100% {
-    transform: translateY(120vh);
+    transform: translateY(120vh) rotate(var(--spin, 180deg));
     opacity: 0;
   }
 }
+
+.snowflake:nth-child(even) { --spin: -180deg; }
+.snowflake:nth-child(3n)   { --spin: 270deg; }
 
 /* Gentle horizontal drift (applied via margin-left so it doesn't conflict with translateY) */
 @keyframes sway {

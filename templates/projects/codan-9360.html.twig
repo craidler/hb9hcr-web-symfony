@@ -15,9 +15,10 @@
         <section class="row">
             <div class="col-12">
                 <p>
-                    One of my auction-portal watchdogs started to bark after a few months I placed it to look out for {{external(url_wiki ~ '/Codan', 'Codan')}} radio equipment.
-                    So I finally got myself a used Codan 9360 with its 9366 Control Head and an
-                    9350 Automatic Tuning Whip Antenna in nice, complete condition.
+                    After waiting a few months, one of my saved auction searches for {{external(url_wiki ~ '/Codan', 'Codan')}}
+                    radio gear finally came through!
+                    I managed to pick up a used Codan 9360 complete with the 9366 Control Head and a 
+                    9350 Automatic Tuning Whip Antenna, all in great shape.
                 </p>
                 <h4>Content</h4>
                 <dl>
@@ -35,126 +36,7 @@
             </div>
         </section>
     </div>
-    <div class="card-body" id="firmware-changes">
-        <h3>Firmware changes</h3>
-        <section class="row">
-            <div class="col-12">
-                <p>
-                    The Codan 9360 was designed as a communications transceiver for use in the Australian outback, for law enforcement and 
-                    emergency organisations, military and NGO's. It became the de-facto standard shortwave communication equipment on 
-                    {{external('https://www.un.org/en/', 'United Nations')}} vehicles. Quick access and structuring frequencies in channels and 
-                    implementation of {{external(url_wiki ~ '/Selcall', 'Selcall')}} had priority in the design which resulted in the transceiver 
-                    being a channel based one - not what we like as radio amateurs. So let's change that.
-                </p>
-            </div>
-        </section>
-        <section class="row border-top">
-            <div class="col-12">
-                <h4>Menu</h4>
-            </div>
-            <div class="col-12 col-md-6 col-md-ps-0">
-                <p>
-                    After a bit of research I found the 1994 Codan XP Software on {{external(url_groups ~ '/files/Software/XP', 'Groups.io')}}
-                    which I downloaded and extracted to a local directory.
-                </p>
-                <div class="emplace pip">
-                    <pre>-rw-r--r--. CONFIG.XP
--rw-r--r--. CONFIG.XP3
--rw-r--r--. CONFIG.XPM
-drwxr-xr-x. DATA/
--rw-r--r--. DDINSTAL.EXE
--rw-r--r--. DNGLINST.W95
--rw-r--r--. INSTALL.CFG
--rw-r--r--. INSTALL.EXE
--rw-r--r--. INST.EXE
--rw-r--r--. ISOSEL.EXE
--rw-r--r--. MOREINFO.BAT
--rw-r--r--. MOREINFO.TXT
--rw-r--r--. README.BAT
--rw-r--r--. README.TXT
--rw-r--r--. SSIACT.386
--rw-r--r--. TCVROPT.CFG
--rw-r--r--. WINSSI.DLL
-drwxr-xr-x. X2/
--rw-r--r--. X-2.EXE
-drwxr-xr-x. X3/
--rw-r--r--. X-3.BAK
--rw-r--r--. X-3.EXE
--rw-r--r--. X3RTDSEL.EXE
-drwxr-xr-x. XM/
--rw-r--r--. X-M.EXE
--rw-r--r--. XP.EXE
--rw-r--r--. XPMENU.CFG</pre>
-                    <div class="mt-3">EOF <span class="cursor">&#9608;</span></div>
-                </div>
-            </div>
-            <div class="col-12 col-md-6 col-md-pe-0">
-                <p>
-                    To have all possible options of programmable transceivers displayed in the startup screen,
-                    a null-byte file <i>TCVROPT.CFG</i> has to be present.
-                </p>
-                <figure class="polaroid">
-                    <div>
-                        <img src="/image/project/{{slug}}/xp.startup.png" alt="software startup screen">
-                    </div>
-                    <figcaption>software startup screen</figcaption>
-                </figure>
-                <p>
-                    On Linux I am starting the program in a {{external(url_wiki ~ '/DOSBox', 'DOSBox')}}.
-                </p>
-            </div>
-        </section>
-        <section class="row border-top">
-            <div class="col-12">
-                <h4>Settings</h4>
-                <p>
-                    To allow bypassing the channel logic of the transceiver, the firmware's factory settings must be changed.
-                    The programming software hides these settings per default but they can be unlocked by hexediting a few flags in the executable.
-                </p>
-            </div>
-            <div class="col-12 col-md-6 col-md-ps-0">
-                <div class="emplace pip">
-                    <pre>152D6 01 -> 00    2441E 00 -> 01    1A8A2 01 -> 00
-26CDD 01 -> 00    1AACD 01 -> 00    27EB6 01 -> 00
-1AAE6 01 -> 00    51A6B 01 -> 00    1AD79 01 -> 00
-51CFD 01 -> 00    1B0B0 01 -> 00    1D1FD 01 -> 00</pre>
-                    <div class="mt-3">EOF <span class="cursor">&#9608;</span></div>
-                </div>
-                <p>
-                    Luckily, the required changes have been extracted from an Australian forum and documented on 
-                    {{external(url_groups ~ '/files/Software/XP/FactoryModeX3hack.docx', 'Groups.io')}} too.
-                </p>
-                <p>
-                    As the Codan 9360 is programmed with the <i>X-3.EXE</i> program, I modified this compilation.
-                </p>
-            </div>
-            <div class="col-12 col-md-6 col-md-pe-0">
-                <figure class="polaroid">
-                    <div>
-                        <img src="/image/project/{{slug}}/xp.options.png" alt="factory options unlocked">
-                    </div>
-                    <figcaption>factory options unlocked</figcaption>
-                </figure>
-            </div>
-            <div class="col-12 col-md-6">
-                <p>
-                    For bypassing the channel logic, enable <i>Dev Mode (&#9679;) S</i> via the software's 
-                    <i>Options > Factory Masks > Page 1</i>, save and write the device.
-                </p>
-                <p>
-                    This enables <i>free-tuning</i> for transmission.
-                </p>
-            </div>
-            <div class="col-12 col-md-6 col-md-pe-0">
-                <figure class="polaroid">
-                    <div>
-                        <img src="/image/project/{{slug}}/xp.factory-masks.png" alt="factory options unlocked">
-                    </div>
-                    <figcaption>factory options unlocked</figcaption>
-                </figure>
-            </div>
-        </section>
-    </div>
+    {{ include('partials/' ~ slug ~ '/firmware.html.twig') }}
     <div class="card-body" id="programming-cable">
         <h3>Programming Cable</h3>
         <section class="row">
