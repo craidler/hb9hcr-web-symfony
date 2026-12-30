@@ -20,4 +20,5 @@
 ###< symfony/asset-mapper ###
 /docker
 *.mp4
+*.raw
 .tmp

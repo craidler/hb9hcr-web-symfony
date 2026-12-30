@@ -118,7 +118,7 @@ final class AppController extends AbstractController
             ]);
         }
 
-        return $this->render('projects/' . $slug . '.html.twig', [
+        return $this->render('projects/' . $slug . '/project.html.twig', [
             'slug' => $slug,
             'bom' => $bom,
         ]);
