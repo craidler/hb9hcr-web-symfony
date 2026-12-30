@@ -6,10 +6,12 @@ use Exception;
 use App\Service\Adif\Importer;
 use Doctrine\DBAL\Connection;
 use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\Target;
+use Symfony\Component\Process\Process;
 use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
@@ -32,6 +34,66 @@ class Bota implements ResetInterface
         private Connection $adifConnection,
         private Importer $adifImporter,
     ) {}
+
+    #[AsCommand('bota:render', description: 'Renders map screenshots for /bota and all operations via Playwright')]
+    public function render(
+        SymfonyStyle $io,
+        #[Option(description: 'Base URL of the running application')]
+        string $baseUrl = 'http://127.0.0.1:8000/',
+        #[Option(description: 'CSS selector to screenshot')]
+        string $selector = '[data-screenshot]',
+    ): int {
+        $base = rtrim($baseUrl, '/');
+
+        $urls = [
+            '/bota' => $base . '/bota',
+        ];
+
+        foreach ($this->getOperations() as $operation) {
+            $slug = $operation['slug'];
+            $urls[$slug] = $base . '/bota/operation/' . $slug;
+        }
+
+        $io->progressStart(count($urls));
+        $failed = false;
+
+        foreach ($urls as $label => $url) {
+            $process = new Process([
+                'docker',
+                'exec',
+                'playwright_runner',
+                'python3',
+                '/app/bin/bota-render.py',
+                $url,
+                $selector,
+            ]);
+            $process->setTimeout(60);
+            $process->run();
+
+            $io->progressAdvance();
+
+            if (!$process->isSuccessful()) {
+                $io->newLine();
+                $io->error(sprintf(
+                    'Failed rendering %s (%s): %s',
+                    $label,
+                    $url,
+                    trim($process->getErrorOutput() ?: $process->getOutput())
+                ));
+                $failed = true;
+            }
+        }
+
+        $io->progressFinish();
+
+        if ($failed) {
+            return Command::FAILURE;
+        }
+
+        $io->success(sprintf('Rendered %d screenshots.', count($urls)));
+
+        return Command::SUCCESS;
+    }
 
     #[AsCommand('bota:warmup', description: 'Warms up the operations with QSOs added during the last hour')]
     public function warmup(SymfonyStyle $io): int

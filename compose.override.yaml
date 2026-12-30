@@ -1,18 +1,6 @@
-
-services:
+# services:
 ###> doctrine/doctrine-bundle ###
-  database:
-    ports:
-      - "3306"
+  # database:
+    # ports:
+      # - "3306"
 ###< doctrine/doctrine-bundle ###
-
-  phpmyadmin:
-      image: phpmyadmin:latest
-      ports:
-        - "8081:80"
-      environment:
-        PMA_HOST: database
-        PMA_USER: ${MYSQL_USER:-hb9hcr_username}
-        PMA_PASSWORD: ${MYSQL_PASSWORD:-hb9hcr_password}
-      depends_on:
-        - database

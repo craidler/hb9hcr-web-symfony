@@ -82,8 +82,8 @@
             </div>
             <div class="col-12 col-md-8 pe-md-0">
                 {% if 'qrz' != app_globals.mode %}
-                    <figure class="polaroid map m-0" data-controller="map" data-map-source-value="#map-operation-data" data-screenshot="operation.{{ slug }}.png">
-                    <div class="canvas" style="width:100%;height:300px"></div>
+                    <figure class="polaroid map m-0" data-controller="map" data-map-source-value="#map-operation-data">
+                    <div class="canvas" style="width:100%;height:300px" data-screenshot="operation.{{ slug }}.png"></div>
                 {% else %}
                     <figure class="polaroid m-0">
                     <img src="/image/bota/map/operation.{{ slug }}.png" alt="Map {{ operation.name }}">

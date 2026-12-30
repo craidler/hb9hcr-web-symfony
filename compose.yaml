@@ -1,25 +1,19 @@
 services:
-###> doctrine/doctrine-bundle ###
-  database:
-    image: mysql:${MYSQL_VERSION:-8.4}
-    environment:
-      MYSQL_DATABASE: ${MYSQL_DATABASE:-hb9hcr_database}
-      # You should definitely change the password in production
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-hb9hcr_password}
-      MYSQL_RANDOM_ROOT_PASSWORD: "true"
-      MYSQL_USER: ${MYSQL_USER:-hb9hcr_username}
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "${MYSQL_USER:-hb9hcr_username}", "-p${MYSQL_PASSWORD:-hb9hcr_password}"]
-      timeout: 5s
-      retries: 5
-      start_period: 60s
+  playwright:
+    build: 
+      context: .
+      dockerfile: dockerfile.playwright
+    container_name: playwright_runner
+    # Recommended Playwright flags for Chromium stability and clean process cleanup
+    init: true
+    ipc: host
+    network_mode: host
     volumes:
-      # - database_data:/var/lib/mysql:rw
-      # You may use a bind-mounted host directory instead, so that it is harder to accidentally remove the volume and lose all your data!
-      - ./docker/db/data:/var/lib/mysql:rw
-###< doctrine/doctrine-bundle ###
+      - ./bin/bota-render.py:/app/bin/bota-render.py:ro
+      - ./public/image/bota/map:/app/public/image/bota/map
+    working_dir: /app/public/image/bota/map
+    command: ["tail", "-f", "/dev/null"]
 
-# volumes:
 ###> doctrine/doctrine-bundle ###
-  # database_data:
+
 ###< doctrine/doctrine-bundle ###
