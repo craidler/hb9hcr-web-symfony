@@ -1,10 +1,10 @@
-{% extends 'partials/base.html.twig' %}
+{% extends 'base.html.twig' %}
 
 {% block title %}Other - HB9HCR{% endblock %}
 
 {% block body %}
 <div class="card">
-    {{ include('partials/card-header.html.twig', { category: 'Other' }) }}
+    {{ include('partials/card/header.html.twig', { category: 'Other' }) }}
     <div class="card-body">
         <h2>Other</h2>
         <section class="row">
@@ -130,6 +130,6 @@
             </div>
         </section>
     </div>
-    {{ include('partials/card-footer.html.twig') }}
+    {{ include('partials/card/footer.html.twig') }}
 </div>
 {% endblock %}

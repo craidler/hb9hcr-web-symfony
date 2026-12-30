@@ -1,4 +1,4 @@
-{% extends 'partials/base.html.twig' %}
+{% extends 'base.html.twig' %}
 
 {% block title %}Bunkers On The Air - HB9HCR{% endblock %}
 
@@ -6,7 +6,7 @@
 
 {% block body %}
 <div class="card" id="program">
-    {{ include('partials/card-header.html.twig', { category: 'Program'}) }}
+    {{ include('partials/card/header.html.twig', { category: 'Program'}) }}
     <div class="card-body">
         <h2>Bunkers On The Air</h2>
         <section class="row">
@@ -62,6 +62,6 @@
     {{ include('partials/bota/campaign.html.twig') }}
     {{ include('partials/bota/operations.html.twig', { intro: true }) }}
     {{ include('partials/bota/history.html.twig') }}
-    {{ include('partials/card-footer.html.twig') }}
+    {{ include('partials/card/footer.html.twig') }}
 </div>
 {% endblock %}

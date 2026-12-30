@@ -1,4 +1,4 @@
-{% extends 'partials/base.html.twig' %}
+{% extends 'base.html.twig' %}
 
 {% block title %}Codan 9360 - Project - HB9HCR{% endblock %}
 
@@ -9,7 +9,7 @@
 
 {% block body %}
 <div class="card" id="project">
-    {{ include('partials/card-header.html.twig', { category: 'Project // Codan 9360'}) }}
+    {{ include('partials/card/header.html.twig', { category: 'Project // Codan 9360'}) }}
     <div class="card-body">
         <h2>Codan 9360</h2>
         <section class="row">
@@ -385,6 +385,6 @@
             </div>
         </section>
     </div>
-    {{ include('partials/card-footer.html.twig') }}
+    {{ include('partials/card/footer.html.twig') }}
 </div>
 {% endblock %}

@@ -1,4 +1,4 @@
-{% extends 'partials/base.html.twig' %}
+{% extends 'base.html.twig' %}
 
 {% block title %}{{ operation.name }} - HB9HCR{% endblock %}
 
@@ -30,7 +30,7 @@
 
 {% block body %}
 <div class="card" id="operation">
-    {{ include('partials/card-header.html.twig', { category: 'Operation // ' ~ operation.name}) }}
+    {{ include('partials/card/header.html.twig', { category: 'Operation // ' ~ operation.name}) }}
     <div class="card-body">
         <h2>{{ operation.name }}</h2>
         <section class="row">
@@ -153,6 +153,6 @@
     </div>
     {% endif %}
     {{ include('partials/bota/operations.html.twig', {title: 'Related', quantity: operations|length }) }}
-    {{ include('partials/card-footer.html.twig') }}
+    {{ include('partials/card/footer.html.twig') }}
 </div>
 {% endblock %}
