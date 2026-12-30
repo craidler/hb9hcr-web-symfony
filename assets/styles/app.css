@@ -339,29 +339,8 @@ dd::after {
 }
 
 @media (min-width: 768px) {
-    .col-md-ps-0 {
-        padding-left: 0;
-    }
-
-    .col-md-pe-0 {
-        padding-right: 0;
-    }
-
-    .col-md-px-0 {
-        padding-right: 0;
-        padding-left: 0;
-    }
-
-    .col-md-ps-0>p {
-        padding-left: .75rem;
-    }
-
-    .col-md-pe-0>p {
-        padding-right: .75rem;
-    }
-
     .card {
-        padding: 1rem;
+        padding: 1rem 1rem;
     }
 
     section {

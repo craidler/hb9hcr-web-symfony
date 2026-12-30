@@ -165,6 +165,81 @@ class Bota implements ResetInterface
         return $awards;
     }
 
+    /**
+     * Totals of the campaign and the unfinished locations with the fewest CW QSOs missing.
+     *
+     * @return array{
+     *     operations: array{complete: int, total: int},
+     *     locations: array{complete: int, total: int},
+     *     objects: array{complete: int, inprogress: int, planned: int, total: int},
+     *     targets: list<array{name: string, operation: string, slug: string, complete: int, total: int, cw_left: int}>
+     * }
+     */
+    public function getCampaignProgress(int $targets = 5): array
+    {
+        $operations = ['complete' => 0, 'total' => 0];
+        $locations = ['complete' => 0, 'total' => 0];
+        $statuses = [];
+        $unfinished = [];
+
+        foreach ($this->getOperations() as $entry) {
+            $operation = $this->getOperation($entry['slug']);
+            $operationComplete = true;
+
+            foreach ($operation->location as $location) {
+                $complete = $cwLeft = 0;
+
+                foreach ($location->objects as $object) {
+                    $missing = max(0, self::CW_QSOS_COMPLETE - $object->modes->cw);
+                    $cwLeft += $missing;
+                    $complete += 0 === $missing ? 1 : 0;
+
+                    $statuses[$object->reference] = match (true) {
+                        0 === $missing => 'complete',
+                        array_sum((array) $object->modes) > 0 => 'inprogress',
+                        default => 'planned',
+                    };
+                }
+
+                ++$locations['total'];
+
+                if (0 === $cwLeft) {
+                    ++$locations['complete'];
+                    continue;
+                }
+
+                $operationComplete = false;
+                $unfinished[] = [
+                    'name' => $location->name,
+                    'operation' => $entry['name'],
+                    'slug' => $entry['slug'],
+                    'complete' => $complete,
+                    'total' => count($location->objects),
+                    'cw_left' => $cwLeft,
+                ];
+            }
+
+            ++$operations['total'];
+            $operations['complete'] += $operationComplete ? 1 : 0;
+        }
+
+        usort($unfinished, static fn (array $a, array $b): int => [$a['cw_left'], $a['name']] <=> [$b['cw_left'], $b['name']]);
+
+        $count = array_count_values($statuses);
+
+        return [
+            'operations' => $operations,
+            'locations' => $locations,
+            'objects' => [
+                'complete' => $count['complete'] ?? 0,
+                'inprogress' => $count['inprogress'] ?? 0,
+                'planned' => $count['planned'] ?? 0,
+                'total' => count($statuses),
+            ],
+            'targets' => array_slice($unfinished, 0, $targets),
+        ];
+    }
+
     public function getLogs(array $query = [], string|null $slug = null): array
     {
         $key = 'wwbota_api_log_' . base64_encode(json_encode($query));

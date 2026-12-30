@@ -1,0 +1,131 @@
+
+<div class="card-body" id="campaign">
+    <h3>Campaign</h3>
+    <section class="row">
+        <div class="col-12">
+            {% set objects_planned = 0 %}
+            {% for operation in operations %}
+            {% for location in operation.location %}
+                {% set objects_planned = objects_planned + location[2]|length %}
+            {% endfor %}
+            {% endfor %}
+            <p>
+                From the {{ objects|length|number }} objects across Switzerland, I selected 
+                {{ objects_planned|number }} to form my campaign.
+            </p>
+        </div>
+        <div class="col-12 px-md-0">
+            <figure class="polaroid map" data-controller="map" data-map-source-value="#map-campaign-data" data-screenshot="Map.Campaign.png" data-info=".map-info">
+                <div class="canvas" style="width:100%;height:550px"></div>
+                <div class="info d-none">
+                    <p class="map-info-title"><span>Position</span><i class="bi bi-times map-info-close float-end"></i></p>
+                    <p><span class="map-info-coordinates">0</span></p>
+                    <div class="unplanned">
+                        <p class="map-info-title"><span>Unplanned</span> <span class="map-info-count float-end">0</span></p>
+                        <p class="map-info-list"></p>
+                    </div>
+                    <div class="planned">
+                        <p class="map-info-title"><span>Planned</span> <span class="map-info-count float-end">0</span></p>
+                        <p class="map-info-list"></p>
+                    </div>
+                </div>
+                <figcaption class="text-start small">
+                    <span>{{ objects|length|number }} objects</span>
+                    <span class="float-end">
+                        <span style="color: #555555">&#9608;</span> Unplanned
+                        <span style="color: #1a5c95">&#9608;</span> Planned
+                        <span style="color: #2a81cb">&#9608;</span> In Progress
+                        <span style="color: #66ee66">&#9608;</span> Complete
+                    </span>
+                </figcaption>
+            </figure>
+            <table id="map-campaign-data" class="d-none" data-init="{{{lat: 46.81, lng: 8.2, zoom: 8}|json_encode|e('html_attr')}}">
+                <tbody>
+                    {% for object in objects %}
+                    <tr data-object="{{object|json_encode|e('html_attr')}}"></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section class="row">
+        {% set objects = campaign.objects %}
+        {% set width = 20 %}
+        {% set total = max(objects.total, 1) %}
+        {# at least one block as soon as there is something to show #}
+        {% set solid = objects.complete ? max(1, (objects.complete / total * width)|round(0, 'floor')) : 0 %}
+        {% set dimmed = objects.inprogress ? max(1, (objects.inprogress / total * width)|round(0, 'floor')) : 0 %}
+        <div class="col-12 col-md-6 ps-md-0">
+            <div class="emplace pip h-100 d-flex flex-column justify-content-between">
+                <table class="w-100 text-start">
+                    <tbody>
+                        <tr>
+                            <td>OPERATIONS</td>
+                            <td class="text-end">{{ campaign.operations.complete }}/{{ campaign.operations.total }}</td>
+                        </tr>
+                        <tr>
+                            <td>LOCATIONS</td>
+                            <td class="text-end">{{ campaign.locations.complete }}/{{ campaign.locations.total }}</td>
+                        </tr>
+                        <tr>
+                            <td>OBJECTS</td>
+                            <td class="text-end">{{ objects.complete }}/{{ objects.total }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="my-2">
+                    <span class="pip-blocks">
+                        {%- for i in 1..width -%}
+                            <span class="{{ i <= solid ? '' : (i <= solid + dimmed ? 'partial' : 'empty') }}">&#9608;</span>
+                        {%- endfor -%}
+                    </span>
+                    {{ (objects.complete / total * 100)|round(0, 'floor') }}%
+                </div>
+                <table class="w-100 text-start">
+                    <tbody>
+                        <tr>
+                            <td><span class="pip-blocks">&#9608;</span> Complete</td>
+                            <td class="text-end">{{ objects.complete }}</td>
+                        </tr>
+                        <tr>
+                            <td><span class="pip-blocks"><span class="partial">&#9608;</span></span> In Progress</td>
+                            <td class="text-end">{{ objects.inprogress }}</td>
+                        </tr>
+                        <tr>
+                            <td><span class="pip-blocks"><span class="empty">&#9608;</span></span> Planned</td>
+                            <td class="text-end">{{ objects.planned }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div>EOF <span class="cursor">&#9608;</span></div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 pe-md-0">
+            <div class="emplace pip h-100 d-flex flex-column justify-content-between">
+                <table class="w-100 text-start">
+                    <thead>
+                        <tr>
+                            <th>NEXT LOCATIONS</th>
+                            <th class="text-end">OBJECTS</th>
+                            <th class="text-end">CW LEFT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for target in campaign.targets %}
+                        <tr>
+                            <td><a href="{{ internal(path('app_bota_operation', {slug: target.slug})) ~ '#' ~ target.name|lower|replace({' ':'-'}) }}" title="{{ target.operation }}">{{ target.name }}</a></td>
+                            <td class="text-end">{{ target.complete }}/{{ target.total }}</td>
+                            <td class="text-end">{{ target.cw_left }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="3">ALL TARGETS COMPLETE</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <div>EOF <span class="cursor">&#9608;</span></div>
+            </div>
+        </div>
+    </section>
+</div>

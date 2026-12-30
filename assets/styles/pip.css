@@ -4,6 +4,10 @@
     line-height: 1;
 }
 
+.pip-blocks .partial {
+    opacity: .5;
+}
+
 .pip-blocks .empty {
     opacity: .2;
 }

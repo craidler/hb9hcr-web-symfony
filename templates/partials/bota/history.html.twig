@@ -1,0 +1,56 @@
+<div class="card-body" id="history">
+    <h3>History</h3>
+    <section class="row">
+        <div class="col-12">
+            <p>
+                {{external('https://en.wikipedia.org/wiki/Henri_Guisan', 'General Henri Guisan')}} issued <i>Opera­tionsbefehl Nr. 2</i>
+                on October 4, 1939, ordering the Swiss Army to move from readiness positions into the
+                Limmatlinie to establish a primary defense line along
+                <i>Sargans</i> – <i>Walensee</i> – <i>Zürichsee</i> – <i>Limmat</i> – <i>Bözberg</i> – <i>Hauenstein</i> to protect 
+                against a potential attack from the north and prevent a circumvention of the French
+                {{external('https://en.wikipedia.org/wiki/Maginot_Line', 'Maginot Line')}} via Swiss territory.
+                Over 360'000 combat troops were mobilized and repositioned, shifting major contingents from the French border 
+                toward northern positions and the Limmatlinie.
+            </p>
+        </div>
+        <div class="col-12 col-md-6 ps-md-0">
+            <figure class="polaroid map" data-controller="map" data-map-source-value="#map-limmatline-data" data-screenshot="Map.Limmatline.png">
+                <div class="canvas" style="width:100%;height:300px"></div>
+                <figcaption>Limmatline</figcaption>
+            </figure>
+            <table id="map-limmatline-data" class="d-none" data-init="{{{lat: 46.81, lng: 8.2, zoom: 6}|json_encode|e('html_attr')}}">
+                <tbody data-polyline="{{{weight: 2, color: '#b14137'}|json_encode|e('html_attr')}}">
+                    <tr data-point="{{{lat: 47.49095, lng: 7.72386}|json_encode|e('html_attr')}}" title="Liestal"></tr>
+                    <tr data-point="{{{lat: 47.49259, lng: 7.78300}|json_encode|e('html_attr')}}" title="Hersberg"></tr>
+                    <tr data-point="{{{lat: 47.51593, lng: 7.99693}|json_encode|e('html_attr')}}" title="Frick"></tr>
+                    <tr data-point="{{{lat: 47.50068, lng: 8.23623}|json_encode|e('html_attr')}}" title="Brugg"></tr>
+                    <tr data-point="{{{lat: 47.40568, lng: 8.40494}|json_encode|e('html_attr')}}" title="Dietikon"></tr>
+                    <tr data-point="{{{lat: 47.39091, lng: 8.43456}|json_encode|e('html_attr')}}" title="Urdorf"></tr>
+                    <tr data-point="{{{lat: 47.34289, lng: 8.53110}|json_encode|e('html_attr')}}" title="Wollishofen"></tr>
+                    <tr data-point="{{{lat: 47.26145, lng: 8.59695}|json_encode|e('html_attr')}}" title="Horgen"></tr>
+                    <tr data-point="{{{lat: 47.19554, lng: 8.72490}|json_encode|e('html_attr')}}" title="Wollerau"></tr>
+                    <tr data-point="{{{lat: 47.18270, lng: 8.90069}|json_encode|e('html_attr')}}" title="Siebnen"></tr>
+                    <tr data-point="{{{lat: 47.13609, lng: 9.05996}|json_encode|e('html_attr')}}" title="Ziegelbrücke"></tr>
+                    <tr data-point="{{{lat: 47.09666, lng: 9.34812}|json_encode|e('html_attr')}}" title="Flums"></tr>
+                    <tr data-point="{{{lat: 47.04556, lng: 9.44541}|json_encode|e('html_attr')}}" title="Sargans"></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="col-12 col-md-6">
+            <p>
+                The deployed troops formed heavily fortified sectors across regions like
+                <a href="{{ internal(path('app_bota_operation', { slug: 'sperrstelle-frick' })) }}">Frick</a>,
+                <a href="{{ internal(path('app_bota_operation', { slug: 'sperrstelle-gebenstorf' })) }}">Gebenstorf</a>,
+                <a href="{{ internal(path('app_bota_operation', { slug: 'sperrstelle-dietikon' })) }}">Dietikon</a> and
+                <a href="{{ internal(path('app_bota_operation', { slug: 'sperrstelle-urdorf' })) }}">Urdorf</a> with extensive trench systems,
+                obstacles, and localized command structures with the order to hold them with the last cartridge.
+            </p>
+            <p>
+                After the fall of France in June 1940, the defensive strategy shifted under Guisan toward the
+                {{external('https://en.wikipedia.org/wiki/National_Redoubt_(Switzerland)', 'National Redoubt')}},
+                making the linear Limmatline secondary as troops retreated into the
+                {{external('https://en.wikipedia.org/wiki/High_Alps', 'High Alps')}}.
+            </p>
+        </div>
+    </section>
+</div>

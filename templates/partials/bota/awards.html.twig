@@ -1,0 +1,30 @@
+<div class="card-body" id="awards">
+    <h3>Awards</h3>
+    <section class="row">
+        <div class="col-12">
+            <p>
+                Every activation leaves a signal behind, and these awards track the milestones earned along the way —
+                from early Bronze contacts to Master-tier logs across Switzerland and beyond. 
+                Each bracket marks another threshold cleared in the field.
+            </p>
+        </div>
+    </section>
+    <div class="emplace pip">
+        <table class="w-100">
+            <tbody>
+            {% for award in awards %}
+                <tr>
+                    <td>{{ award.scheme }}</td>
+                    <td>{{ award.name }}</td>
+                {% for rank in ranks %}
+                    <td>[{{ rank in award.levels ? '■' : ' ' }}]</td>
+                {% endfor %}
+                    <td class="text-end pe-3">{{ award.score|number }}</td>
+                    <td>{{ award.levels|last|replace({'_ii': ' 2','_iii': ' 3'})|capitalize }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <div class="mt-3">EOF <span class="cursor">&#9608;</span></div>
+    </div>
+</div>

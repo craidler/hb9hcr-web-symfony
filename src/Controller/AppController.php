@@ -59,6 +59,7 @@ final class AppController extends AbstractController
         return $this->render('pages/bota.html.twig', [
             'activations' => $bota->getActivations(),
             'operations' => $bota->getOperations(),
+            'campaign' => $bota->getCampaignProgress(),
             'objects' => $bota->getObjects(),
             'awards' => $bota->getAwards(function ($award) {
                 return 0 < $award->score && count($award->levels);
