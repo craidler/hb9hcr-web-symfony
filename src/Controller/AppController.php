@@ -73,6 +73,7 @@ final class AppController extends AbstractController
         return $this->render('pages/operation.html.twig', [
             'operations' => $this->bota->getOperations(),
             'operation' => $this->bota->getOperation($slug),
+            'slug' => $slug,
         ]);
     }
 
@@ -106,6 +107,16 @@ final class AppController extends AbstractController
     #[Route('/project/{slug}', name: 'app_project_item')]
     public function project(string $slug, SerializerInterface $serializer): Response
     {
+        $projects = include $this->getParameter('kernel.project_dir') . '/config/contents/projects.php';
+        $project = null;
+
+        foreach ($projects as $p) {
+            if ($p['slug'] == $slug) {
+                $project = $p;
+                break;
+            }
+        }
+
         $bom = @file_get_contents($this->getParameter('kernel.project_dir') . "/data/{$slug}.bom.csv");
         
         if ($bom) {
@@ -119,6 +130,7 @@ final class AppController extends AbstractController
         }
 
         return $this->render('projects/' . $slug . '/project.html.twig', [
+            'content' => $project ? $project['content'] ?? [] : [],
             'slug' => $slug,
             'bom' => $bom,
         ]);

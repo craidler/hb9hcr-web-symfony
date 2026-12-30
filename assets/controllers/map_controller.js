@@ -24,7 +24,10 @@ export default class extends Controller {
         const m = {
             canvas: L.map(canvasEl, { preferCanvas: true })
                 .setView([i.lat, i.lng], i.zoom)
-                .addLayer(L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 })),
+                .addLayer(L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+                    maxZoom: 19,
+            })),
             polylines: L.featureGroup(),
             objects: L.featureGroup(),
         };

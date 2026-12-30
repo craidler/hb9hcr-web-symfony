@@ -18,7 +18,7 @@ return [
     [
         'slug' => 'hb9hcr-key',
         'title' => 'HB9HCR Key',
-        'status' => 'active',
+        'status' => 'in progress',
         'teaser' => 'Custom-built mechanical Morse paddle/key engineered for rugged outdoor use and cold-weather activations.',
         'tags' => ['MECHANICAL', 'LASERCUT'],
         'published' => false,
@@ -30,5 +30,27 @@ return [
         'teaser' => 'A 2-axis servo-driven device to track predefined satellite passes and point Yagi antennas towards them.',
         'tags' => ['MICROCONTROLLER', 'TRACKING'],
         'published' => false,
+    ],
+    [
+        'slug' => 'hdj80-shack',
+        'title' => 'HDJ80 Shack',
+        'status' => 'in progress',
+        'teaser' => '',
+        'tags' => ['METALWORK', 'WOODWORK'],
+        'published' => false,
+        'content' => [
+            'requirements' => [
+                'dt' => 'Requirements',
+                'dd' => 'to fulfill with this project',
+            ],
+            'covering' => [
+                'dt' => 'Covering',
+                'dd' => 'the wooden plates',
+            ],
+            'lessons' => [
+                'dt' => 'Lessons Learned',
+                'dd' => 'during the build',
+            ],
+        ]
     ],
 ];

@@ -258,7 +258,8 @@ footer p {
     margin: 0;
 }
 
-.polaroid figcaption {
+figcaption {
+    font-size: .65rem;
     margin: .5rem 0 0 0;
 }
 
@@ -292,8 +293,26 @@ footer p {
     display: none;
 }
 
+.leaflet-control {
+    background: #00000066 !important;
+}
+
+.leaflet-control-attribution,
 .leaflet-control-container {
+    font-size: .5rem;
+    color: var(--theme-color-accent);
+}
+
+.leaflet-control-attribution a {
+    text-decoration: none !important;
+}
+
+.leaflet-control-zoom {
     display: none;
+}
+
+.leaflet-attribution-flag {
+    display: none !important;
 }
 
 .leaflet-tile-pane {

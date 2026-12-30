@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}HDJ80 Shack - Project - HB9HCR{% endblock %}
+
+{% block body %}
+<div class="card" id="project">
+    {{ include('partials/card/header.html.twig', { category: 'Project // HDJ80 Shack'}) }}
+    <div class="card-body">
+        <h2>HDJ80 Shack</h2>
+        <section class="row">
+            <div class="col">
+                <p>
+                </p>
+                <h4>Content</h4>
+                <dl>
+                {% for id,section in content %}
+                    <dt><a href="#{{ id }}">{{ section.dt }}</a></dt>
+                    <dd>{{ section.dd }}</dd>
+                {% endfor %}
+                </dl>
+            </div>
+        </section>
+    </div>
+    {% for id,section in content %}
+        {{ include('projects/' ~ slug ~ '/' ~ id ~ '.html.twig') }}
+    {% endfor %}
+    {{ include('partials/card/footer.html.twig') }}
+</div>
+{% endblock %}

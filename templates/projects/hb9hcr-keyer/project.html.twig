@@ -91,13 +91,13 @@
             <div class="col-12">
                 <p>
                     The power supply stage is fairly straightforward. A front-panel micro switch connects via socket <i>J10</i>
-                    to pull the gate of {{ external(url_wiki ~ '/MOSFET', 'P-Channel MOSFET') }} <i>Q10</i> (DMP3099L-7) to ground, 
+                    to pull the gate of {{ external(url_wiki ~ '/MOSFET', 'P-Channel MOSFET') }} <i>Q10</i> to ground, 
                     acting as a high-side power switch while also providing reverse-polarity protection.
                 </p>
             </div>
             <div class="col-12 col-md-4">
                 <p>
-                    From there, an {{ external(url_wiki ~ '/78xx', 'LM7809 Linear Regulator') }} steps the input down to a 
+                    From there, a {{ external(url_wiki ~ '/78xx', 'Linear Regulator') }} steps the input down to a 
                     steady +9V rail to power both the microcontroller and the audio amplifier. 
                     With a typical dropout voltage of about 2V (requiring at least ~11V in), a 4S LiFePO4 battery provides
                     plenty of headroom across almost its entire discharge curve. 
@@ -110,7 +110,7 @@
             </div>
             <div class="col-12">
                 <p>
-                    Finally, <i>C10</i> (330nF), <i>C11</i> (47µF), and <i>C12</i> (100nF) handle decoupling and smooth out
+                    Finally, <i>C10</i>, <i>C11</i>, and <i>C12</i> handle decoupling and smooth out
                     voltage spikes before and after the regulator.
                 </p>
             </div>
@@ -152,7 +152,7 @@
                     <strong>Idle state:</strong> Pull-up resistors (<i>R31</i>, <i>R33</i>, <i>R35</i>) keep the lines resting at +3.3V (<i>HIGH</i>).
                 </p>
                 <p>
-                    <strong>Debouncing:</strong> 10kΩ resistors (<i>R30</i>, <i>R32</i>, <i>R34</i>) paired with 100nF capacitors 
+                    <strong>Debouncing:</strong> 10kΩ resistors (<i>R30</i>, <i>R32</i>, <i>R34</i>) paired with capacitors 
                     (<i>C30</i>, <i>C31</i>, <i>C32</i>) smooth out noisy mechanical switch bounces.
                 </p>
                 <p>

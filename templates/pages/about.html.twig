@@ -24,7 +24,7 @@
                     Since then a lot of <a href="{{ internal(path('app_project_index')) }}">tinkering</a> happened - read on!
                 </p>
             </div>
-            <div class="col-12 col-md-6 col-md-pe-0">
+            <div class="col-12 col-md-6">
                 <figure class="polaroid crt">
                     {{ include('partials/about/herman.html.twig', {onair: onair})}}
                </figure>
@@ -62,7 +62,7 @@
                         <tbody>
                         {% for qso in qsos %}
                             <tr>
-                                <td>{{ qso.qso_date }} {{ qso.time_on|slice(0, 2) ~ ':' ~ qso.time_on|slice(2, 2) }}</td>
+                                <td>{{ qso.qso_date }} <span class="d-none d-lg-inline-block">{{ qso.time_on|slice(0, 2) ~ ':' ~ qso.time_on|slice(2, 2) }}</span></td>
                                 <td>{{ external(url_qrz ~ '/' ~ qso.call, qso.call) }}</td>
                                 <td class="text-end">{{ qso.freq }} MHz</td>
                                 <td class="text-end ps-1">{{ qso.mode }}</td>
@@ -78,7 +78,7 @@
     <div class="card-body" id="shack">
         <h3>Shack</h3>
         <section class="row">
-            <div class="col-12 col-md-6 col-md-ps-0">
+            <div class="col-12 col-md-6">
                 <figure class="polaroid crt">
                     <div>
                         <img src="/image/operator/shack.00.png" alt="Shack">
@@ -86,7 +86,7 @@
                     <figcaption>Shack</figcaption>
                 </figure>
             </div>
-            <div class="col-12 col-md-6 col-md-pe-0">
+            <div class="col-12 col-md-6">
                 <p>
                     My shack? Anywhere under the sky, run­ning up to 120 whiskey. 
                     All out of the custom built rear compartment of my truck &mdash; head over to

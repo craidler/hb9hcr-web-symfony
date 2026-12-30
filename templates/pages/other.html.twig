@@ -28,13 +28,13 @@
         </h3>
         <form method="get" action="{{ path('app_other') }}">
             <section class="row">
-                <div class="col-md-2">
+                <div class="col-md-2 mb-3">
                     <input type="text" name="call" value="{{ filters.call }}" placeholder="Callsign" class="form-control form-control-sm">
                 </div>
-                <div class="col-md-2">
+                <div class="col-md-2 mb-3">
                     <input type="text" name="ref" value="{{ filters.ref }}" placeholder="Reference" class="form-control form-control-sm">
                 </div>
-                <div class="col-md-2">
+                <div class="col-md-2 mb-3">
                     <select name="band" class="form-select form-select-sm">
                         <option value="">All Bands</option>
                         {% for band in bands %}
@@ -42,7 +42,7 @@
                         {% endfor %}
                     </select>
                 </div>
-                <div class="col-md-2">
+                <div class="col-md-2 mb-3">
                     <select name="mode" class="form-select form-select-sm">
                         <option value="">All Modes</option>
                         {% for mode in modes %}
@@ -50,18 +50,18 @@
                         {% endfor %}
                     </select>
                 </div>
-                <div class="col-md-2">
+                <div class="col-md-2 mb-3">
                     <input type="date" name="date_from" value="{{ filters.date_from }}" class="form-control form-control-sm">
                 </div>
-                <div class="col-md-2">
+                <div class="col-md-2 mb-3">
                     <input type="date" name="date_to" value="{{ filters.date_to }}" class="form-control form-control-sm">
                 </div>
             </section>
-            <section class="row justify-content-end my-3">
-                <div class="col-md-2">
+            <section class="row justify-content-end">
+                <div class="col-md-2 mb-3">
                     <a href="{{ path('app_other') }}" class="btn btn-sm btn-outline-primary w-100">Reset</a>
                 </div>
-                <div class="col-md-2">
+                <div class="col-md-2 mb-3">
                     <button type="submit" class="btn btn-sm btn-primary w-100">Filter</button>
                 </div>
             </section>
@@ -71,8 +71,7 @@
                 <thead>
                     <tr>
                         <th>UTC</th>
-                        <th>Call</th>
-                        <th>Band</th>
+                        <th>Callsign</th>
                         <th>Freq</th>
                         <th>Mode</th>
                         <th>RST S/R</th>
@@ -81,16 +80,15 @@
                 <tbody>
                     {% for qso in qsos %}
                         <tr>
-                            <td>{{ qso.qso_date }} {{ qso.time_on|slice(0, 2) }}:{{ qso.time_on|slice(2, 2) }}</td>
+                            <td>{{ qso.qso_date }} <span class="d-none d-lg-inline-block">{{ qso.time_on|slice(0, 2) }}:{{ qso.time_on|slice(2, 2) }}</date></td>
                             <td>{{ qso.call }}</td>
-                            <td>{{ qso.band }}</td>
                             <td>{{ qso.freq ? qso.freq|number_format(4) : '' }}</td>
                             <td>{{ qso.mode }}</td>
                             <td>{{ qso.rst_sent }} / {{ qso.rst_rcvd }}</td>
                         </tr>
                     {% else %}
                         <tr>
-                            <td colspan="6">No QSOs found matching your filters.</td>
+                            <td colspan="5">No QSOs found matching your filters.</td>
                         </tr>
                     {% endfor %}
                 </tbody>
@@ -102,11 +100,11 @@
             <div class="col-12 text-center">
                 <nav>
                     {% if page > 1 %}
-                        <a href="{{ path('app_other', filters|merge({ page: page - 1 })) }}" class="btn btn-sm btn-outline-primary">&laquo;</a>
+                        <a href="{{ path('app_other', filters|merge({ page: page - 1 })) }}#logbook" class="btn btn-sm btn-outline-primary">&laquo;</a>
                     {% endif %}
                     <span>{{ page }} of {{ pages }}</span>
                     {% if page < pages %}
-                        <a href="{{ path('app_other', filters|merge({ page: page + 1 })) }}" class="btn btn-sm btn-outline-primary">&raquo;</a>
+                        <a href="{{ path('app_other', filters|merge({ page: page + 1 })) }}#logbook" class="btn btn-sm btn-outline-primary">&raquo;</a>
                     {% endif %}
                 </nav>
             </div>
@@ -116,13 +114,13 @@
     <div class="card-body" id="mufd-chart">
         <h3>Charts</h3>
         <section class="row">
-            <div class="col-12 col-md-6 ps-md-0">
+            <div class="col-12 col-md-6">
                 <figure class="polaroid">
                     <img src="https://prop.kc2g.com/renders/current/mufd-normal-now.svg?v={{ date().timestamp }}" alt="MUFD Chart">
                     <figcaption>MUFD Chart by prop.kc2g.com</figcaption>
                 </figure>
             </div>
-            <div class="col-12 col-md-6 pe-md-0">
+            <div class="col-12 col-md-6">
                 <figure class="polaroid">
                     <img src="https://prop.kc2g.com/renders/current/fof2-normal-now.svg?v={{ date().timestamp }}" alt="FOF2 Chart">
                     <figcaption>FOF2 Chart by prop.kc2g.com</figcaption>
