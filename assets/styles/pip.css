@@ -1,3 +1,13 @@
+.table-pip td,
+.table-pip th {
+    padding: 0;
+    border: 0;
+    color: var(--theme-color-accent);
+}
+
+.table-pip th {
+    font-weight: 700;
+}
 
 .pip-blocks {
     letter-spacing: 2px;

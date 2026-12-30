@@ -111,26 +111,27 @@
             <span>{{objects}}</span>
             <span>Objects</span>
         </h3>
-        <section class="row">
+        <section>
         {% for location in operation.location %}
-            <div class="col-12 px-md-0">
-                <div class="dossier" id="{{ location.name|lower|replace({' ':'-'}) }}">
-                    <div class="dossier-figure">
-                        <p>{{ location.name }}</p>
-                        <p class="opacity-50 m-0">{{ location.last|u.truncate(10) }}</p>
-                        <p class="opacity-50 m-0">{{ location.extras|join(', ') }}</p>
-                    </div>
-                    <div class="dossier-text">
-                    {% for object in location.objects %}
-                        <p class="m-0">{{ object.reference }} <span class="float-end">CW: {{ object.modes.cw|lpad(2) }} SSB: {{ object.modes.ssb|lpad(2) }}</span></p>
-                    {% endfor %}
-                    </div>
-                    {% set status = 'planned' %}
-                    {% set status = location.last ? 'in progress' : status %}
-                    {% set status = location.completed ? 'complete' : status %}
-                    <div class="dossier-status {{ status|replace({' ':'-'}) }}">
-                        <p>[ {{ status|upper }} ]</p>
-                    </div>
+            {% set status = 'planned' %}
+            {% set status = location.last ? 'in progress' : status %}
+            {% set status = location.completed ? 'complete' : status %}
+            <div class="dossier row my-3 py-2" id="{{ location.name|lower|replace({' ':'-'}) }}">            
+                <div class="col-6 col-md-3">
+                    <p class="m-0">{{ location.name }}</p>
+                    <p class="opacity-50 m-0">{{ location.last|u.truncate(10) }}</p>
+                    <p class="opacity-50 m-0">{{ location.extras|join(', ') }}</p>
+                </div>
+                <div class="col-6 col-md-3 order-md-last">
+                    <p class="text-end status-{{ status|replace({' ':'-'}) }}">[ {{ status|upper }} ]</p>
+                </div>
+                <div class="col-12 col-md-6 mt-3 mt-md-0">
+                {% for object in location.objects %}
+                    <p class="m-0">
+                        <span>{{ object.reference }}</span>
+                        <span class="float-end">CW: {{ object.modes.cw|lpad(2) }} SSB: {{ object.modes.ssb|lpad(2) }}</span>
+                    </p>
+                {% endfor %}
                 </div>
             </div>
         {% endfor %}

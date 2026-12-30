@@ -7,28 +7,26 @@
     {{ include('partials/card-header.html.twig', {category: 'Projects'}) }}
     <div class="card-body">
         <h2>Projects</h2>
-        <section class="row">
+        <section>
         {% for project in projects %}
             {% if project.published ?? true %}
-            <div class="col-12">
-                <a href="{{ internal(path('app_project_item', {slug: project.slug})) }}" class="stealth dossier">
-                    <div>
-                        <figure class="dossier-figure crt">
-                            <div>
-                                <img src="/image/project/{{ project.slug }}/teaser.gif" alt="{{ project.title }}">
-                            </div>
-                        </figure>
-                    </div>
-                    <div class="dossier-text px-0">
-                        <p class="dossier-link">{{ project.title }}</p>
-                        <p>{{ project.teaser }}</p>
-                        <p class="m-0 pip">TAGS: {{ project.tags|join(' ') }}</p>
-                    </div>
-                    <div class="dossier-status {{ project.status|replace({' ':'-'})|lower }}">
-                        <p>[ {{ project.status|upper }} ]</p>
-                    </div>
-                </a>
-            </div>
+            <a href="{{ internal(path('app_project_item', {slug: project.slug})) }}" class="stealth dossier row my-3 py-3">
+                <div class="col-12 col-md-3">
+                    <figure class="crt d-grid mb-3 m-md-0">
+                        <div>
+                            <img src="/image/project/{{ project.slug }}/teaser.gif" alt="{{ project.title }}">
+                        </div>
+                    </figure>
+                </div>
+                <div class="col-12 col-md-9">
+                    <p>
+                        <span class="dossier-link">{{ project.title }}</span>
+                        <span class="float-end status-{{ project.status|replace({' ':'-'})|lower }}">[ {{ project.status|upper }} ]</span>
+                    </p>
+                    <p>{{ project.teaser }}</p>
+                    <p class="m-0">TAGS: {{ project.tags|join(' ') }}</p>
+                </div>
+            </a>
             {% endif %}
         {% endfor %}
         </section>

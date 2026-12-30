@@ -271,7 +271,7 @@ footer p {
 
 .crt img {
     display: block;
-    max-width: 100%;
+    width: 100%;
     filter: grayscale(75%) contrast(1.38) brightness(0.96) sepia(12%);
 }
 
@@ -350,20 +350,13 @@ dd::after {
 
 .dossier {
     background: rgba(255, 255, 255, .05);
-    display: flex;
-    border: 1px solid #555;
-    margin: 1rem 0;
 }
 
 .dossier:hover {
     background: rgba(255, 255, 255, .1);
 }
 
-.dossier>div {
-    padding: 1rem;
-}
-
-.dossier .dossier-link {
+.dossier-link {
     border-bottom: 1px dashed var(--theme-color-accent);
     padding: 2px;
     display: inline-block;
@@ -375,47 +368,16 @@ dd::after {
     color: var(--bs-body-bg);
 }
 
-.dossier-text {
-    flex-grow: 1;
-}
-
-.dossier-text p:last-child {
-    margin: 0;
-}
-
-.dossier-status {
-    text-align: end;
-    white-space: nowrap;
-    width: 240px;
+.status-complete {
     color: var(--theme-color-accent);
 }
 
-.dossier-status.retired,
-.dossier-status.ongoing,
-.dossier-status.planned,
-.dossier-status.in-progress {
+.status-retired,
+.status-ongoing,
+.status-planned,
+.status-in-progress {
     color: #888;
 }
-
-.dossier .dossier-figure {
-    white-space: nowrap;
-    margin: 0;
-}
-
-.dossier .dossier-figure img {
-    border: var(--bs-border-width) solid var(--bs-border-color);
-    height: auto;
-    width: 240px;
-}
-
-.dossier:hover .dossier-figure img {
-    filter: contrast(1.05);
-}
-
-.dossier:hover .dossier-figure div::after {
-    display: none;
-}
-
 
 .radio-photo-wrapper {
     position: relative;
