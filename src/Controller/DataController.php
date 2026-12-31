@@ -1,9 +1,7 @@
 <?php
 namespace App\Controller;
 
-use App\Service\Adif\Exporter;
-use App\Service\Adif\Importer;
-use App\Service\Adif\Stats;
+use App\Service\Adif;
 use App\Service\Bota;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
@@ -22,12 +20,14 @@ final class DataController  extends AbstractController {
     #[Route('/data', name: 'app_data')]
     public function data(
         Bota $bota,
-        Stats $adifStats,
+        Adif $adif,   
     ): Response
     {
+        $adif->initSchema();
+
         return $this->render('pages/data.html.twig', [
             'operations' => $bota->getOperations(),
-            'stats' => $adifStats->getSummary(),
+            'stats' => $adif->getSummary(),
         ]);
     }
 
@@ -45,10 +45,9 @@ final class DataController  extends AbstractController {
     public function export(
         Request $request,
         Connection $adifConnection,
-        Importer $adifImporter,
-        Exporter $adifExporter,
+        Adif $adif,
     ): Response {
-        $adifImporter->initSchema();
+        $adif->initSchema();
 
         $period = $request->query->getString('period', 'day');
         $now = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
@@ -88,7 +87,7 @@ final class DataController  extends AbstractController {
         }
 
         $rows = $qb->executeQuery()->fetchAllAssociative();
-        $adifContent = $adifExporter->export($rows);
+        $adifContent = $$adif->export($rows);
         $filename = sprintf('logbook_%s_%s.adi', $period, $now->format('Ymd'));
 
         $response = new Response($adifContent);
@@ -104,7 +103,7 @@ final class DataController  extends AbstractController {
     #[Route('/data/import', name: 'app_data_import', methods: ['POST'])]
     public function import(
         Request $request, 
-        Importer $adifImporter,
+        Adif $adif,
     ): Response {
         if (!$this->isCsrfTokenValid('adif_import', $request->getPayload()->getString('_token'))) {
             $this->addFlash('error', 'Invalid CSRF token.');
@@ -126,7 +125,7 @@ final class DataController  extends AbstractController {
         }
 
         try {
-            $count = $adifImporter->importFile($file->getPathname());
+            $count = $adif->importFile($file->getPathname());
             $this->addFlash('success', sprintf('Processed %d QSO from: "%s".', $count, $file->getClientOriginalName()));
         } catch (\Throwable $e) {
             $this->addFlash('error', sprintf('Import failed: %s', $e->getMessage()));
@@ -139,6 +138,7 @@ final class DataController  extends AbstractController {
     public function upload(
         Request $request,
         Connection $adifConnection,
+        Adif $adif,
         Bota $bota,
     ): Response {
         if (!$this->isCsrfTokenValid('bota_upload', (string) $request->request->get('_token'))) {
@@ -151,13 +151,15 @@ final class DataController  extends AbstractController {
             default     => (new \DateTimeImmutable('today', new \DateTimeZone('UTC')))->format('Y-m-d'),
         };
 
+        $adif->initSchema();
+
         $rows = $adifConnection->fetchAllAssociative(
-            'SELECT * FROM qsos WHERE qso_date = :date AND (my_sig_info IS NOT NULL OR my_sig IS NOT NULL) ORDER BY time_on ASC',
+            'SELECT * FROM qsos WHERE qso_date = :date AND uploaded_at IS NULL AND (my_sig_info IS NOT NULL OR my_sig IS NOT NULL) ORDER BY time_on ASC',
             ['date' => $targetDate]
         );
 
         if ($rows === []) {
-            $this->addFlash('warning', sprintf('No BOTA QSOs found for %s.', $targetDate));
+            $this->addFlash('warning', sprintf('No new BOTA QSOs found for %s.', $targetDate));
             return $this->redirectToRoute('app_data');
         }
 

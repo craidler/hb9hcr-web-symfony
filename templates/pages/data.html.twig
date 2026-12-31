@@ -35,18 +35,7 @@
         <h3>ADIF</h3>
         <section class="row">
             <div class="col-12">
-                <dl>
-                    <dt>QSOs:</dt>
-                    <dd>{{ stats.totals.total_qsos ?? 0 }}</dd>
-                    <dt>Callsigns:</dt>
-                    <dd>{{ stats.totals.unique_calls ?? 0 }}</dd>
-                    <dt>DXCC:</dt>
-                    <dd>{{ stats.totals.dxcc_entities ?? 0 }}</dd>
-                    {% if stats.totals.first_qso_date %}
-                        <dt>Span:</dt>
-                        <dd>{{ stats.totals.first_qso_date }} &ndash; {{ stats.totals.last_qso_date }}</dd>
-                    {% endif %}
-                </dl>
+                {{ include('partials/data/stats.html.twig') }}
             </div>
             <div class="col-12">
                 <h4>Export</h4>

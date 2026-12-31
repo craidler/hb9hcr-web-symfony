@@ -2,9 +2,8 @@
 
 namespace App\Controller;
 
-use App\Service\Adif\Importer;
-use App\Service\SpaceWeather;
-use App\Service\Codan9350PropagationCalculator;
+use App\Service\Adif;
+use App\Service\Propagation;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -19,9 +18,14 @@ final class OtherController extends AbstractController
     private const PER_PAGE = 10;
 
     #[Route('/other', name: 'app_other', methods: ['GET'])]
-    public function index(Request $request, Connection $adifConnection, Importer $adifImporter, SpaceWeather $spaceWeather, Codan9350PropagationCalculator $codanCalculator): Response
+    public function index(
+        Request $request, 
+        Connection $adifConnection,
+        Adif $adif, 
+        Propagation $propagation,
+    ): Response
     {
-        $adifImporter->initSchema();
+        $adif->initSchema();
 
         $filters = [
             'call' => trim((string) $request->query->get('call', '')),
@@ -95,8 +99,8 @@ final class OtherController extends AbstractController
         $modes = $adifConnection->fetchFirstColumn('SELECT DISTINCT mode FROM qsos WHERE mode IS NOT NULL ORDER BY mode');
 
         return $this->render('pages/other.html.twig', [
-            'spaceweather' => $spaceWeather->getHamPropagationSummary(),
-            'codan' => $codanCalculator->calculateMobilePropagation(
+            'spaceweather' => $propagation->getHamPropagationSummary(),
+            'codan' => $propagation->calculateMobilePropagation(
                 txWatts: 100.0,
                 takeoffAngleDeg: 20.0,
                 hasNvisKit: false

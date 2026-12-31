@@ -3,7 +3,8 @@
 namespace App\Service;
 
 use Exception;
-use App\Service\Adif\Importer;
+use App\Service\Adif;
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
@@ -21,6 +22,7 @@ use Symfony\Contracts\Service\ResetInterface;
 class Bota implements ResetInterface
 {
     private const CW_QSOS_COMPLETE = 25;
+    private ?array $bunkerIndex = null;
 
     public function __construct(
         #[Target('wwbota.api.client')]
@@ -32,10 +34,11 @@ class Bota implements ResetInterface
         private string $wwbotaUsername,
         private string $wwbotaPassword,
         private Connection $adifConnection,
-        private Importer $adifImporter,
+        private Adif $adif,
+        private TagAwareCacheInterface $appTaggedCache,
     ) {}
 
-        #[AsCommand('bota:render', description: 'Renders map screenshots for /bota and all operations via Playwright')]
+    #[AsCommand('bota:render', description: 'Renders map screenshots for /bota and all operations via Playwright')]
     public function render(
         SymfonyStyle $io,
         #[Option(description: 'Base URL of the running application')]
@@ -93,7 +96,7 @@ class Bota implements ResetInterface
     #[AsCommand('bota:warmup', description: 'Warms up the operations with QSOs added during the last hour')]
     public function warmup(SymfonyStyle $io): int
     {
-        $this->adifImporter->initSchema();
+        $this->adif->initSchema();
 
         $rows = $this->adifConnection->fetchAllAssociative(
             "SELECT my_sig, my_sig_info FROM qsos WHERE created_at >= datetime('now', '-1 hour')"
@@ -161,7 +164,7 @@ class Bota implements ResetInterface
      */
     public function getActivations(int $limit = 5): array
     {
-        $this->adifImporter->initSchema();
+        $this->adif->initSchema();
 
         $rows = $this->adifConnection->createQueryBuilder()
             ->select('qso_date', 'time_on', 'qslmsg', 'my_sig_info')
@@ -478,7 +481,8 @@ class Bota implements ResetInterface
 
     public function uploadLogs(array $rows): int
     {
-        $logs = [];
+        $logs = [];        
+        $uploaded = [];
 
         foreach ($rows as $row) {
             $extra = !empty($row['extra_tags'])
@@ -498,6 +502,7 @@ class Bota implements ResetInterface
             }
 
             $formattedTime = $dateTime->format('Y-m-d\TH:i:s\Z');
+            $before = count($logs);
 
             // 1. Own activation references (check MY_SIG_INFO first, fallback to MY_SIG)
             $myRefsRaw = ($row['my_sig_info'] ?? '') !== '' ? $row['my_sig_info'] : ($row['my_sig'] ?? '');
@@ -533,6 +538,11 @@ class Bota implements ResetInterface
                     ];
                 }
             }
+
+            // Only QSOs which are part of the upload get marked afterwards
+            if (count($logs) > $before) {
+                $uploaded[] = (int) $row['id'];
+            }
         }
 
         if ($logs === []) {
@@ -547,6 +557,15 @@ class Bota implements ResetInterface
         if (!in_array($response->getStatusCode(), [200, 201], true)) {
             throw new Exception('WWBOTA upload failed: ' . $response->getContent(false));
         }
+
+        $this->adifConnection->executeStatement(
+            "UPDATE qsos SET uploaded_at = datetime('now') WHERE id IN (:ids)",
+            ['ids' => $uploaded],
+            ['ids' => ArrayParameterType::INTEGER],
+        );
+        
+        // The stats show the upload status
+        $this->appTaggedCache->invalidateTags(['logbook']);
 
         return count($logs);
     }

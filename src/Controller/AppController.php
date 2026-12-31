@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use App\Service\Adif\Importer;
+use App\Service\Adif;
 use App\Service\Bota;
 use Doctrine\DBAL\Connection;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -26,28 +26,16 @@ final class AppController extends AbstractController
     #[Route('/', name: 'app_index')]
     public function index(
         Bota $bota,
-        Connection $adifConnection,
-        Importer $adifImporter,
+        Adif $adif,
     ): Response
     {
-        $adifImporter->initSchema();
-
-        $latestQsos = $adifConnection->createQueryBuilder()
-            ->select('*')
-            ->from('qsos')
-            ->orderBy('qso_date', 'DESC')
-            ->addOrderBy('time_on', 'DESC')
-            ->setMaxResults(10)
-            ->executeQuery()
-            ->fetchAllAssociative();
-
         $spots = $bota->getSpots(function ($spot) {
             return 'live' == strtolower($spot->type) && 'hb9hcr' == strtolower($spot->call);
         });
 
         return $this->render('pages/about.html.twig', [
             'onair' => count($spots) ? array_shift($spots) : false,
-            'qsos' => $latestQsos,
+            'qsos' => $adif->getLatestQsos(),
         ]);
     }
 

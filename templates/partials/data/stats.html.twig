@@ -1,0 +1,46 @@
+{% set total = stats.totals.total_qsos ?? 0 %}
+{% set bota = stats.totals.bota_qsos ?? 0 %}
+{% set uploaded = stats.totals.uploaded_qsos ?? 0 %}
+{% set pending = bota - uploaded %}
+
+{# 20-block bar: solid = uploaded, partial = pending, empty = no BOTA QSOs at all #}
+{% set width = 20 %}
+{% set solid = uploaded ? max(1, (uploaded / bota * width)|round(0, 'floor')) : 0 %}
+{% set dimmed = bota ? width - solid : 0 %}
+{% set percent = bota ? (uploaded / bota * 100)|round(0, 'floor') : 0 %}
+
+<div class="emplace pip h-100 d-flex flex-column justify-content-between">
+    <table class="w-100 text-start">
+        <tbody>
+            <tr>
+                <td><strong>QSOS</strong></td>
+                <td class="text-end">{{ total|number }}</td>
+            </tr>
+            <tr>
+                <td><strong>BOTA QSOS</strong></td>
+                <td class="text-end">{{ bota|number }}</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="my-2">
+        <span class="pip-blocks">
+            {%- for i in 1..width -%}
+                <span class="{{ i <= solid ? '' : (i <= solid + dimmed ? 'partial' : 'empty') }}">█</span>
+            {%- endfor -%}
+        </span>
+        {{ percent }}%
+    </div>
+    <table class="w-100 text-start">
+        <tbody>
+            <tr>
+                <td><span class="pip-blocks">█</span> Uploaded</td>
+                <td class="text-end">{{ uploaded|number }}</td>
+            </tr>
+            <tr>
+                <td><span class="pip-blocks"><span class="partial">█</span></span> Pending</td>
+                <td class="text-end">{{ pending|number }}</td>
+            </tr>
+        </tbody>
+    </table>
+    <div>[{{ stats.totals.last_qso_date ?? null ? 'LAST QSO ' ~ stats.totals.last_qso_date : 'NO DATA' }}] EOF <span class="cursor">█</span></div>
+</div>
