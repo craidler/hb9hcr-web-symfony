@@ -2,8 +2,6 @@
 
 {% block title %}Bunkers On The Air - HB9HCR{% endblock %}
 
-{% set ranks = ['bronze', 'silver', 'gold', 'platinum', 'diamond', 'master', 'master_ii', 'master_iii'] %}
-
 {% block body %}
 <div class="card" id="program">
     {{ include('partials/card/header.html.twig', { category: 'Program'}) }}
@@ -18,7 +16,7 @@
                     Doing so, I learn a lot about geography and history of the region I live in.
                 </p>
                 <p>
-                    A few years serving the {{external('https://www.armee.ch', 'Swiss Armed Forces')}} as a 
+                    A few years serving the {{external(url_wiki ~ '/Swiss_Armed_Forces', 'Swiss Armed Forces')}} as a 
                     {{external(url_wiki ~ '/Combat_engineer', 'Combat Engineer')}} 
                     {{external(url_wiki ~ '/Sergeant', 'Sergeant')}} with a specialisation in demolition,
                     initially with the {{external(url_wiki ~ '/Artillery', 'Artillery')}} troops' 

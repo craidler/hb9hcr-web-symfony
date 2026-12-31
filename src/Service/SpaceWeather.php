@@ -18,8 +18,7 @@ class SpaceWeather
         private readonly CacheItemPoolInterface $cachePool,
         private readonly LoggerInterface $logger,
     ) {}
-
-    public function fetchEndpoint(string $filename): array
+    public function fetchEndpoint(string $filename, bool $forceRefresh = false): array
     {
         $sanitized = preg_replace('/[^a-zA-Z0-9_]/', '_', $filename);
         $freshKey = 'noaa_swpc_fresh_' . $sanitized;
@@ -27,7 +26,7 @@ class SpaceWeather
 
         $freshItem = $this->cachePool->getItem($freshKey);
 
-        if ($freshItem->isHit()) {
+        if (!$forceRefresh && $freshItem->isHit()) {
             return $freshItem->get();
         }
 
@@ -66,7 +65,7 @@ class SpaceWeather
     }
 
     /**
-     * Warms the cache for core ham radio propagation endpoints.
+     * Warms the cache for all space weather endpoints.
      * Returns a map of endpoint => success boolean.
      */
     public function warmCache(): array
@@ -85,6 +84,9 @@ class SpaceWeather
             'predicted_monthly_sunspot_number.json',
             'edited_events.json',
             'electron_fluence_forecast.json',
+            'enlil_time_series.json',
+            'icao-space-weather-advisories.json',
+            'ovation_aurora_latest.json',
         ];
 
         $results = [];

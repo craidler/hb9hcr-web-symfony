@@ -1,52 +1,52 @@
 <div class="card-body" id="operations">
-        <h3>
-            <span>{{ quantity ?? '' }}</span>
-            <span>{{ title ?? 'Operations' }}</span>
-        </h3>
-        <section class="row">
-            <div class="col-12 {{ intro ?? 'd-none' }}">
-                <p>
-                    Organised into {{ operations|length }} smaller operations, each a grouping of nearby objects
-                    that can be activated together in sets.
-                </p>
-            </div>
-            <div class="col-12 col-md-6">
-                <dl class="ms-0">
-                {% for operation in operations %}
-                {% if loop.index is odd %}
-                    <dt>
-                        <a href="{{ internal(path('app_bota_operation', {slug: operation.slug})) }}">{{operation.name|replace({'Artilleriestellung':'','Sperrstelle':''})}}</a>
-                    </dt>
-                    <dd>
-                        {% set objects_contained = 0 %}
-                        {% for location in operation.location %}
-                            {% set objects_contained = objects_contained + location[2]|length %}
-                        {% endfor %}
-                        <span>{{ objects_contained }} {{singular('objects', objects_contained)}}</span>
-                        <span class="d-none d-md-inline-block">{{ operation.location|length }} {{singular('locations', operation.location|length)}}</span>
-                    </dd>
-                {% endif %}
-                {% endfor %}
-                </dl>
-            </div>
-            <div class="col-12 col-md-6">
-                <dl class="ms-0">
-                {% for operation in operations %}
-                {% if loop.index is even %}
-                    <dt>
-                        <a href="{{ internal(path('app_bota_operation', {slug: operation.slug})) }}">{{operation.name|replace({'Artilleriestellung':'','Sperrstelle':''})}}</a>
-                    </dt>
-                    <dd>
-                        {% set objects_contained = 0 %}
-                        {% for location in operation.location %}
-                            {% set objects_contained = objects_contained + location[2]|length %}
-                        {% endfor %}
-                        <span>{{ objects_contained }} {{singular('objects', objects_contained)}}</span>
-                        <span class="d-none d-md-inline-block">{{ operation.location|length }} {{singular('locations', operation.location|length)}}</span>
-                    </dd>
-                {% endif %}
-                {% endfor %}
-                </dl>
-            </div>
-        </section>
-    </div>
+    <h3>
+        <span>{{ quantity ?? '' }}</span>
+        <span>{{ title ?? 'Operations' }}</span>
+    </h3>
+    <section class="row">
+        <div class="col-12 {{ intro ?? 'd-none' }}">
+            <p>
+                Organised into {{ operations|length }} smaller operations, each a grouping of nearby objects
+                that can be activated together in sets.
+            </p>
+        </div>
+        <div class="col-12 col-md-6">
+            <dl class="ms-0">
+            {% for operation in operations %}
+            {% if loop.index is odd %}
+                <dt>
+                    <a href="{{ internal(path('app_bota_operation', {slug: operation.slug})) }}">{{operation.name|replace({'Artilleriestellung':'','Sperrstelle':''})}}</a>
+                </dt>
+                <dd>
+                    {% set objects_contained = 0 %}
+                    {% for location in operation.location %}
+                        {% set objects_contained = objects_contained + location[2]|length %}
+                    {% endfor %}
+                    <span>{{ objects_contained }} {{singular('objects', objects_contained)}}</span>
+                    <span class="d-none d-md-inline-block">{{ operation.location|length }} {{singular('locations', operation.location|length)}}</span>
+                </dd>
+            {% endif %}
+            {% endfor %}
+            </dl>
+        </div>
+        <div class="col-12 col-md-6">
+            <dl class="ms-0">
+            {% for operation in operations %}
+            {% if loop.index is even %}
+                <dt>
+                    <a href="{{ internal(path('app_bota_operation', {slug: operation.slug})) }}">{{operation.name|replace({'Artilleriestellung':'','Sperrstelle':''})}}</a>
+                </dt>
+                <dd>
+                    {% set objects_contained = 0 %}
+                    {% for location in operation.location %}
+                        {% set objects_contained = objects_contained + location[2]|length %}
+                    {% endfor %}
+                    <span>{{ objects_contained }} {{singular('objects', objects_contained)}}</span>
+                    <span class="d-none d-md-inline-block">{{ operation.location|length }} {{singular('locations', operation.location|length)}}</span>
+                </dd>
+            {% endif %}
+            {% endfor %}
+            </dl>
+        </div>
+    </section>
+</div>

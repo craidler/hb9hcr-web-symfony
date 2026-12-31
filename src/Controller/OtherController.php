@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Service\Adif\Importer;
 use App\Service\SpaceWeather;
+use App\Service\Codan9350PropagationCalculator;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -18,7 +19,7 @@ final class OtherController extends AbstractController
     private const PER_PAGE = 10;
 
     #[Route('/other', name: 'app_other', methods: ['GET'])]
-    public function index(Request $request, Connection $adifConnection, Importer $adifImporter, SpaceWeather $spaceWeather): Response
+    public function index(Request $request, Connection $adifConnection, Importer $adifImporter, SpaceWeather $spaceWeather, Codan9350PropagationCalculator $codanCalculator): Response
     {
         $adifImporter->initSchema();
 
@@ -95,6 +96,11 @@ final class OtherController extends AbstractController
 
         return $this->render('pages/other.html.twig', [
             'spaceweather' => $spaceWeather->getHamPropagationSummary(),
+            'codan' => $codanCalculator->calculateMobilePropagation(
+                txWatts: 100.0,
+                takeoffAngleDeg: 20.0,
+                hasNvisKit: false
+            ),
             'qsos' => $qsos,
             'filters' => $filters,
             'bands' => $bands,

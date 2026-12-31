@@ -1,0 +1,140 @@
+{% set iono = codan.ionosphere ?? {} %}
+{% set ant = codan.antenna ?? {} %}
+{% set bands = codan.bands ?? {} %}
+
+{% set fof2 = iono.fof2_mhz ?? 0 %}
+{% set muf = iono.muf_3000_mhz ?? 0 %}
+{% set luf = iono.luf_mhz ?? 0 %}
+{% set max_hop = iono.max_single_hop_km ?? 0 %}
+{% set f2_height = iono.f2_height_km ?? 0 %}
+
+{# 20-block bar scaling MUF across 3 MHz to 32 MHz HF window #}
+{% set width = 20 %}
+{% set muf_min = 3.0 %}
+{% set muf_max = 32.0 %}
+{% set muf_clamped = min(max(muf - muf_min, 0), muf_max - muf_min) %}
+{% set muf_pct = muf > 0 ? (muf_clamped / (muf_max - muf_min) * 100)|round(0, 'floor') : 0 %}
+
+{# Partial blocks represent D-layer absorption (LUF); solid blocks represent usable MUF window #}
+{% set partial_blocks = luf > muf_min ? min(width, max(1, ((luf - muf_min) / (muf_max - muf_min) * width)|round(0, 'floor'))) : 0 %}
+{% set total_active = muf > 0 ? max(1, (muf_clamped / (muf_max - muf_min) * width)|round(0, 'floor')) : 0 %}
+{% set solid_blocks = max(0, total_active - partial_blocks) %}
+
+<div class="card-body" id="codan9350">
+    <h3>Codan 9350 Propagation</h3>
+    <section class="row">
+        {# Left Card: Ionospheric Geometry & Antenna Telemetry #}
+        <div class="col-12 col-md-6">
+            <div class="emplace pip h-100 d-flex flex-column justify-content-between">
+                <table class="w-100 text-start">
+                    <tbody>
+                        <tr>
+                            <td><strong>CRITICAL FREQ (foF2)</strong></td>
+                            <td class="text-end">{{ fof2 > 0 ? fof2 ~ ' MHz' : 'N/A' }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MUF (3000 KM)</strong></td>
+                            <td class="text-end">{{ muf > 0 ? muf ~ ' MHz' : 'N/A' }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ABSORPTION FLOOR (LUF)</strong></td>
+                            <td class="text-end">{{ luf > 0 ? luf ~ ' MHz' : 'N/A' }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>1-HOP REACH ({{ ant.peak_lobe_deg ?? 20 }}°)</strong></td>
+                            <td class="text-end">{{ max_hop > 0 ? max_hop|round ~ ' km' : 'N/A' }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="my-2">
+                    <span class="pip-blocks">
+                        {%- for i in 1..width -%}
+                            {%- if i <= partial_blocks -%}
+                                <span class="partial">█</span>
+                            {%- elseif i <= partial_blocks + solid_blocks -%}
+                                <span>█</span>
+                            {%- else -%}
+                                <span class="empty">█</span>
+                            {%- endif -%}
+                        {%- endfor -%}
+                    </span>
+                    {{ muf_pct }}%
+                </div>
+
+                <table class="w-100 text-start">
+                    <tbody>
+                        <tr>
+                            <td><span class="pip-blocks">█</span> Open Skywave Window</td>
+                            <td class="text-end">{{ luf }}–{{ muf }} MHz</td>
+                        </tr>
+                        <tr>
+                            <td><span class="pip-blocks"><span class="partial">█</span></span> D-Layer Absorption</td>
+                            <td class="text-end">&lt; {{ luf }} MHz</td>
+                        </tr>
+                        <tr>
+                            <td><span class="pip-blocks"><span class="empty">█</span></span> TX / NVIS Whip</td>
+                            <td class="text-end">{{ ant.tx_power_w ?? 100 }}W / {{ ant.nvis_kit_deployed ? 'ON' : 'OFF' }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div>
+                    [F2 {{ f2_height|round }}KM · {{ ant.model ?? 'CODAN 9350' }}] EOF <span class="cursor">█</span>
+                </div>
+            </div>
+        </div>
+
+                {# Right Card: Per-Band ERP, Skip Distance & Status #}
+        {% set status_map = {
+            'open_single_hop_dx': '1-HOP DX',
+            'open_multihop_dx': '2-HOP DX',
+            'open_nvis': 'NVIS',
+            'open_regional_overhead_null': 'NULL <280K',
+            'marginal_d_layer_absorption': 'ABSORBED',
+            'weak_high_absorption': 'ABSORBED',
+            'unusable_coil_loss_and_absorption': 'LOW ERP',
+            'closed_above_muf': 'CLOSED',
+            'closed_escape': 'CLOSED'
+        } %}
+
+        <div class="col-12 col-md-6">
+            <div class="emplace pip h-100 d-flex flex-column justify-content-between">
+                <table class="w-100 text-start">
+                    <thead>
+                        <tr>
+                            <th>BAND</th>
+                            <th class="text-end">ERP</th>
+                            <th class="text-end">SKIP</th>
+                            <th class="text-end">STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for band_name, info in bands %}
+                            <tr>
+                                <td><strong>{{ band_name|upper }}</strong></td>
+                                <td class="text-end">{{ info.erp_w is defined ? info.erp_w|round(1) ~ 'W' : '-' }}</td>
+                                <td class="text-end">
+                                    {% if info.skip_distance_km is not null %}
+                                        {{ info.skip_distance_km|round }} km
+                                    {% else %}
+                                        ---
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">{{ status_map[info.status ?? ''] ?? 'N/A' }}</td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center">NO PROPAGATION DATA</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div>
+                    [{{ summary.kp.time_tag ? summary.kp.time_tag|date('Y-m-d H:i', 'UTC') ~ ' UTC' : 'NO DATA' }}] EOF <span class="cursor">█</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
