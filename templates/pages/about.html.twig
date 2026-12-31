@@ -8,7 +8,7 @@
     <div class="card-body" id="welcome">
         <h2>Welcome to HB9HCR</h2>
         <section class="row">
-            <div class="col-12 col-md-6">
+            <div class="col-12 col-md-6 d-flex flex-column justify-content-between"">
                 <p>Chris here — a 1980 Swiss radio amateur, active on HF mainly playing <a href="{{ internal(path('app_bota_index')) }}">BOTA</a>.</p>
                 <p>
                     Three months of self-study, zero electronics background, and one 
@@ -32,23 +32,7 @@
         </section>
         <section class="row">
             <div class="col-12 col-md-6">
-                <h4>Content</h4>
-                <dl>
-                    <dt><a href="{{ internal(path('app_project_index')) }}">Projects</a></dt>
-                    <dd>might be of interest</dd>
-                    <dt><a href="{{ internal(path('app_other')) ~ '#logbook' }}">Logbook</a></dt>
-                    <dd>of QSOs</dd>
-                    <dt><a href="#shack">Shack</a></dt>
-                    <dd>is where I operate from</dd>
-                </dl>
-                <h4>Publications</h4>
-                <dl>
-                    <dt><a href="/download/HBradio_26-06.pdf" download>HBradio 6/2026</a></dt>
-                    <dd>about my BOTA experience</dd>
-                </dl>
-            </div>
-            <div class="col-12 col-md-6">
-                <h4>Latest QSOs</h4>
+                <h4>Latest QSOs&nbsp;<span class="opacity-50">PRIYOM!</span></h4>
                 <div class="emplace pip">
                     <table class="table table-pip w-100">
                         <thead>
@@ -73,10 +57,26 @@
                     <div class="mt-3">EOF <span class="cursor">&#9608;</span></div>                
                 </div>
             </div>
+            <div class="col-12 col-md-6">
+                <h4>Content</h4>
+                <dl>
+                    <dt><a href="{{ internal(path('app_project_index')) }}">Projects</a></dt>
+                    <dd>might be of interest</dd>
+                    <dt><a href="{{ internal(path('app_other')) ~ '#logbook' }}">Logbook</a></dt>
+                    <dd>of QSOs</dd>
+                    <dt><a href="#shack">Shack</a></dt>
+                    <dd>is where I operate from</dd>
+                </dl>
+                <h4>Publications</h4>
+                <dl>
+                    <dt><a href="/download/HBradio_26-06.pdf" download>HBradio 6/2026</a></dt>
+                    <dd>about my BOTA experience</dd>
+                </dl>
+            </div>
         </section>
     </div>
     <div class="card-body" id="shack">
-        <h3>Shack</h3>
+        <h3>Shack&nbsp;<span class="opacity-50">prOn</span></h3>
         <section class="row">
             <div class="col-12 col-md-6">
                 <figure class="polaroid crt">

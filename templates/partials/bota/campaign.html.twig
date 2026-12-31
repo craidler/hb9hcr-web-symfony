@@ -14,7 +14,7 @@
                 {{ objects_planned|number }} to form my campaign.
             </p>
         </div>
-        <div class="col-12 px-md-0">
+        <div class="col-12">
         {% if 'qrz' != app_globals.mode %}
             <figure class="polaroid map" data-controller="map" data-map-source-value="#map-campaign-data" data-info=".map-info">
                 <div class="canvas" style="width:100%;height:550px" data-screenshot="campaign.png"></div>
@@ -60,7 +60,7 @@
         {# at least one block as soon as there is something to show #}
         {% set solid = objects.complete ? max(1, (objects.complete / total * width)|round(0, 'floor')) : 0 %}
         {% set dimmed = objects.inprogress ? max(1, (objects.inprogress / total * width)|round(0, 'floor')) : 0 %}
-        <div class="col-12 col-md-6 ps-md-0">
+        <div class="col-12 col-md-6">
             <div class="emplace pip h-100 d-flex flex-column justify-content-between">
                 <table class="w-100 text-start">
                     <tbody>
@@ -105,7 +105,7 @@
                 <div>EOF <span class="cursor">&#9608;</span></div>
             </div>
         </div>
-        <div class="col-12 col-md-6 pe-md-0">
+        <div class="col-12 col-md-6">
             <div class="emplace pip h-100 d-flex flex-column justify-content-between">
                 <table class="w-100 text-start">
                     <thead>

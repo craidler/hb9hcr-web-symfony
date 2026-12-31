@@ -1,0 +1,160 @@
+{% set sfi = summary.sfi.flux ?? 0 %}
+{% set kp = summary.kp.kp_index ?? 0 %}
+{% set est_kp = summary.kp.estimated_kp ?? kp %}
+{% set m_prob = summary.probabilities.m_class_1_day ?? 0 %}
+{% set x_prob = summary.probabilities.x_class_1_day ?? 0 %}
+
+{% set kp_time = summary.kp.time_tag ?? null %}
+{% set sfi_time = summary.sfi.time_tag ?? null %}
+
+{# Calculate SFI percentage across a 60–250 SFU ham scale for the 20-block bar #}
+{% set sfi_pct = sfi > 0 ? (((sfi - 60) / 190) * 100)|round : 0 %}
+{% set sfi_pct = sfi_pct < 0 ? 0 : (sfi_pct > 100 ? 100 : sfi_pct) %}
+{% set active_blocks = ((sfi_pct / 100) * 20)|round %}
+
+{# Band condition helper logic based on SFI & KP #}
+{% set storm = kp >= 5 %}
+{% set unsettled = kp >= 4 %}
+
+{% set bands = [
+    {
+        name: '80M - 40M (NIGHT/NVIS)',
+        day: storm ? 'POOR' : 'FAIR',
+        night: storm ? 'FAIR' : 'GOOD',
+        warn: storm
+    },
+    {
+        name: '30M - 20M (DX WORKHORSE)',
+        day: storm ? 'POOR' : (sfi >= 90 ? 'GOOD' : 'FAIR'),
+        night: storm ? 'POOR' : (sfi >= 110 ? 'GOOD' : 'FAIR'),
+        warn: storm
+    },
+    {
+        name: '17M - 15M (MID DX)',
+        day: storm ? 'POOR' : (sfi >= 115 ? 'GOOD' : (sfi >= 95 ? 'FAIR' : 'POOR')),
+        night: sfi >= 140 and not unsettled ? 'FAIR' : 'POOR',
+        warn: storm or sfi < 95
+    },
+    {
+        name: '12M - 10M (UPPER HF)',
+        day: storm ? 'CLOSED' : (sfi >= 140 ? 'GOOD' : (sfi >= 110 ? 'FAIR' : 'POOR')),
+        night: 'CLOSED',
+        warn: true
+    }
+] %}
+<div class="card-body" id="spaceweather">
+    <h3>Space Weather</h3>
+    <section class="row">
+    {% set sfi = summary.sfi.flux ?? 0 %}
+    {% set kp = summary.kp.kp_index ?? 0 %}
+    {% set est_kp = summary.kp.estimated_kp ?? kp %}
+    {% set m_prob = summary.probabilities.m_class_1_day ?? 0 %}
+    {% set x_prob = summary.probabilities.x_class_1_day ?? 0 %}
+
+    {# 20-block bar calculation matching your exact solid / partial / empty logic #}
+    {% set width = 20 %}
+    {% set sfi_min = 60 %}
+    {% set sfi_max = 250 %}
+    {% set sfi_clamped = min(max(sfi - sfi_min, 0), sfi_max - sfi_min) %}
+    {% set sfi_pct = sfi > 0 ? (sfi_clamped / (sfi_max - sfi_min) * 100)|round(0, 'floor') : 0 %}
+
+    {% set solid = sfi > 0 ? max(1, (sfi_clamped / (sfi_max - sfi_min) * width)|round(0, 'floor')) : 0 %}
+    {# Show geomagnetic disturbance (KP) as dimmed/partial blocks right after solid SFI blocks #}
+    {% set dimmed = kp > 0 ? min(width - solid, max(1, (kp / 9 * 6)|round(0, 'floor'))) : 0 %}
+
+    <div class="col-12 col-md-6">
+        <div class="emplace pip h-100 d-flex flex-column justify-content-between">
+            <table class="w-100 text-start">
+                <tbody>
+                    <tr>
+                        <td><strong>SOLAR FLUX (SFI)</strong></td>
+                        <td class="text-end">{{ sfi > 0 ? sfi ~ ' SFU' : 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PLANETARY K-INDEX</strong></td>
+                        <td class="text-end">{{ summary.kp.kp ?? kp }}/9</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FLARE PROB (M / X)</strong></td>
+                        <td class="text-end">{{ m_prob }}% / {{ x_prob }}%</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="my-2">
+                <span class="pip-blocks">
+                    {%- for i in 1..width -%}
+                        <span class="{{ i <= solid ? '' : (i <= solid + dimmed ? 'partial' : 'empty') }}">█</span>
+                    {%- endfor -%}
+                </span>
+                {{ sfi_pct }}%
+            </div>
+            <table class="w-100 text-start">
+                <tbody>
+                    <tr>
+                        <td><span class="pip-blocks">█</span> Solar Flux Index</td>
+                        <td class="text-end">{{ sfi }}</td>
+                    </tr>
+                    <tr>
+                        <td><span class="pip-blocks"><span class="partial">█</span></span> Planetary Kp</td>
+                        <td class="text-end">{{ kp }}</td>
+                    </tr>
+                    <tr>
+                        <td><span class="pip-blocks"><span class="empty">█</span></span> Estimated Kp</td>
+                        <td class="text-end">{{ est_kp }}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div>[{{ kp_time ? kp_time|date('Y-m-d H:i', 'UTC') ~ ' UTC' : 'NO DATA' }}] EOF <span class="cursor">█</span> {{ external('https://www.spaceweather.gov/', 'SWPC NOAA', 'float-end') }}</div>
+        </div>
+    </div>
+
+    {% set storm = kp >= 5 %}
+    {% set unsettled = kp >= 4 %}
+    {% set bands = [
+        {
+            name: '80m - 40m',
+            day: storm ? 'POOR' : 'FAIR',
+            night: storm ? 'FAIR' : 'GOOD'
+        },
+        {
+            name: '30m - 20m',
+            day: storm ? 'POOR' : (sfi >= 90 ? 'GOOD' : 'FAIR'),
+            night: storm ? 'POOR' : (sfi >= 110 ? 'GOOD' : 'FAIR')
+        },
+        {
+            name: '17m - 15m',
+            day: storm ? 'POOR' : (sfi >= 115 ? 'GOOD' : (sfi >= 95 ? 'FAIR' : 'POOR')),
+            night: sfi >= 140 and not unsettled ? 'FAIR' : 'POOR'
+        },
+        {
+            name: '12m - 10m',
+            day: storm ? 'CLOSED' : (sfi >= 140 ? 'GOOD' : (sfi >= 110 ? 'FAIR' : 'POOR')),
+            night: 'CLOSED'
+        }
+    ] %}
+
+    <div class="col-12 col-md-6">
+        <div class="emplace pip h-100 d-flex flex-column justify-content-between">
+            <table class="w-100 text-start">
+                <thead>
+                    <tr>
+                        <th>BAND GROUP</th>
+                        <th class="text-end">DAY</th>
+                        <th class="text-end">NIGHT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for band in bands %}
+                    <tr>
+                        <td>{{ band.name }}</td>
+                        <td class="text-end">{{ band.day }}</td>
+                        <td class="text-end">{{ band.night }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <div>[{{ sfi_time ? 'SFI ' ~ sfi_time|date('Y-m-d H:i', 'UTC') ~ ' UTC' : 'NO DATA' }}] EOF <span class="cursor">█</span> {{ external('https://www.spaceweather.gov/', 'SWPC NOAA', 'float-end') }}</div>
+        </div>
+    </div>
+</section>
+</div>

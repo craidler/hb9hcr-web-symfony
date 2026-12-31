@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Service\Adif\Importer;
+use App\Service\SpaceWeather;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,7 +18,7 @@ final class OtherController extends AbstractController
     private const PER_PAGE = 10;
 
     #[Route('/other', name: 'app_other', methods: ['GET'])]
-    public function index(Request $request, Connection $adifConnection, Importer $adifImporter): Response
+    public function index(Request $request, Connection $adifConnection, Importer $adifImporter, SpaceWeather $spaceWeather): Response
     {
         $adifImporter->initSchema();
 
@@ -93,6 +94,7 @@ final class OtherController extends AbstractController
         $modes = $adifConnection->fetchFirstColumn('SELECT DISTINCT mode FROM qsos WHERE mode IS NOT NULL ORDER BY mode');
 
         return $this->render('pages/other.html.twig', [
+            'spaceweather' => $spaceWeather->getHamPropagationSummary(),
             'qsos' => $qsos,
             'filters' => $filters,
             'bands' => $bands,
@@ -102,6 +104,4 @@ final class OtherController extends AbstractController
             'pages' => max(1, (int) ceil($total / self::PER_PAGE)),
         ]);
     }
-
-    
 }

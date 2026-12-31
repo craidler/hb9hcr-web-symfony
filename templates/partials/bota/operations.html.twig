@@ -22,8 +22,8 @@
                         {% for location in operation.location %}
                             {% set objects_contained = objects_contained + location[2]|length %}
                         {% endfor %}
-                        {{ objects_contained }} {{singular('objects', objects_contained)}}
-                        {{ operation.location|length }} {{singular('locations', operation.location|length)}}
+                        <span>{{ objects_contained }} {{singular('objects', objects_contained)}}</span>
+                        <span class="d-none d-md-inline-block">{{ operation.location|length }} {{singular('locations', operation.location|length)}}</span>
                     </dd>
                 {% endif %}
                 {% endfor %}
@@ -41,8 +41,8 @@
                         {% for location in operation.location %}
                             {% set objects_contained = objects_contained + location[2]|length %}
                         {% endfor %}
-                        {{ objects_contained }} {{singular('objects', objects_contained)}}
-                        {{ operation.location|length }} {{singular('locations', operation.location|length)}}
+                        <span>{{ objects_contained }} {{singular('objects', objects_contained)}}</span>
+                        <span class="d-none d-md-inline-block">{{ operation.location|length }} {{singular('locations', operation.location|length)}}</span>
                     </dd>
                 {% endif %}
                 {% endfor %}

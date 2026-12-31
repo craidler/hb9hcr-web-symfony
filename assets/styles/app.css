@@ -20,6 +20,7 @@
     --theme-grid-bg: #111 url(/image/page/emplace.svg);
     --theme-emplace-bg: #111 url(/image/page/emplace.svg);
     --theme-polaroid-bg: var(--theme-emplace-bg);
+    --theme-secondary-bg: var(--bs-border-color);
 }
 
 a {
@@ -135,6 +136,13 @@ footer p {
     max-width: 1024px;
 }
 
+.bg-secondary {
+    background: rgba(255, 255, 255, .05) !important;
+}
+
+.bg-secondary:hover {
+    background: rgba(255, 255, 255, .1) !important;
+}
 
 .pip {
     text-align: left !important;
@@ -365,26 +373,6 @@ dd::after {
     section {
         padding: 0 1rem;
     }
-}
-
-.dossier {
-    background: rgba(255, 255, 255, .05);
-}
-
-.dossier:hover {
-    background: rgba(255, 255, 255, .1);
-}
-
-.dossier-link {
-    border-bottom: 1px dashed var(--theme-color-accent);
-    padding: 2px;
-    display: inline-block;
-    color: var(--theme-color-accent);
-}
-
-.dossier:hover .dossier-link {
-    background: var(--theme-color-accent);
-    color: var(--bs-body-bg);
 }
 
 .status-complete {
