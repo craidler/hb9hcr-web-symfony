@@ -15,6 +15,8 @@
                     <dd>about the current radio wave propagation</dd>
                     <dt><a href="#spaceweather">Space Weather</a></dt>
                     <dd>everyone loves it!</dd>
+                    <dt><a href="#propagation">Propagation</a></dt>
+                    <dd>for my Codan 9350</dd>
                     <dt><a href="#logbook">Logbook</a></dt>
                     <dd>of my radio contacts</dd>
                 </dl>
@@ -23,7 +25,7 @@
     </div>
     {{ include('partials/other/charts.html.twig') }}
     {{ include('partials/other/spaceweather.html.twig', {summary: spaceweather}) }}
-    {{ include('partials/other/codan9350.html.twig', {codan: codan, summary: spaceweather}) }}
+    {{ include('partials/other/propagation.html.twig', {codan: codan, summary: spaceweather}) }}
     {{ include('partials/other/logbook.html.twig') }}
     {{ include('partials/card/footer.html.twig') }}
 </div>
