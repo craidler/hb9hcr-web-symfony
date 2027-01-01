@@ -18,12 +18,12 @@
                     <tbody>
                     {% for award in awards %}
                         <tr>
-                            <td>{{ award.scheme }}</td>
+                            <td class="d-none d-sm-table-cell">{{ award.scheme }}</td>
                             <td>{{ award.name }}</td>
                         {% for rank in ranks %}
-                            <td>[{{ rank in award.levels ? '■' : ' ' }}]</td>
+                            <td class="d-none d-md-table-cell">[{{ rank in award.levels ? '■' : ' ' }}]</td>
                         {% endfor %}
-                            <td class="text-end pe-3">{{ award.score|number }}</td>
+                            <td class="d-none d-sm-table-cell text-end pe-3">{{ award.score|number }}</td>
                             <td>{{ award.levels|last|replace({'_ii': ' 2','_iii': ' 3'})|capitalize }}</td>
                         </tr>
                     {% endfor %}
