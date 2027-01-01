@@ -55,6 +55,27 @@ final class AppController extends AbstractController
         ]);
     }
 
+    #[Route('/bota/{event}-{year}', name: 'app_bota_event')]
+    public function event(
+        string $event, 
+        int $year,
+        Bota $bota,
+    ): Response
+    {
+        $operation = $bota->getOperation('sperrstelle-urdorf');
+        $objects = [];
+
+        foreach ($operation->location as $location) {
+            if (str_contains(strtolower($location->name), 'fadmatt')) $objects = array_merge($objects, $location->objects);
+        }
+
+        return $this->render("pages/bota/$event-$year.html.twig", [
+            'objects' => $objects,
+            'event' => $event,
+            'year' => $year,
+        ]);
+    }
+
     #[Route('/bota/operation/{slug}', name: 'app_bota_operation')]
     public function operation(string $slug): Response
     {

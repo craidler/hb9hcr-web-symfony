@@ -204,7 +204,7 @@ class Adif
                     END
             SQL);
 
-            foreach ($this->adifParser->parse($content) as $record) {
+            foreach ($this->parse($content) as $record) {
                 if (empty($record['CALL']) || empty($record['QSO_DATE']) || empty($record['TIME_ON'])) {
                     continue;
                 }

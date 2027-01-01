@@ -111,39 +111,7 @@
             </div>
         </section>
     </div>
-    <div class="card-body" id="objects">
-        <h3>
-            <span>{{objects}}</span>
-            <span>Objects</span>
-        </h3>
-        <section class="row">
-        {% for location in operation.location %}
-            <div class="col-12 mb-3 px-4">
-                {% set status = 'planned' %}
-                {% set status = location.last ? 'in progress' : status %}
-                {% set status = location.completed ? 'complete' : status %}
-                <div class="row bg-secondary" id="{{ location.name|lower|replace({' ':'-'}) }}">            
-                    <div class="col-6 col-md-3 py-1">
-                        <p class="m-0">{{ location.name }}</p>
-                        <p class="opacity-50 m-0">{{ location.last|u.truncate(10) }}</p>
-                        <p class="opacity-50 m-0">{{ location.extras|join(', ') }}</p>
-                    </div>
-                    <div class="col-6 col-md-3 py-1 order-md-last">
-                        <p class="text-end status-{{ status|replace({' ':'-'}) }}">[ {{ status|upper }} ]</p>
-                    </div>
-                    <div class="col-12 col-md-6 py-1 mt-3 mt-md-0">
-                    {% for object in location.objects %}
-                        <p class="m-0">
-                            <span>{{ object.reference }}</span>
-                            <span class="float-end">CW: {{ object.modes.cw|lpad(2) }} SSB: {{ object.modes.ssb|lpad(2) }}</span>
-                        </p>
-                    {% endfor %}
-                    </div>
-                </div>
-            </div>
-        {% endfor %}
-        </section>
-    </div>
+    {{ include('partials/bota/objects.html.twig', {locations: operation.location}) }}
     {% if operation.hunters is not empty %}
     <div class="card-body" id="hunters">
         <h3>

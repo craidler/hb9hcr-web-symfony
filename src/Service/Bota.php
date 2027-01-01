@@ -34,6 +34,7 @@ class Bota implements ResetInterface
         private string $wwbotaUsername,
         private string $wwbotaPassword,
         private Connection $adifConnection,
+        private Connection $botaConnection,
         private Adif $adif,
         private TagAwareCacheInterface $appTaggedCache,
     ) {}
@@ -594,5 +595,22 @@ class Bota implements ResetInterface
             fn(?string $carry, string $item): string => mb_strlen($item) > mb_strlen($carry ?? '') ? $item : $carry,
             ''
         );
+    }
+
+    private function initSchema(): void
+    {
+        $this->botaConnection->executeStatement('PRAGMA journal_mode = WAL;');
+        $this->botaConnection->executeStatement(<<<'SQL'
+            CREATE TABLE IF NOT EXISTS spots (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                call TEXT NOT NULL,
+                time TEXT NOT NULL,
+                freq REAL,
+                mode TEXT,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                UNIQUE(call, time, freq, mode)
+            );
+        SQL);
     }
 }
