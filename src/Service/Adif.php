@@ -36,6 +36,95 @@ class Adif
     }
 
     /**
+     * @param array{
+     *     call?: string,
+     *     band?: string,
+     *     mode?: string,
+     *     sig?: string,
+     *     uploaded?: string,
+     *     date_from?: string,
+     *     date_to?: string,
+     * } $filters
+     *
+     * @return array{
+     *     items: list<array<string, mixed>>,
+     *     total: int,
+     *     page: int,
+     *     limit: int,
+     *     pages: int,
+     * }
+     */
+    public function getQsos(array $filters = [], int $page = 1, int $limit = 25): array
+    {
+        $this->initSchema();
+
+        $page = max(1, $page);
+        $limit = max(1, min(200, $limit));
+        $offset = ($page - 1) * $limit;
+
+        $qb = $this->adifConnection->createQueryBuilder()
+            ->from('qsos');
+
+        if (!empty($filters['call'])) {
+            $qb->andWhere('call LIKE :call')
+            ->setParameter('call', '%' . strtoupper(trim($filters['call'])) . '%');
+        }
+
+        if (!empty($filters['band'])) {
+            $qb->andWhere('band = :band')
+            ->setParameter('band', strtolower(trim($filters['band'])));
+        }
+
+        if (!empty($filters['mode'])) {
+            $qb->andWhere('mode = :mode')
+            ->setParameter('mode', strtoupper(trim($filters['mode'])));
+        }
+
+        if (!empty($filters['sig'])) {
+            $qb->andWhere('(my_sig_info LIKE :sig OR my_sig LIKE :sig)')
+            ->setParameter('sig', '%' . strtoupper(trim($filters['sig'])) . '%');
+        }
+
+        if (!empty($filters['qso_date'])) {
+            $qb->andWhere('qso_date = :qso_date')
+            ->setParameter('qso_date', $filters['qso_date']);
+        }
+
+        if (!empty($filters['date_from'])) {
+            $qb->andWhere('qso_date >= :date_from')
+            ->setParameter('date_from', $filters['date_from']);
+        }
+
+        if (!empty($filters['date_to'])) {
+            $qb->andWhere('qso_date <= :date_to')
+            ->setParameter('date_to', $filters['date_to']);
+        }
+
+        match ($filters['uploaded'] ?? '') {
+            'yes' => $qb->andWhere('uploaded_at IS NOT NULL'),
+            'no'  => $qb->andWhere('uploaded_at IS NULL'),
+            default => null,
+        };
+
+        $total = (int)(clone $qb)->select('COUNT(*)')->executeQuery()->fetchOne();
+        $items = $qb->select('*')
+            ->orderBy('qso_date', 'DESC')
+            ->addOrderBy('time_on', 'DESC')
+            ->setFirstResult($offset)
+            ->setMaxResults($limit)
+            ->executeQuery()
+            ->fetchAllAssociative();
+
+        return [
+            'items' => $items,
+            'total' => $total,
+            'page'  => $page,
+            'limit' => $limit,
+            'pages' => max(1, (int) ceil($total / $limit)),
+        ];
+    }
+
+    /**
      * @return array{
      *     totals: array<string, int|string|null>,
      *     by_band: list<array{band: string, count: int}>,
@@ -362,5 +451,15 @@ class Adif
         }
 
         return $adifDate;
+    }
+
+    public function updateUploadedAt(int $id, ?string $uploadedAt): void
+    {
+        $this->initSchema();
+
+        $value = ($uploadedAt !== null && trim($uploadedAt) !== '') ? trim($uploadedAt) : null;
+
+        $this->adifConnection->update('qsos', ['uploaded_at' => $value], ['id' => $id]);
+        $this->appTaggedCache->invalidateTags(['logbook']);
     }
 }

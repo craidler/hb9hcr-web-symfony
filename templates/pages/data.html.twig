@@ -76,6 +76,7 @@
             </div>
         </section>
     </div>
+    {{ include('partials/data/qsos.html.twig') }}
     <div class="card-body" id="cache">
         <form action="{{ path('app_data_cache') }}" method="post" id="form-cache">
             <input type="hidden" name="_token" value="{{ csrf_token('cache_invalidate') }}">

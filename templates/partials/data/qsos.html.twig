@@ -1,0 +1,74 @@
+<div class="card-body" id="qsos">
+    <h3>
+        <span>{{ logs.total }}</span>
+        <span>QSOs</span>
+    </h3>
+
+    {# Filter Form #}
+    <form method="get" action="{{ path('app_data') }}#qsos" class="row g-2 mb-3">
+        <div class="col-6 col-md-2">
+            
+        </div>
+    </form>
+
+    {# Results Table #}
+    <section class="row">
+        <div class="col-12">
+            <form id="qso-filter" method="get" action="{{ path('app_data') }}#qsos" class="d-none"></form>
+            <table class="table table-sm align-middle">
+                <thead>
+                    <tr>
+                        <th class="ps-0" colspan="2">
+                            <input form="qso-filter" type="date" name="qso_date" value="{{ filters.qso_date }}" class="form-control form-control-sm" title="Date">
+                        </th>
+                        <th class="ps-0">
+                            <input form="qso-filter" type="text" name="call" value="{{ filters.call }}" class="form-control form-control-sm" placeholder="Callsign">
+                        </th>
+                        <th class="ps-0">
+                            <input form="qso-filter" type="text" name="band" value="{{ filters.band }}" class="form-control form-control-sm" placeholder="Band">
+                        </th>
+                        <th class="ps-0">
+                            <input form="qso-filter" type="text" name="mode" value="{{ filters.mode }}" class="form-control form-control-sm" placeholder="Mode">
+                        </th>
+                        <th class="ps-0">
+                            <input form="qso-filter" type="text" name="sig" value="{{ filters.sig }}" class="form-control form-control-sm" placeholder="Reference">
+                        </th>
+                        <th class="ps-0">
+                            <select form="qso-filter" name="uploaded" class="form-select form-select-sm">
+                                <option value="">Uploaded: All</option>
+                                <option value="yes" {{ filters.uploaded == 'yes' ? 'selected' }}>Uploaded</option>
+                                <option value="no" {{ filters.uploaded == 'no' ? 'selected' }}>Not uploaded</option>
+                            </select>
+                        </th>
+                        <th class="ps-0">
+                            <a href="{{ path('app_data') }}#logs" class="btn btn-sm btn-outline-secondary">Reset</a>
+                        </th>
+                        <th class="px-0">
+                            <button form="qso-filter" type="submit" class="btn btn-sm btn-primary w-100">Filter</button>
+                        </th>
+                    </tr>
+                </thead>
+
+            </table>
+        </div>
+
+        {# Pagination #}
+        {% if logs.pages > 1 %}
+        <div class="col-12">
+            <nav aria-label="Log pagination">
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item {{ logs.page <= 1 ? 'disabled' }}">
+                        <a class="page-link" href="{{ path('app_data', app.request.query.all|merge({ page: logs.page - 1 })) }}#logs">Previous</a>
+                    </li>
+                    <li class="page-item disabled">
+                        <span class="page-link">Page {{ logs.page }} of {{ logs.pages }}</span>
+                    </li>
+                    <li class="page-item {{ logs.page >= logs.pages ? 'disabled' }}">
+                        <a class="page-link" href="{{ path('app_data', app.request.query.all|merge({ page: logs.page + 1 })) }}#logs">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        {% endif %}
+    </section>
+</div>

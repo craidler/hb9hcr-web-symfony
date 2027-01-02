@@ -27,7 +27,7 @@
                     <dt><a href="#prototype">Prototype</a></dt>
                     <dd>on a breadboard to test the firmware and some circuits</dd>
                     <dt><a href="#firmware">Firmware</a></dt>
-                    <dd>vibe coding C with uncle C</dd>
+                    <dd>vibe coded for basic functionality, refined later</dd>
                     <dt><a href="#board">Board</a></dt>
                     <dd>layouting and routing</dd>
                     <dt><a href="#bom">BOM</a></dt>
@@ -84,7 +84,7 @@
                 </p>
             </div>
         </section>
-        <section class="row border-top">
+        <section class="row">
             <div class="col-12">
                 <h4>Power</h4>
             </div>
@@ -94,52 +94,57 @@
                     to pull the gate of {{ external(url_wiki ~ '/MOSFET', 'P-Channel MOSFET') }} <i>Q10</i> to ground, 
                     acting as a high-side power switch while also providing reverse-polarity protection.
                 </p>
-            </div>
-            <div class="col-12 col-md-4">
                 <p>
                     From there, a {{ external(url_wiki ~ '/78xx', 'Linear Regulator') }} steps the input down to a 
                     steady +9V rail to power both the microcontroller and the audio amplifier. 
+                </p>
+            </div>
+            <div class="col-12 col-md-4">
+                <p>
                     With a typical dropout voltage of about 2V (requiring at least ~11V in), a 4S LiFePO4 battery provides
                     plenty of headroom across almost its entire discharge curve. 
                 </p>
-            </div>
-            <div class="col-12 col-md-8 col-md-ps-0">
-                <figure class="emplace pip">
-                    <img src="/image/project/hb9hcr-keyer/schematic.power-supply.v1.svg" alt="Power Supply Schematic">
-                </figure>
-            </div>
-            <div class="col-12">
                 <p>
                     Finally, <i>C10</i>, <i>C11</i>, and <i>C12</i> handle decoupling and smooth out
                     voltage spikes before and after the regulator.
                 </p>
             </div>
+            <div class="col-12 col-md-8">
+                <figure class="emplace pip">
+                    <img src="/image/project/hb9hcr-keyer/schematic.power-supply.v1.svg" alt="Power Supply Schematic">
+                </figure>
+            </div>
         </section>
-        <section class="row border-top">
+        <section class="row">
             <div class="col-12">
                 <h4>Display</h4>
             </div>
-            <div class="col-12 col-md-px-0">
+            <div class="col-12">
+                <p>
+                    To save GPIO pins on the microcontroller, an {{ external(url_wiki ~ '/Shift_Register', 'SN74HC595N shift register') }}
+                    drives the segments of the 2-digit 7-segment LED display.
+                    A single register controls both digits, which share common cathodes switched by
+                    {{ external(url_wiki ~ 'Bipolar_junction_transistor#Function', 'NPN transistors') }}
+                    from the microcontroller to multiplex the display.
+                </p>
+            </div>
+            <div class="col-12">
                 <figure class="emplace pip">
                     <img src="/image/project/hb9hcr-keyer/schematic.display.v1.svg" alt="Display Schematic">
                 </figure>
             </div>
             <div class="col-12">
                 <p>
-                    The {{ external(url_wiki ~ '/Shift_Register', 'Shift Register SN74HC595N')}} is used to reduce the number of
-                    pins used on the microcontroller to power the segments of the 2-Digit 7-Segment LED. Only one register
-                    is used to drive the two digits, both share a common cathode which is switched by a
-                    {{ external(url_wiki ~'Bipolar_junction_transistor#Function', 'PNP Transistor') }} from the
-                    controller to multiplex both digits. Resistors for the LED and one capacitance to reduce voltage ripple
-                    at the register's power supply. 
+                    Current-limiting resistors protect the LEDs,
+                    while a decoupling capacitor smooths out voltage ripple on the shift register's power supply.
                 </p>
             </div>
         </section>
-        <section class="row border-top">
+        <section class="row">
             <div class="col-12">
                 <h4>Rotary</h4>
             </div>
-            <div class="col-12 col-md-6">
+            <div class="col-12 col-md-6 d-flex flex-column justify-content-between">
                 <p>
                     A rotary encoder is basically three switches in one package: two for tracking which way you spin it, 
                     and one for the push-button click.
@@ -160,59 +165,79 @@
                     pulling the signal line down to <i>LOW</i>.
                 </p>
             </div>
-            <div class="col-12 col-md-6 col-md-pe-0">
+            <div class="col-12 col-md-6">
                 <figure class="emplace pip">
                     <img src="/image/project/hb9hcr-keyer/schematic.input-user.v1.svg" alt="User Input Schematic">
                 </figure>
             </div>
         </section>
-        <section class="row border-top">
+        <section class="row">
             <div class="col-12">
                 <h4>Input</h4>
             </div>
-            <div class="col-12 col-md-px-0">
+            <div class="col-12 col-md-8">
                 <figure class="emplace pip">
                     <img src="/image/project/hb9hcr-keyer/schematic.input-key.v1.svg" alt="Key Input Schematic">
                 </figure>
             </div>
+            <div class="col-12 col-md-4 d-flex flex-column justify-content-between">
+                <p>
+                    Because a paddle requires two signal lines, a TRS socket routes the key's inputs through current-limiting
+                    resistors to microcontroller pins <i>D14</i> and <i>D15</i>. 
+                </p>
+                <p>
+                    Pressing a paddle pulls the corresponding line <i>LOW</i>, while capacitors debounce the resulting voltage drop. 
+                </p>
+            </div>
             <div class="col-12">
                 <p>
-                    A paddle has two signal lines, therefore a TRS socket is used to read a connected key through some resistances
-                    into the microcontrollers pin <i>D14</i> and <i>D15</i>. 
-                    Actuated paddles pull the line to <i>LOW</i> and the voltage change is de-bounced with some capacitances.
-                    Maybe a <i>LOW</i> in released state would be more reliable at controller startup &mdash; experience will tell.
+                    Using a <i>LOW</i> idle state when the paddles are released might prove more reliable during startup,
+                    though real-world testing will tell.
                 </p>
             </div>
         </section>
-        <section class="row border-top">
+        <section class="row">
             <div class="col-12">
                 <h4>Output</h4>
             </div>
-            <div class="col-12 col-md-px-0">
+            <div class="col-12 col-md-4">
+                <p>
+                    The design includes two identical, independently triggered output circuits.
+                    Each output isolates and keys an external transceiver using a <i>PC817</i> optocoupler.
+                    To keep stray RF from interfering with the coupler, a small bypass capacitor is 
+                    wired in parallel across the tip and sleeve of each TRS socket.
+                </p>
+            </div>
+            <div class="col-12 col-md-8">
                 <figure class="emplace pip">
                     <img src="/image/project/hb9hcr-keyer/schematic.output-keyer.v1.svg" alt="Keyer Output Schematic">
                 </figure>
             </div>
-            <div class="col-12">
-                <p>
-                    Two identical, independently triggered output circuits are forseen. Each connects an external transceiver through
-                    a PC817 opto-isolator. To prevent stray HF to get into the coupler, a small capacitance is placed parallel to sleeve
-                    and tip of the TRS socket.
-                </p>
-            </div>
         </section>
-        <section class="row border-top">
+        <section class="row">
             <div class="col-12">
                 <h4>Audio</h4>
             </div>
-        </div>
+        </section>
     </div>
     <div class="card-body" id="prototype">
         <h3>Prototype</h3>
         <section class="row">
-            <div class="col-12 col-md-6">
+            <div class="col-12 col-md-6 d-flex flex-column justify-content-between">
+                <p>
+                    Before committing to a custom PCB, I built some of the circuits on a solderless breadboard to validate 
+                    the hardware and test the firmware in real time.
+                </p>
+                <p>
+                    Powered over USB, the Arduino Nano is wired up to 
+                    the optocouplers, passive filtering components, and a small onboard buzzer for sidetone audio.
+                </p>
+                <p>
+                    Hooking up my iambic paddle directly to the breadboard allowed me to fine-tune the switch debouncing, 
+                    verify the straight-key conversion logic, and iron out timing quirks before moving on to the final board layout.
+                </p>
             </div>
-            <div class="col-12 col-md-6 col-md-pe-0">
+            <div class="col-12 col-md-6">
                 <figure class="polaroid crt">
                     <div>
                         <img src="/image/project/hb9hcr-keyer/teaser.gif" alt="Prototype">
@@ -223,6 +248,9 @@
     </div>
     <div class="card-body" id="board">
         <h3>Board</h3>
+    </div>
+    <div class="card-body" id="firmware">
+        <h3>Firmware</h3>
     </div>
     <div class="card-body" id="bom">
         <h3>BOM</h3>

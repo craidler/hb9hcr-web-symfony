@@ -15,20 +15,52 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
 #[IsGranted('IS_AUTHENTICATED')]
-final class DataController  extends AbstractController {
-
-    #[Route('/data', name: 'app_data')]
+final class DataController  extends AbstractController
+{
+   #[Route('/data', name: 'app_data', methods: ['GET'])]
     public function data(
+        Request $request,
         Bota $bota,
-        Adif $adif,   
-    ): Response
-    {
+        Adif $adif,
+    ): Response {
         $adif->initSchema();
+
+        $filters = [
+            'call'      => $request->query->getString('call'),
+            'band'      => $request->query->getString('band'),
+            'mode'      => $request->query->getString('mode'),
+            'sig'       => $request->query->getString('sig'),
+            'uploaded'  => $request->query->getString('uploaded'),
+            'qso_date'  => $request->query->getString('qso_date'),
+            'date_to'   => $request->query->getString('date_to'),
+        ];
+
+        $page = $request->query->getInt('page', 1);
 
         return $this->render('pages/data.html.twig', [
             'operations' => $bota->getOperations(),
-            'stats' => $adif->getSummary(),
+            'stats'      => $adif->getSummary(),
+            'logs'       => $adif->getQsos($filters, $page, 25),
+            'filters'    => $filters,
         ]);
+    }
+
+    #[Route('/data/qso/{id}/uploaded-at', name: 'app_data_qso_uploaded_at', methods: ['POST'])]
+    public function updateUploadedAt(
+        int $id,
+        Request $request,
+        Adif $adif,
+    ): Response {
+        if (!$this->isCsrfTokenValid('qso_uploaded_' . $id, $request->request->getString('_token'))) {
+            $this->addFlash('error', 'Invalid CSRF token.');
+            return $this->redirectToRoute('app_data', $request->query->all(), Response::HTTP_SEE_OTHER);
+        }
+
+        $uploadedAt = $request->request->getString('uploaded_at');
+        $adif->updateUploadedAt($id, $uploadedAt);
+        $this->addFlash('success', sprintf('Updated uploaded_at for QSO #%d.', $id));
+
+        return $this->redirectToRoute('app_data', $request->query->all(), Response::HTTP_SEE_OTHER);
     }
 
     #[Route('/data/cache', name: 'app_data_cache', methods: ['POST'])]
@@ -87,7 +119,7 @@ final class DataController  extends AbstractController {
         }
 
         $rows = $qb->executeQuery()->fetchAllAssociative();
-        $adifContent = $$adif->export($rows);
+        $adifContent = $adif->export($rows);
         $filename = sprintf('logbook_%s_%s.adi', $period, $now->format('Ymd'));
 
         $response = new Response($adifContent);

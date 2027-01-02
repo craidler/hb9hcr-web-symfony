@@ -14,3 +14,7 @@
 .table-bom {
     font-size: .75rem;
 }
+
+.table>:not(caption)>*>* {
+    border-bottom: 0;
+}
